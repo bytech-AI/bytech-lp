@@ -63,6 +63,15 @@ const PROPOSALS: Proposal[] = [
     contact: "担当者",
     protectedPdf: true,
   },
+  {
+    slug: "tokai-green-works-2612",
+    deck: "proposal-tokai-green-works-2612",
+    title: "AI業務効率化研修（eラーニング＋個別マンツーマン）のご提案",
+    client: "株式会社東海グリーンワークス様",
+    description:
+      "受講者1名が2ヶ月で、eラーニングで基礎を学び、個別マンツーマンのハンズオンで実際の業務をAIで回る形にする研修のご提案書です。考え方、2ヶ月の流れ、eラーニングとハンズオンの中身、事務所と現場での活用イメージ、ご費用と助成金（人材開発支援助成金）の流れ、費用対効果、導入の流れをまとめています。",
+    contact: "担当：塩田",
+  },
 ];
 
 const getProposal = (slug: string) => PROPOSALS.find((p) => p.slug === slug);

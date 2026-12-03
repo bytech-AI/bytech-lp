@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>東海グリーンワークス様 ご提案書｜全10スライド</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+  /* 株式会社東海グリーンワークス様向け 個別提案書（eラーニング＋ハンズオン（個別マンツーマン））。
+     デザインは proposal-bell-2610-c と同系統（四角は角丸なし・円とピルのみ角丸）。
+     お客様の社名にあわせ、アクセントにグリーンを足している。
+     ★お客様固有の提案書。/proposals/<slug> の閲覧ページのみで配信し、DLフォーム・
+       お役立ち資料一覧・サイトマップには載せない。noindex。
+     ★1名・AI業務効率化研修・助成金活用で確定（2026-12）。業務例と費用対効果は一般的な前提の試算。
+       確定したら本ファイルを直して
+       `node scripts/build-ebook.mjs proposal-tokai-green-works-2612` を実行する。 */
+  :root {
+    --blue: #2c5c9c; --blue-deep: #1a2e50; --blue-bright: #1a6fb5; --blue-pale: #8fb0d8; --sky: #8fd0ff;
+    --green: #2f9e6e; --green-deep: #1f6b4b; --green-tint: #eaf6f0; --green-pale: #9fd5bb;
+    --ink: #2a2f3a; --line: #e3e8ef; --amber: #f0b429; --tint: #eef4fb; --red: #c9463d; --red-tint: #fbf0ef;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #f4f6f8; font-family: "Noto Sans JP", "Hiragino Sans", sans-serif; color: var(--ink); padding: 48px 0 96px; }
+  .note { max-width: 1120px; margin: 0 auto 28px; font-size: 13px; font-weight: 700; color: #8a93a3; }
+  .en { font-family: "Noto Sans JP", "Hiragino Sans", sans-serif; }
+
+  .deck { display: flex; flex-direction: column; gap: 34px; align-items: center; counter-reset: pg -1; }
+  .slide-shell { width: 1120px; counter-increment: pg; }
+  .slide-shell figcaption { font-size: 12px; font-weight: 700; color: #8a93a3; margin: 8px 2px 0; letter-spacing: .04em; }
+  .slide { width: 1280px; height: 720px; transform: scale(0.875); transform-origin: top left; background: #fff; position: relative; overflow: hidden; }
+  .slide-shell .clip { height: 630px; overflow: hidden; border-radius: 0; box-shadow: 0 2px 10px rgba(26,35,48,.08); }
+
+  /* ===== 共通 ===== */
+  .s-body { position: absolute; inset: 0; padding: 36px 56px; z-index: 1; }
+  .s-eyebrow { display: flex; align-items: center; gap: 9px; font-size: 15px; font-weight: 700; color: var(--blue-pale); letter-spacing: .02em; }
+  .s-eyebrow::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--green); }
+  .s-logo { position: absolute; top: 38px; right: 56px; height: 30px; }
+  .s-title { font-size: 28px; font-weight: 800; color: #1a2330; line-height: 1.4; letter-spacing: .01em; margin-top: 10px; }
+  .s-title b { color: var(--blue-bright); }
+  .s-title b.g { color: var(--green); }
+  .s-lead { font-size: 14px; font-weight: 600; color: #4a5568; line-height: 1.7; margin-top: 8px; }
+  .s-foot { position: absolute; left: 56px; right: 120px; bottom: 14px; font-size: 10px; color: #9aa3b2; line-height: 1.6; z-index: 5; }
+  .s-num { position: absolute; right: 0; bottom: 0; width: 66px; height: 66px; background: var(--blue); border-radius: 66px 0 0 0; color: #fff; font-size: 13px; font-weight: 700; display: flex; align-items: flex-end; justify-content: flex-end; padding: 0 14px 10px 0; z-index: 5; }
+  .s-num::before { content: counter(pg); }
+  .leaf { position: absolute; pointer-events: none; z-index: 0; }
+  .band { display: flex; align-items: center; gap: 12px; background: var(--tint); border: 1.5px solid var(--blue); padding: 13px 22px; font-size: 14.5px; font-weight: 800; color: var(--blue-deep); line-height: 1.6; }
+  .band > span { flex: 1; }
+  .band::before { content: "✓"; flex: 0 0 auto; width: 20px; height: 20px; border-radius: 50%; background: var(--blue); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 12px; }
+  .band b { color: var(--blue-bright); }
+  .band.g { background: var(--green-tint); border-color: var(--green); color: var(--green-deep); }
+  .band.g::before { background: var(--green); }
+  .band.g b { color: var(--green); }
+  .pill { display: inline-flex; align-items: center; font-size: 11px; font-weight: 800; padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
+  .pill.b { color: var(--blue); background: var(--tint); }
+  .pill.g { color: var(--green-deep); background: var(--green-tint); }
+  .pill.a { color: #8a5a00; background: #fdf3dc; }
+
+  /* ===== 表紙 ===== */
+  .cv .eyebrow { position: absolute; left: 72px; top: 76px; display: inline-flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 800; color: var(--green); letter-spacing: .12em; }
+  .cv .eyebrow::before { content: ""; width: 28px; height: 3px; background: var(--green); }
+  .cv .to { position: absolute; left: 72px; top: 118px; font-size: 26px; font-weight: 800; color: #1a2330; letter-spacing: .04em; }
+  .cv .to small { font-size: 15px; font-weight: 700; color: #6b7789; margin-left: 10px; letter-spacing: .06em; }
+  .cv .t { position: absolute; left: 70px; top: 196px; font-size: 54px; font-weight: 900; color: var(--blue); line-height: 1.34; letter-spacing: .02em; }
+  .cv .t b { color: var(--green); }
+  .cv .sub { position: absolute; left: 73px; top: 372px; font-size: 19px; font-weight: 800; color: #2a2f3a; letter-spacing: .04em; line-height: 1.7; }
+  .cv .chips { position: absolute; left: 73px; top: 424px; display: flex; gap: 10px; }
+  .cv .chips span { font-size: 14px; font-weight: 800; padding: 7px 16px; border-radius: 999px; }
+  .cv .chips .c1 { background: var(--tint); color: var(--blue); }
+  .cv .chips .c2 { background: var(--green-tint); color: var(--green-deep); }
+  .cv .meta { position: absolute; left: 73px; top: 492px; font-size: 13.5px; font-weight: 700; color: #8a93a3; letter-spacing: .06em; line-height: 1.9; }
+  .cv .logo { position: absolute; left: 72px; bottom: 58px; height: 38px; }
+  .cv .il { position: absolute; left: 560px; top: 396px; height: 290px; }
+  .cv .panel { position: absolute; right: 0; top: 0; bottom: 0; width: 400px; background: var(--blue-deep); color: #fff; padding: 84px 48px 0; overflow: hidden; }
+  .cv .panel .ph { font-size: 12.5px; font-weight: 800; letter-spacing: .14em; color: var(--sky); }
+  .cv .panel .pi { border-top: 1px solid rgba(255,255,255,.18); padding: 18px 0 16px; display: flex; gap: 14px; align-items: flex-start; position: relative; z-index: 1; }
+  .cv .panel .pi:first-of-type { margin-top: 16px; }
+  .cv .panel .pi .n { flex: 0 0 auto; width: 28px; height: 28px; border-radius: 50%; background: rgba(143,208,255,.16); color: var(--sky); font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center; margin-top: 2px; }
+  .cv .panel .pk { font-size: 12px; font-weight: 700; color: #b7c6dc; }
+  .cv .panel .pv { font-size: 18px; font-weight: 800; line-height: 1.45; margin-top: 3px; }
+  .cv .panel .conf { position: absolute; left: 48px; bottom: 56px; font-size: 11px; font-weight: 700; color: #8ea2c0; line-height: 1.7; z-index: 1; }
+  .cv .panel .ring { position: absolute; right: -120px; bottom: -120px; width: 360px; height: 360px; border-radius: 50%; border: 56px solid rgba(47,158,110,.22); }
+
+  /* ===== サマリー ===== */
+  .sum { display: grid; grid-template-columns: 1.05fr 1fr; gap: 14px 20px; margin-top: 18px; }
+  .sum .box { border: 1px solid var(--line); padding: 14px 18px 15px; position: relative; }
+  .sum .box .k { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 800; color: var(--blue); letter-spacing: .06em; }
+  .sum .box .k::before { content: ""; width: 5px; height: 13px; background: var(--blue); }
+  .sum .box .v { font-size: 16.5px; font-weight: 800; color: #1a2330; line-height: 1.5; margin-top: 6px; }
+  .sum .box .v b { color: var(--blue-bright); }
+  .sum .box .v b.g { color: var(--green); }
+  .sum .box .d { font-size: 12.8px; font-weight: 500; color: #4a5568; line-height: 1.7; margin-top: 5px; }
+  .sum .box .d b { color: #1a2330; font-weight: 800; }
+  .sum .box.dk { background: var(--blue-deep); border-color: var(--blue-deep); color: #fff; }
+  .sum .box.dk .k { color: var(--sky); } .sum .box.dk .k::before { background: var(--sky); }
+  .sum .box.dk .v { color: #fff; } .sum .box.dk .v b { color: var(--sky); font-size: 30px; }
+  .sum .box.dk .v small { font-size: 12.5px; font-weight: 700; color: #b7c6dc; }
+  .sum .box.dk .d { color: #c4d2e6; } .sum .box.dk .d b { color: #fff; }
+  .sum .wide { grid-column: 1 / -1; }
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px; }
+  .duo > div { display: flex; gap: 14px; align-items: center; padding: 12px 14px; }
+  .duo .el { background: var(--tint); }
+  .duo .ho { background: var(--green-tint); }
+  .duo img { height: 64px; width: auto; flex: 0 0 auto; }
+  .duo .t { font-size: 15px; font-weight: 800; color: #1a2330; }
+  .duo .el .t span { color: var(--blue-bright); } .duo .ho .t span { color: var(--green); }
+  .duo .d { font-size: 12.3px; font-weight: 500; color: #4a5568; line-height: 1.6; margin-top: 3px; }
+
+  /* ===== 解決の考え方（2層の図） ===== */
+  .model { display: grid; grid-template-columns: 1fr 300px; gap: 28px; margin-top: 22px; align-items: center; }
+  .layers { display: flex; flex-direction: column; gap: 0; }
+  .layer { display: grid; grid-template-columns: 190px 1fr; align-items: stretch; }
+  .layer .lh { color: #fff; padding: 18px 20px; display: flex; flex-direction: column; justify-content: center; }
+  .layer .lh .tg { font-size: 11px; font-weight: 800; letter-spacing: .14em; opacity: .8; }
+  .layer .lh .nm { font-size: 20px; font-weight: 900; line-height: 1.3; margin-top: 4px; }
+  .layer .lb { border: 1px solid var(--line); border-left: none; padding: 16px 22px; display: flex; gap: 18px; align-items: center; }
+  .layer .lb img { height: 78px; width: auto; flex: 0 0 auto; }
+  .layer .lb .t { font-size: 16px; font-weight: 800; color: #1a2330; line-height: 1.45; }
+  .layer .lb .d { font-size: 13px; font-weight: 500; color: #4a5568; line-height: 1.7; margin-top: 4px; }
+  .layer .lb .d b { color: #1a2330; font-weight: 800; }
+  .layer.top .lh { background: var(--green); margin-left: 70px; }
+  .layer.top .lb { margin-right: 0; }
+  .layer.top { grid-template-columns: 260px 1fr; }
+  .layer.base .lh { background: var(--blue); }
+  .layer + .layer { margin-top: 10px; }
+  .layer .who { display: inline-flex; margin-top: 8px; }
+  .funnel { position: relative; }
+  .funnel svg { display: block; width: 100%; height: auto; }
+
+  /* ===== 全体像（ガント） ===== */
+  .gantt { margin-top: 20px; border: 1px solid var(--line); }
+  .gantt .hd, .gantt .rw { display: grid; grid-template-columns: 220px repeat(6, 1fr); }
+  .gantt .hd div { background: #f2f5fa; font-size: 12.5px; font-weight: 800; color: var(--blue-deep); padding: 10px 12px; text-align: center; border-left: 1px solid var(--line); }
+  .gantt .hd div:first-child { text-align: left; border-left: none; }
+  .gantt .rw { border-top: 1px solid var(--line); position: relative; min-height: 78px; }
+  .gantt .rw .lb { padding: 12px 16px; display: flex; flex-direction: column; justify-content: center; }
+  .gantt .rw .lb .t { font-size: 15px; font-weight: 800; color: #1a2330; }
+  .gantt .rw .lb .d { font-size: 11.5px; font-weight: 600; color: #7a8698; margin-top: 2px; }
+  .gantt .rw .cell { border-left: 1px dashed var(--line); }
+  .gantt .bar { position: absolute; top: 18px; height: 42px; display: flex; align-items: center; gap: 8px; padding: 0 14px; color: #fff; font-size: 13px; font-weight: 800; border-radius: 999px; white-space: nowrap; }
+  .gantt .bar small { font-size: 11px; font-weight: 700; opacity: .85; }
+  .gantt .bar.el { background: var(--blue); }
+  .gantt .bar.el2 { background: var(--blue-pale); color: var(--blue-deep); }
+  .gantt .bar.ho { background: var(--green); }
+  .gantt .bar.ad { background: var(--blue-deep); }
+  .gantt .dot { position: absolute; top: 28px; width: 22px; height: 22px; border-radius: 50%; background: #fff; border: 3px solid var(--green); }
+  .phase { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin-top: 16px; }
+  .phase .p { display: flex; gap: 14px; align-items: center; padding: 14px 18px; position: relative; border: 1px solid var(--line); }
+  .phase .p + .p { border-left: none; }
+  .phase .p .n { flex: 0 0 auto; width: 44px; height: 44px; border-radius: 50%; color: #fff; font-size: 13px; font-weight: 900; display: flex; align-items: center; justify-content: center; }
+  .phase .p .t { font-size: 15px; font-weight: 800; color: #1a2330; }
+  .phase .p .d { font-size: 12.3px; font-weight: 500; color: #4a5568; line-height: 1.6; margin-top: 2px; }
+  .phase .p:not(:last-child)::after { content: ""; position: absolute; right: -11px; top: 50%; width: 20px; height: 20px; background: #fff; border-top: 1px solid var(--line); border-right: 1px solid var(--line); transform: translateY(-50%) rotate(45deg); z-index: 2; }
+
+  /* ===== eラーニング ===== */
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 20px; }
+  .stat { background: var(--tint); padding: 18px 20px 16px; position: relative; overflow: hidden; }
+  .stat .k { font-size: 12px; font-weight: 800; color: var(--blue); letter-spacing: .04em; }
+  .stat .v { font-size: 44px; font-weight: 900; color: var(--blue-deep); line-height: 1.1; margin-top: 6px; letter-spacing: -.01em; }
+  .stat .v small { font-size: 16px; font-weight: 800; margin-left: 3px; }
+  .stat .d { font-size: 12.3px; font-weight: 600; color: #4a5568; line-height: 1.6; margin-top: 6px; }
+  .stat .bg { position: absolute; right: -18px; bottom: -22px; width: 96px; height: 96px; border-radius: 50%; background: rgba(44,92,156,.08); }
+  .elrow { display: grid; grid-template-columns: 1.15fr 1fr; gap: 20px; margin-top: 16px; }
+  .card { border: 1px solid var(--line); padding: 16px 20px; }
+  .card .h { font-size: 13px; font-weight: 800; color: var(--blue-deep); display: flex; align-items: center; gap: 8px; }
+  .card .h::before { content: ""; width: 5px; height: 14px; background: var(--blue); }
+  .card.g .h::before { background: var(--green); }
+  .tools { display: flex; gap: 10px; margin-top: 12px; }
+  .tools div { flex: 1; border: 1px solid var(--line); padding: 10px 6px 8px; text-align: center; }
+  .tools img { height: 30px; width: auto; display: block; margin: 0 auto; }
+  .tools p { font-size: 11.5px; font-weight: 800; color: #1a2330; margin-top: 6px; }
+  .route { display: flex; align-items: center; gap: 6px; margin-top: 12px; }
+  .route span { flex: 1; text-align: center; font-size: 12.3px; font-weight: 800; padding: 9px 4px; color: var(--blue-deep); background: var(--tint); position: relative; }
+  .route span:nth-child(odd) { background: #dfeaf7; }
+  .route i { font-style: normal; color: var(--blue-pale); font-weight: 900; }
+  .card .note2 { font-size: 12px; font-weight: 600; color: #6b7789; line-height: 1.65; margin-top: 10px; }
+  .lms { display: flex; gap: 16px; align-items: center; margin-top: 12px; }
+  .lms .chart { flex: 0 0 auto; }
+  .lms ul { list-style: none; }
+  .lms li { font-size: 13px; font-weight: 600; color: #4a5568; line-height: 1.6; padding: 4px 0 4px 18px; position: relative; }
+  .lms li::before { content: ""; position: absolute; left: 0; top: 11px; width: 8px; height: 8px; border-radius: 50%; background: var(--blue-pale); }
+  .lms li b { color: #1a2330; font-weight: 800; }
+
+  /* ===== ハンズオン（サイクル） ===== */
+  .hoh { display: grid; grid-template-columns: 430px 1fr; gap: 30px; margin-top: 16px; align-items: center; }
+  .cyc { position: relative; width: 430px; height: 430px; }
+  .cyc svg { position: absolute; inset: 0; }
+  .cyc .ctr { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); text-align: center; width: 170px; }
+  .cyc .ctr img { height: 92px; width: auto; }
+  .cyc .ctr .t { font-size: 14px; font-weight: 900; color: var(--green-deep); line-height: 1.4; margin-top: 2px; }
+  .cyc .nd { position: absolute; width: 150px; text-align: center; }
+  .cyc .nd .c { width: 54px; height: 54px; margin: 0 auto; border-radius: 50%; background: #fff; border: 3px solid var(--green); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 900; color: var(--green-deep); }
+  .cyc .nd.on .c { background: var(--green); color: #fff; }
+  .cyc .nd .t { font-size: 13.5px; font-weight: 800; color: #1a2330; margin-top: 5px; line-height: 1.35; background: rgba(255,255,255,.92); }
+  .cyc .nd .d { font-size: 11px; font-weight: 600; color: #6b7789; background: rgba(255,255,255,.92); }
+  .hor .row { display: flex; gap: 16px; padding: 14px 0; border-bottom: 1px dashed var(--line); }
+  .hor .row:first-child { padding-top: 0; }
+  .hor .row .ic { flex: 0 0 auto; width: 42px; height: 42px; border-radius: 50%; background: var(--green-tint); color: var(--green-deep); display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 900; }
+  .hor .row .t { font-size: 16px; font-weight: 800; color: #1a2330; }
+  .hor .row .d { font-size: 13px; font-weight: 500; color: #4a5568; line-height: 1.7; margin-top: 3px; }
+  .hor .row .d b { color: #1a2330; font-weight: 800; }
+  .mw { display: flex; gap: 8px; margin-top: 8px; }
+  .mw span { font-size: 11.5px; font-weight: 800; padding: 5px 11px; border: 1.5px solid var(--green); color: var(--green-deep); background: #fff; }
+  .mw span.must { background: var(--green); color: #fff; }
+
+  /* ===== 活用イメージ ===== */
+  .uses { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 18px; }
+  .use { border: 1px solid var(--line); padding: 16px 18px 15px; position: relative; }
+  .use .top { display: flex; align-items: center; gap: 10px; }
+  .use .ic { width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex: 0 0 auto; }
+  .use .ic svg { width: 24px; height: 24px; }
+  .use.o .ic { background: var(--tint); color: var(--blue); }
+  .use.f .ic { background: var(--green-tint); color: var(--green-deep); }
+  .use .area { font-size: 11px; font-weight: 800; letter-spacing: .06em; }
+  .use.o .area { color: var(--blue); } .use.f .area { color: var(--green); }
+  .use .t { font-size: 15.5px; font-weight: 800; color: #1a2330; line-height: 1.35; }
+  .use .ba { display: flex; align-items: center; gap: 8px; margin-top: 12px; }
+  .use .ba div { flex: 1; padding: 7px 8px; text-align: center; }
+  .use .ba .bf { background: #f2f4f7; }
+  .use .ba .af { background: var(--green-tint); }
+  .use .ba .k { font-size: 10px; font-weight: 800; color: #8a93a3; }
+  .use .ba .af .k { color: var(--green); }
+  .use .ba .v { font-size: 17px; font-weight: 900; color: #1a2330; line-height: 1.2; }
+  .use .ba .af .v { color: var(--green-deep); }
+  .use .ba i { font-style: normal; color: var(--green-pale); font-size: 16px; font-weight: 900; }
+  .use .d { font-size: 12px; font-weight: 500; color: #4a5568; line-height: 1.6; margin-top: 9px; }
+
+  /* ===== ご費用 ===== */
+  .plans { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 18px; }
+  .plan { border: 1px solid var(--line); position: relative; }
+  .plan .ph { padding: 14px 20px; color: #fff; display: flex; align-items: center; gap: 14px; }
+  .plan.el .ph { background: var(--blue); }
+  .plan.ho .ph { background: var(--green); }
+  .plan .ph img { height: 46px; width: auto; background: #fff; border-radius: 50%; padding: 4px; }
+  .plan .ph .tg { font-size: 11px; font-weight: 800; letter-spacing: .1em; opacity: .85; }
+  .plan .ph .nm { font-size: 19px; font-weight: 900; line-height: 1.3; }
+  .plan .pb { padding: 16px 20px 16px; }
+  .plan .price { display: flex; align-items: baseline; gap: 6px; }
+  .plan .price .n { font-size: 40px; font-weight: 900; color: #1a2330; letter-spacing: -.01em; line-height: 1; }
+  .plan .price .u { font-size: 14px; font-weight: 800; color: #4a5568; }
+  .plan .sub2 { font-size: 12.5px; font-weight: 700; color: #6b7789; margin-top: 6px; }
+  .plan .sb { display: flex; align-items: center; gap: 10px; margin-top: 12px; padding: 9px 12px; }
+  .plan.el .sb { background: var(--tint); }
+  .plan.ho .sb { background: var(--green-tint); }
+  .plan .sb .k { font-size: 11.5px; font-weight: 800; color: #4a5568; }
+  .plan .sb .v { font-size: 17px; font-weight: 900; margin-left: auto; }
+  .plan.el .sb .v { color: var(--blue-bright); } .plan.ho .sb .v { color: var(--green-deep); }
+  .plan ul { list-style: none; margin-top: 10px; }
+  .plan li { font-size: 12.6px; font-weight: 600; color: #4a5568; line-height: 1.6; padding: 3px 0 3px 18px; position: relative; }
+  .plan li::before { content: "✓"; position: absolute; left: 0; top: 3px; font-size: 11px; font-weight: 900; }
+  .plan.el li::before { color: var(--blue); } .plan.ho li::before { color: var(--green); }
+  .plan li b { color: #1a2330; font-weight: 800; }
+  .sim { display: grid; grid-template-columns: 200px 1fr 1fr 1fr; margin-top: 14px; border: 1.5px solid var(--blue-deep); }
+  .sim > div { padding: 10px 16px; display: flex; flex-direction: column; justify-content: center; }
+  .sim .l { background: var(--blue-deep); color: #fff; font-size: 13px; font-weight: 800; line-height: 1.5; }
+  .sim .l small { font-size: 11px; font-weight: 700; color: #b7c6dc; }
+  .sim .c + .c { border-left: 1px solid var(--line); }
+  .sim .c .k { font-size: 11.5px; font-weight: 800; color: #6b7789; }
+  .sim .c .v { font-size: 22px; font-weight: 900; color: #1a2330; line-height: 1.25; }
+  .sim .c .v small { font-size: 12px; font-weight: 800; color: #4a5568; }
+  .sim .c.tot { background: var(--green-tint); }
+  .sim .c.tot .k { color: var(--green-deep); }
+  .sim .c.tot .v { color: var(--green-deep); font-size: 26px; }
+
+  /* ===== 費用対効果 ===== */
+  .calc { display: flex; align-items: stretch; margin-top: 20px; }
+  .calc .c { flex: 1; border: 1px solid var(--line); padding: 18px 14px; text-align: center; }
+  .calc .c .k { font-size: 12px; font-weight: 800; color: var(--blue); }
+  .calc .c .v { font-size: 34px; font-weight: 900; color: #1a2330; margin-top: 6px; line-height: 1.1; }
+  .calc .c .v small { font-size: 13px; font-weight: 800; color: #6b7789; margin-left: 2px; }
+  .calc .c .n { font-size: 11.3px; font-weight: 600; color: #7a8698; margin-top: 6px; line-height: 1.5; }
+  .calc .op { flex: 0 0 40px; display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 900; color: var(--blue-pale); }
+  .calc .c.res { background: var(--green); border-color: var(--green); color: #fff; flex: 1.3; }
+  .calc .c.res .k { color: #d6f1e4; } .calc .c.res .v { color: #fff; } .calc .c.res .v b { font-size: 44px; } .calc .c.res .v small { color: #d6f1e4; } .calc .c.res .n { color: #d6f1e4; }
+  .roi2 { display: grid; grid-template-columns: 1.35fr 1fr; gap: 20px; margin-top: 16px; }
+  .bars { border: 1px solid var(--line); padding: 16px 20px 18px; }
+  .bars .k { font-size: 12.5px; font-weight: 800; color: var(--blue-deep); display: flex; align-items: center; gap: 7px; }
+  .bars .k::before { content: ""; width: 4px; height: 12px; background: var(--blue); }
+  .bars .row { display: grid; grid-template-columns: 150px 1fr; align-items: center; gap: 12px; margin-top: 14px; }
+  .bars .lb { font-size: 13px; font-weight: 800; color: #1a2330; line-height: 1.35; }
+  .bars .lb small { display: block; font-size: 11px; font-weight: 600; color: #7a8698; }
+  .bars .bar { height: 32px; display: flex; align-items: center; background: #f4f6f8; }
+  .bars .bar span { height: 100%; display: flex; align-items: center; padding: 0 12px; font-size: 13.5px; font-weight: 900; color: #fff; white-space: nowrap; }
+  .bars .bar.cost span { background: #8a93a3; }
+  .bars .bar.gain span { background: var(--green); }
+  .payback { border: 1.5px solid var(--green); padding: 16px 20px; display: flex; align-items: center; gap: 18px; }
+  .payback .big { flex: 0 0 auto; text-align: center; }
+  .payback .big .v { font-size: 50px; font-weight: 900; color: var(--green); line-height: 1; }
+  .payback .big .v small { font-size: 15px; font-weight: 800; color: #4a5568; }
+  .payback .big .k { font-size: 11px; font-weight: 800; color: var(--green-deep); margin-top: 4px; }
+  .payback .t { font-size: 15px; font-weight: 800; color: #1a2330; line-height: 1.45; }
+  .payback .d { font-size: 12.5px; font-weight: 500; color: #4a5568; line-height: 1.7; margin-top: 4px; }
+  .payback .d b { color: #1a2330; font-weight: 800; }
+
+  /* ===== 次のステップ ===== */
+  .flow { display: flex; align-items: stretch; margin-top: 22px; }
+  .fs { flex: 1; border: 1px solid var(--line); padding: 18px 16px 16px; }
+  .fs .n { font-size: 11px; font-weight: 800; color: var(--blue-pale); letter-spacing: .12em; }
+  .fs .il { display: block; height: 78px; width: auto; margin: 6px 0 10px; }
+  .fs .t { font-size: 16.5px; font-weight: 800; color: #1a2330; line-height: 1.35; }
+  .fs .d { font-size: 12.6px; font-weight: 500; color: #4a5568; line-height: 1.7; margin-top: 7px; }
+  .fs .d b { color: #1a2330; font-weight: 800; }
+  .fs.go { background: var(--green); border-color: var(--green); }
+  .fs.go .n { color: #d6f1e4; } .fs.go .t { color: #fff; } .fs.go .d { color: #e6f6ee; } .fs.go .d b { color: #fff; }
+  .fs.go .il { background: #fff; border-radius: 50%; padding: 8px; }
+  .farr { flex: 0 0 26px; display: flex; align-items: center; justify-content: center; color: var(--blue-pale); font-size: 18px; font-weight: 900; }
+  .ask { display: grid; grid-template-columns: 1.25fr 1fr; gap: 16px; margin-top: 16px; }
+  .ask .c { border: 1.5px solid var(--blue); padding: 16px 20px; }
+  .ask .c .k { font-size: 12px; font-weight: 800; color: var(--blue); letter-spacing: .06em; }
+  .ask .c .i { display: flex; align-items: flex-start; gap: 10px; font-size: 13.8px; font-weight: 700; color: #1a2330; line-height: 1.55; margin-top: 9px; }
+  .ask .c .i > span { flex: 0 0 auto; width: 20px; height: 20px; background: var(--blue); color: #fff; font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+  .ask .c.dk { background: var(--blue-deep); border-color: var(--blue-deep); color: #fff; }
+  .ask .c.dk .k { color: var(--sky); }
+  .ask .c.dk .t { font-size: 18px; font-weight: 800; line-height: 1.5; margin-top: 8px; }
+  .ask .c.dk .t b { color: var(--green-pale); }
+  .ask .c.dk .d { font-size: 13px; font-weight: 600; color: #c4d2e6; line-height: 1.65; margin-top: 7px; }
+
+  /* 3列ガント（1ヶ月目・2ヶ月目・修了後） */
+  .gantt.g3 .hd, .gantt.g3 .rw { grid-template-columns: 220px 1fr 1fr 1.3fr; }
+  .gantt.g3 .rw { min-height: 66px; }
+  .gantt.g3 .bar { top: 13px; height: 40px; }
+  .gantt .mk { position: absolute; top: 10px; width: 46px; height: 46px; border-radius: 50%; background: var(--green); color: #fff; font-size: 15px; font-weight: 900; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.05; }
+  .gantt .mk small { font-size: 9px; font-weight: 800; }
+  /* ご費用と助成金 */
+  .fee { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 18px; }
+  .pcard { border: 1px solid var(--line); }
+  .pcard .ph { background: var(--green); color: #fff; padding: 14px 20px; display: flex; align-items: center; gap: 14px; }
+  .pcard .ph img { height: 46px; width: auto; background: #fff; border-radius: 50%; padding: 4px; }
+  .pcard .ph .tg { font-size: 11.5px; font-weight: 800; opacity: .88; }
+  .pcard .ph .nm { font-size: 20px; font-weight: 900; line-height: 1.3; }
+  .pcard .pb { padding: 16px 20px; }
+  .split .row { display: flex; align-items: baseline; justify-content: space-between; }
+  .split .row .k { font-size: 13px; font-weight: 800; color: #4a5568; }
+  .split .row .v { font-size: 26px; font-weight: 900; color: #8a93a3; }
+  .split .row .v small { font-size: 13px; margin-left: 2px; }
+  .split .row.res .k { color: var(--green-deep); }
+  .split .row.res .v { font-size: 42px; color: var(--green-deep); line-height: 1.1; }
+  .bar2 { display: flex; height: 36px; margin: 10px 0; }
+  .bar2 span { display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 900; color: #fff; white-space: nowrap; }
+  .bar2 .sub { background: var(--blue-pale); color: var(--blue-deep); }
+  .bar2 .own { background: var(--green); }
+  .pcard ul { list-style: none; margin-top: 10px; border-top: 1px dashed var(--line); padding-top: 8px; }
+  .pcard li { font-size: 12.6px; font-weight: 600; color: #4a5568; line-height: 1.6; padding: 3px 0 3px 18px; position: relative; }
+  .pcard li::before { content: "✓"; position: absolute; left: 0; top: 3px; font-size: 11px; font-weight: 900; color: var(--green); }
+  .pcard li b { color: #1a2330; font-weight: 800; }
+  .sflow { border: 1px solid var(--line); padding: 14px 20px; }
+  .sflow .h { font-size: 13px; font-weight: 800; color: var(--blue-deep); display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+  .sflow .h::before { content: ""; width: 5px; height: 14px; background: var(--blue); }
+  .sflow .st { display: flex; gap: 14px; padding: 9px 0; position: relative; }
+  .sflow .st:not(:last-child)::after { content: ""; position: absolute; left: 15px; top: 44px; bottom: -6px; width: 2px; background: var(--line); }
+  .sflow .st .n { flex: 0 0 auto; width: 32px; height: 32px; border-radius: 50%; background: var(--blue); color: #fff; font-size: 13px; font-weight: 900; display: flex; align-items: center; justify-content: center; }
+  .sflow .st:last-child .n { background: var(--green); }
+  .sflow .st .t { font-size: 14.5px; font-weight: 800; color: #1a2330; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .sflow .st .d { font-size: 12.3px; font-weight: 500; color: #4a5568; line-height: 1.6; margin-top: 2px; }
+  .sflow .st .d b { color: #1a2330; font-weight: 800; }
+  .warn { display: flex; gap: 14px; align-items: center; margin-top: 14px; background: var(--red-tint); border-left: 4px solid var(--red); padding: 11px 18px; font-size: 13.5px; font-weight: 700; color: #1a2330; line-height: 1.6; }
+  .warn > b { flex: 0 0 auto; color: #fff; background: var(--red); font-size: 12px; padding: 3px 10px; border-radius: 999px; }
+  .warn span b { color: var(--red); }
+
+  /* 余白の調整（各スライドを縦いっぱいに使う） */
+  .sum { margin-top: 26px; gap: 18px 20px; }
+  .sum .box { padding: 20px 22px; }
+  .sum .box .v { font-size: 18px; }
+  .sum .box .d { font-size: 13.5px; }
+  .duo > div { padding: 18px 18px; }
+  .duo img { height: 92px; }
+  .duo .t { font-size: 16.5px; }
+  .duo .d { font-size: 13px; }
+  .model { margin-top: 34px; }
+  .layer .lb { padding: 26px 24px; }
+  .layer .lb img { height: 96px; }
+  .layer .lb .t { font-size: 17.5px; }
+  .layer .lb .d { font-size: 14px; }
+  .layer .lh .nm small { display: block; font-size: 14px; font-weight: 800; margin-top: 2px; }
+  .gantt.g3 .rw { min-height: 82px; }
+  .gantt.g3 .bar { top: 19px; height: 44px; font-size: 13.5px; }
+  .gantt .mk { top: 15px; width: 52px; height: 52px; font-size: 17px; }
+  .gantt .mk small { font-size: 9.5px; }
+  .phase { margin-top: 24px; }
+  .phase .p { padding: 22px 20px; }
+  .phase .p .t { font-size: 16.5px; }
+  .phase .p .d { font-size: 13px; }
+  .stats { margin-top: 24px; }
+  .stat { padding: 24px 24px 22px; }
+  .stat .v { font-size: 54px; }
+  .stat .d { font-size: 13px; }
+  .elrow { margin-top: 20px; }
+  .card { padding: 22px 24px; }
+  .tools div { padding: 14px 6px 10px; }
+  .tools img { height: 40px; }
+  .tools p { font-size: 12.5px; }
+  .route span { padding: 13px 4px; font-size: 13px; }
+  .lms li { font-size: 14px; padding: 7px 0 7px 18px; }
+  .lms li::before { top: 15px; }
+  .hoh { margin-top: 30px; }
+  .hor .row { padding: 18px 0; }
+  .hor .row .t { font-size: 17px; }
+  .hor .row .d { font-size: 13.8px; }
+  .uses { gap: 18px; margin-top: 24px; }
+  .use { padding: 20px 20px 18px; }
+  .use .ba div { padding: 10px 8px; }
+  .use .ba .v { font-size: 20px; }
+  .use .d { font-size: 12.8px; }
+  .fee { margin-top: 24px; }
+  .pcard .pb { padding: 22px 24px; }
+  .bar2 { height: 42px; margin: 14px 0; }
+  .pcard li { font-size: 13.5px; padding: 5px 0 5px 18px; }
+  .sflow { padding: 20px 24px; }
+  .sflow .st { padding: 14px 0; }
+  .sflow .st:not(:last-child)::after { top: 50px; }
+  .sflow .st .t { font-size: 15.5px; }
+  .sflow .st .d { font-size: 13px; }
+  .warn { margin-top: 20px; padding: 14px 20px; font-size: 14px; }
+  .calc { margin-top: 26px; }
+  .calc .c { padding: 26px 14px; }
+  .roi2 { margin-top: 22px; }
+  .bars { padding: 20px 24px 24px; }
+  .bars .row { margin-top: 20px; }
+  .bars .bar { height: 38px; }
+  .payback { padding: 22px 26px; }
+  .payback .big .v { font-size: 64px; }
+  .payback .t { font-size: 17px; }
+  .payback .d { font-size: 13.8px; }
+  .flow { margin-top: 26px; }
+  .fs { padding: 22px 20px 22px; }
+  .fs .il { height: 96px; }
+  .fs .t { font-size: 18px; }
+  .fs .d { font-size: 13.5px; }
+  .ask { margin-top: 22px; }
+  .ask .c { padding: 22px 24px; }
+  .ask .c .i { font-size: 14.5px; margin-top: 12px; }
+  .ask .c.dk .t { font-size: 20px; }
+
+  /* ===== PDF出力 ===== */
+  @page { size: 1280px 720px; margin: 0; }
+  @media print {
+    body { padding: 0; background: #fff; }
+    * { box-shadow: none !important; }
+    .note { display: none; }
+    .deck { gap: 0; display: block; }
+    .slide-shell { width: 1280px; }
+    .slide-shell figcaption { display: none; }
+    .slide-shell .clip { height: 720px; overflow: hidden; border-radius: 0; box-shadow: none; }
+    .slide { transform: none; border: none; border-radius: 0; }
+    figure.slide-shell { page-break-after: always; break-after: page; margin: 0; }
+    figure.slide-shell:last-child { page-break-after: auto; }
+  }
+</style>
+
+<style id="ebook-embed-overrides">
+  body { padding: 0 !important; background: #e9edf3 !important; }
+  .note { display: none !important; }
+  .deck { gap: 16px !important; }
+  .slide-shell { width: 1280px !important; }
+  .slide-shell figcaption { display: none !important; }
+  .slide-shell .clip { height: 720px !important; border-radius: 0 !important; box-shadow: none !important; }
+  .slide { transform: none !important; border: none !important; border-radius: 0 !important; }
+</style>
+</head>
+<body>
+  <p class="note">株式会社東海グリーンワークス様 ご提案書（AI業務効率化研修・1名・助成金活用）</p>
+  <div class="deck">
+
+    <!-- ===== 01 表紙 ===== -->
+    <figure class="slide-shell"><div class="clip">
+      <div class="slide cv">
+        <svg class="leaf" style="left:-40px;top:-50px" width="220" height="220" viewBox="0 0 220 220"><circle cx="110" cy="110" r="110" fill="#eaf6f0"/></svg>
+        <p class="eyebrow">ご提案書</p>
+        <p class="to">株式会社東海グリーンワークス<small>御中</small></p>
+        <p class="t">まず1名から。<br>AIで<b>業務が回る</b>形をつくる。</p>
+        <p class="sub">AI業務効率化研修（eラーニング＋個別マンツーマン）のご提案</p>
+        <div class="chips"><span class="c1">eラーニング</span><span class="c2">ハンズオン（個別マンツーマン）</span><span class="c1" style="background:#fdf3dc;color:#8a5a00">助成金対象</span></div>
+        <p class="meta">2026年12月　｜　バイテック法人AI研修（株式会社AI棒）<br>担当：塩田</p>
+        <img class="il" src="/biz/ebooks/proposal-tokai-green-works-2612/assets/illus/cover.webp" alt="">
+        <img class="logo" src="/biz/ebooks/proposal-tokai-green-works-2612/assets/biz-logo.svg" alt="byTech BUSINESS">
+        <div class="panel">
+          <p class="ph">この資料の流れ</p>
+          <div class="pi"><span class="n">1</span><div><p class="pk">考え方</p><p class="pv">eラーニング × マンツーマンの2段構え</p></div></div>
+          <div class="pi"><span class="n">2</span><div><p class="pk">研修の中身</p><p class="pv">2ヶ月の流れ・eラーニング・ハンズオン</p></div></div>
+          <div class="pi"><span class="n">3</span><div><p class="pk">貴社での活用</p><p class="pv">事務所と現場、それぞれの使いどころ</p></div></div>
+          <div class="pi"><span class="n">4</span><div><p class="pk">費用と助成金</p><p class="pv">実質5万円・申請の流れ・費用対効果</p></div></div>
+          <span class="ring"></span>
+          <p class="conf">本資料は株式会社東海グリーンワークス様向けの<br>個別提案書です。社外への転載はご遠慮ください。</p>
+        </div>
+      </div>
+    </div><figcaption>01 表紙</figcaption></figure>
+
+    <!-- ===== 02 サマリー ===== -->
+    <figure class="slide-shell"><div class="clip">
+      <div class="slide">
+        <div class="s-body">
+        <p class="s-eyebrow">Summary｜この1枚でご判断いただけるように</p>
+        <img class="s-logo" src="/biz/ebooks/proposal-tokai-green-works-2612/assets/biz-logo.svg" alt="byTech BUSINESS">
+        <h2 class="s-title">1名の方が2ヶ月で、<b>動画で学び</b>、<b class="g">マンツーマンで業務に落とし込む</b>。<br>助成金を使って、実質5万円で始められます。</h2>
+        <div class="sum">
+          <div class="box wide">
+            <p class="k">ご提案｜AI業務効率化研修（2つの形式の組み合わせ）</p>
+            <div class="duo">
+              <div class="el"><img src="/biz/ebooks/proposal-tokai-green-works-2612/assets/illus/step-learn.webp" alt=""><div><p class="t"><span>eラーニング</span>｜基礎を学ぶ</p><p class="d">1,000本以上の動画で、ChatGPT・Gemini・Copilot・Claudeの基本から業務での使い方まで。好きな時間に受講できます。</p></div></div>
+              <div class="ho"><img src="/biz/ebooks/proposal-tokai-green-works-2612/assets/illus/support-meeting.webp" alt=""><div><p class="t"><span>ハンズオン</span>｜個別マンツーマン</p><p class="d">専任のAIコンサルタントが1対1で担当。貴社の実際の業務を題材に、AIで回る形にするところまで伴走します。</p></div></div>
+            </div>
+          </div>
+          <div class="box">
+            <p class="k">受講人数・期間</p>
+            <p class="v"><b>1名</b>　／　<b class="g">2ヶ月</b>（修了後も1年間サポート）</p>
+            <p class="d">月2回の個人面談＋月1回の全体面談、面談の間はチャットで相談できます。修了後も1年間、活用の相談にお答えします。</p>
+          </div>
+          <div class="box dk">
+            <p class="k">ご費用（税抜）</p>
+            <p class="v"><b>50,000</b>円<small>　助成金を使った場合の実質負担（定価200,000円）</small></p>
+            <p class="d">人材開発支援助成金の対象です。助成金を使うには、<b>研修開始の1ヶ月前までに計画届</b>を出す必要があります（P.8）。</p>
+          </div>
+        </div>
+        <div class="band g" style="margin-top:18px"><span>まず1名が<b>「AIで回る業務の型」</b>をつくり、それを社内に広げる足がかりにします。</span></div>
+        <p class="s-foot">© 株式会社AI棒　｜　金額はすべて税抜。助成金の可否・金額は貴社の規模や要件により変わります。</p><div class="s-num en"></div>
+        </div>
+      </div>
+    </div><figcaption>02 サマリー</figcaption></figure>
+
+    <!-- ===== 03 考え方 ===== -->
+    <figure class="slide-shell"><div class="clip">
+      <div class="slide">
+        <div class="s-body">
+        <p class="s-eyebrow">1｜考え方</p>
+        <img class="s-logo" src="/biz/ebooks/proposal-tokai-green-works-2612/assets/biz-logo.svg" alt="byTech BUSINESS">
+        <h2 class="s-title">動画で<b>「わかる」</b>、マンツーマンで<b class="g">「できる」</b>。2つを重ねて、業務を変える。</h2>
+        <p class="s-lead">動画だけでは「見て終わり」になりがちで、面談だけでは基礎の説明に時間をとられます。基礎は動画で、自分の業務への当てはめは講師と1対1で。役割を分けることで、2ヶ月で成果まで届きます。</p>
+        <div class="model">
+          <div class="layers">
+            <div class="layer top">
+              <div class="lh"><span class="tg">STEP 2｜できる</span><span class="nm">ハンズオン<small>個別マンツーマン</small></span></div>
+              <div class="lb"><img src="/biz/ebooks/proposal-tokai-green-works-2612/assets/illus/support-handson.webp" alt=""><div><p class="t">業務を1つずつ、AIで回る形に変える</p><p class="d">貴社の実務を題材に、講師と1対1で<b>明日から使える仕組み</b>まで作り込みます。</p></div></div>
+            </div>
+            <div class="layer base">
+              <div class="lh"><span class="tg">STEP 1｜わかる</span><span class="nm">eラーニング</span></div>
+              <div class="lb"><img src="/biz/ebooks/proposal-tokai-green-works-2612/assets/illus/step-learn.webp" alt=""><div><p class="t">AIの基本と使い方を、自分のペースで学ぶ</p><p class="d">スマホでも見られるので、<b>現場の合間にも</b>無理なく進められます。</p></div></div>
+            </div>
+          </div>
+          <div class="funnel">
+            <svg viewBox="0 0 300 330" aria-hidden="true">
+              <circle cx="150" cy="165" r="150" fill="#eef4fb"/>
+              <circle cx="150" cy="165" r="150" fill="none" stroke="#8fb0d8" stroke-width="2" stroke-dasharray="4 6"/>
+              <circle cx="150" cy="200" r="92" fill="#dfeaf7"/>
+              <circle cx="150" cy="238" r="52" fill="#2f9e6e"/>
+              <text x="150" y="62" text-anchor="middle" font-size="14" font-weight="800" fill="#2c5c9c">わかる</text>
+              <text x="150" y="82" text-anchor="middle" font-size="11.5" font-weight="700" fill="#6b7789">eラーニングで基礎</text>
+              <text x="150" y="142" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1a2e50">当てはめる</text>
+              <text x="150" y="160" text-anchor="middle" font-size="11" font-weight="700" fill="#6b7789">面談で自分の業務に</text>
+              <text x="150" y="236" text-anchor="middle" font-size="14" font-weight="900" fill="#fff">回せる</text>
+              <text x="150" y="254" text-anchor="middle" font-size="10.5" font-weight="700" fill="#e6f6ee">業務がAIで回る</text>
+            </svg>
+          </div>
+        </div>
+        <div class="band g" style="margin-top:16px"><span>まず1名が<b>「AIで回る業務の型」</b>をつくり、それを社内のほかの方へ広げていける状態をゴールにします。</span></div>
+        <p class="s-foot">© 株式会社AI棒</p><div class="s-num en"></div>
+        </div>
+      </div>
+    </div><figcaption>03 1｜考え方</figcaption></figure>
+
+    <!-- ===== 04 全体像 ===== -->
+    <figure class="slide-shell"><div class="clip">
+      <div class="slide">
+        <div class="s-body">
+        <p class="s-eyebrow">2｜研修の全体像</p>
+        <img class="s-logo" src="/biz/ebooks/proposal-tokai-green-works-2612/assets/biz-logo.svg" alt="byTech BUSINESS">
+        <h2 class="s-title">2ヶ月で<b>学ぶ → 当てはめる → 回す</b>。修了後も<b class="g">1年間</b>伴走します。</h2>
+        <div class="gantt g3">
+          <div class="hd"><div>　</div><div>1ヶ月目</div><div>2ヶ月目</div><div>修了後（1年間）</div></div>
+          <div class="rw">
+            <div class="lb"><p class="t">eラーニング</p><p class="d">好きな時間に視聴</p></div>
+            <div class="cell"></div><div class="cell"></div><div class="cell"></div>
+            <span class="bar el" style="left:226px;width:278px">必修：AIの基本と社内ルール</span>
+            <span class="bar el2" style="left:510px;width:276px">業務・ツール別のコース</span>
+          </div>
+          <div class="rw">
+            <div class="lb"><p class="t">個人面談</p><p class="d">月2回・講師と1対1</p></div>
+            <div class="cell"></div><div class="cell"></div><div class="cell"></div>
+            <span class="mk" style="left:280px">1<small>棚卸し</small></span>
+            <span class="mk" style="left:420px">2<small>実装</small></span>
+            <span class="mk" style="left:566px">3<small>実装</small></span>
+            <span class="mk" style="left:706px">4<small>仕上げ</small></span>
+          </div>
+          <div class="rw">
+            <div class="lb"><p class="t">全体面談・チャット</p><p class="d">月1回／随時</p></div>
+            <div class="cell"></div><div class="cell"></div><div class="cell"></div>
+            <span class="bar ho" style="left:226px;width:560px">チャットでいつでも相談（全体面談で成果を共有）</span>
+          </div>
+          <div class="rw">
+            <div class="lb"><p class="t">伴走サポート</p><p class="d">社内に広げる段階</p></div>
+            <div class="cell"></div><div class="cell"></div><div class="cell"></div>
+            <span class="bar ad" style="left:798px;width:362px">修了後も1年間、活用の相談に対応</span>
+          </div>
+        </div>
+        <div class="phase">
+          <div class="p"><span class="n" style="background:var(--blue)">1</span><div><p class="t">学ぶ</p><p class="d">eラーニングでAIの基本と<br>使い方を身につける</p></div></div>
+          <div class="p"><span class="n" style="background:var(--green)">2</span><div><p class="t">当てはめる</p><p class="d">面談で、自分の業務を<br>AIで回る形に変える</p></div></div>
+          <div class="p"><span class="n" style="background:var(--blue-deep)">3</span><div><p class="t">回す・広げる</p><p class="d">できた型を毎日の業務で使い、<br>社内のほかの方へ展開</p></div></div>
+        </div>
+        <p class="s-foot">© 株式会社AI棒　｜　開始時期は、助成金の計画届の提出日から逆算して決めます（P.8）。</p><div class="s-num en"></div>
+        </div>
+      </div>
+    </div><figcaption>04 2｜研修の全体像</figcaption></figure>
+
+    <!-- ===== 05 eラーニング ===== -->
+    <figure class="slide-shell"><div class="clip">
+      <div class="slide">
+        <div class="s-body">
+        <p class="s-eyebrow">3｜eラーニングの中身</p>
+        <img class="s-logo" src="/biz/ebooks/proposal-tokai-green-works-2612/assets/biz-logo.svg" alt="byTech BUSINESS">
+        <h2 class="s-title">スマホでも学べる動画で、<b>AIの基礎</b>を自分のペースで身につける。</h2>
+        <div class="stats">
+          <div class="stat"><p class="k">レッスン動画</p><p class="v">1,000<small>本以上</small></p><p class="d">基本操作から資料作成・業務の自動化まで</p><span class="bg"></span></div>
+          <div class="stat"><p class="k">対応するAIツール</p><p class="v">4<small>種類</small></p><p class="d">ChatGPT・Gemini・Copilot・Claude</p><span class="bg"></span></div>
+          <div class="stat" style="background:var(--green-tint)"><p class="k" style="color:var(--green)">1本あたり</p><p class="v" style="color:var(--green-deep)">数分<small>〜</small></p><p class="d">移動や休憩のすき間時間に、現場からでも</p><span class="bg" style="background:rgba(47,158,110,.1)"></span></div>
+        </div>
+        <div class="elrow">
+          <div class="card">
+            <p class="h">学べるツール</p>
+            <div class="tools">
+              <div><img src="/biz/ebooks/proposal-tokai-green-works-2612/assets/ui/chatgpt.webp" alt=""><p>ChatGPT</p></div>
+              <div><img src="/biz/ebooks/proposal-tokai-green-works-2612/assets/ui/gemini.webp" alt=""><p>Gemini</p></div>
+              <div><img src="/biz/ebooks/proposal-tokai-green-works-2612/assets/ui/copilot.webp" alt=""><p>Copilot</p></div>
+              <div><img src="/biz/ebooks/proposal-tokai-green-works-2612/assets/ui/claude.svg" alt=""><p>Claude</p></div>
+            </div>
+            <p class="h" style="margin-top:16px">おすすめの受講順</p>
+            <div class="route"><span>AIの基本と<br>社内ルール</span><i>›</i><span>文章・メール<br>づくり</span><i>›</i><span>資料・表の<br>作成</span><i>›</i><span>業務の<br>自動化</span></div>
+          </div>
+          <div class="card">
+            <p class="h">専用LMSで、受講状況が見える</p>
+            <div class="lms">
+              <svg class="chart" width="150" height="150" viewBox="0 0 128 128" aria-hidden="true">
+                <circle cx="64" cy="64" r="50" fill="none" stroke="#eef4fb" stroke-width="16"/>
+                <circle cx="64" cy="64" r="50" fill="none" stroke="#2f9e6e" stroke-width="16" stroke-dasharray="251 314" transform="rotate(-90 64 64)" stroke-linecap="butt"/>
+                <text x="64" y="64" text-anchor="middle" font-size="24" font-weight="900" fill="#1a2e50">80%</text>
+                <text x="64" y="79" text-anchor="middle" font-size="8.5" font-weight="700" fill="#6b7789">進み具合（例）</text>
+              </svg>
+              <ul>
+                <li>どこまで見たかを<b>ご担当者・上司の方も確認</b>できる</li>
+                <li>面談の前に講師が進み具合を見て<b>つまずきを先回り</b></li>
+                <li>修了後も<b>社内の方の受講</b>に広げられる</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <p class="s-foot">© 株式会社AI棒</p><div class="s-num en"></div>
+        </div>
+      </div>
+    </div><figcaption>05 3｜eラーニングの中身</figcaption></figure>
+
+    <!-- ===== 06 ハンズオン ===== -->
+    <figure class="slide-shell"><div class="clip">
+      <div class="slide">
+        <div class="s-body">
+        <p class="s-eyebrow">4｜ハンズオン（個別マンツーマン）の中身</p>
+        <img class="s-logo" src="/biz/ebooks/proposal-tokai-green-works-2612/assets/biz-logo.svg" alt="byTech BUSINESS">
+        <h2 class="s-title">専任の講師が1対1で、<b class="g">貴社の実際の業務</b>をAIで回る形にする。</h2>
+        <div class="hoh">
+          <div class="cyc">
+            <svg viewBox="0 0 430 430" aria-hidden="true">
+              <circle cx="215" cy="215" r="150" fill="none" stroke="#eaf6f0" stroke-width="36"/>
+              <circle cx="215" cy="215" r="150" fill="none" stroke="#9fd5bb" stroke-width="3" stroke-dasharray="8 8"/>
+              <path d="M 330 118 l 14 -2 l -4 14" fill="none" stroke="#2f9e6e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M 312 330 l 2 14 l -14 -4" fill="none" stroke="#2f9e6e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M 100 312 l -14 2 l 4 -14" fill="none" stroke="#2f9e6e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M 118 100 l -2 -14 l 14 4" fill="none" stroke="#2f9e6e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <div class="ctr"><img src="/biz/ebooks/proposal-tokai-green-works-2612/assets/illus/support-meeting.webp" alt=""><p class="t">2ヶ月で<br>このサイクルをくり返す</p></div>
+            <div class="nd on" style="left:140px;top:28px"><div class="c">01</div><p class="t">業務の棚卸し</p><p class="d">課題を決める</p></div>
+            <div class="nd" style="left:286px;top:174px"><div class="c">02</div><p class="t">個人面談</p><p class="d">月2回・やり方を決める</p></div>
+            <div class="nd" style="left:140px;top:318px"><div class="c">03</div><p class="t">実務で試す</p><p class="d">チャットで随時相談</p></div>
+            <div class="nd" style="left:-6px;top:174px"><div class="c">04</div><p class="t">全体面談</p><p class="d">月1回・成果を共有</p></div>
+          </div>
+          <div class="hor">
+            <div class="row"><span class="ic">01</span><div><p class="t">最初に、取り組む業務を決める</p><p class="d">業務を棚卸しし、研修期間中に取り組む課題を決めます。</p><div class="mw"><span class="must">Must｜必ず達成する</span><span>Want｜できれば達成したい</span></div></div></div>
+            <div class="row"><span class="ic">02</span><div><p class="t">題材は、貴社の実際の仕事</p><p class="d">サンプルではなく、<b>見積書・報告書・日報など実物</b>を使うので、研修で作ったものがそのまま明日から使えます。</p></div></div>
+            <div class="row"><span class="ic">03</span><div><p class="t">面談の間も、チャットで相談できる</p><p class="d">つまずいたらすぐ質問。<b>次の面談まで手が止まらない</b>ようにします。</p></div></div>
+            <div class="row" style="border-bottom:none"><span class="ic">04</span><div><p class="t">修了後も1年間、伴走します</p><p class="d">社内に広げる段階で出てくる相談にも、<b>引き続きお答えします</b>。</p></div></div>
+          </div>
+        </div>
+        <p class="s-foot">© 株式会社AI棒</p><div class="s-num en"></div>
+        </div>
+      </div>
+    </div><figcaption>06 4｜ハンズオン（個別マンツーマン）の中身</figcaption></figure>
+
+    <!-- ===== 07 活用イメージ ===== -->
+    <figure class="slide-shell"><div class="clip">
+      <div class="slide">
+        <div class="s-body">
+        <p class="s-eyebrow">5｜貴社での活用イメージ</p>
+        <img class="s-logo" src="/biz/ebooks/proposal-tokai-green-works-2612/assets/biz-logo.svg" alt="byTech BUSINESS">
+        <h2 class="s-title">事務所でも、<b class="g">現場でも</b>。毎日の「書く・まとめる」をAIに任せる。</h2>
+        <div class="uses">
+          <div class="use o">
+            <div class="top"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span><div><p class="area">事務所</p><p class="t">見積書・提案書のたたき台</p></div></div>
+            <div class="ba"><div class="bf"><p class="k">いま</p><p class="v">60分</p></div><i>›</i><div class="af"><p class="k">AIで</p><p class="v">20分</p></div></div>
+            <p class="d">過去の見積とお客様の要望から、項目と説明文の下書きを作る。</p>
+          </div>
+          <div class="use f">
+            <div class="top"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></svg></span><div><p class="area">現場</p><p class="t">施工・作業報告書</p></div></div>
+            <div class="ba"><div class="bf"><p class="k">いま</p><p class="v">45分</p></div><i>›</i><div class="af"><p class="k">AIで</p><p class="v">15分</p></div></div>
+            <p class="d">現場写真とメモから、報告書の文章と写真の説明をまとめる。</p>
+          </div>
+          <div class="use f">
+            <div class="top"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V12"/><path d="M12 12c0-5 3-8 8-8 0 5-3 8-8 8z"/><path d="M12 15c0-4-2.5-6.5-7-6.5 0 4 2.5 6.5 7 6.5z"/></svg></span><div><p class="area">現場</p><p class="t">植栽・管理の計画とご提案</p></div></div>
+            <div class="ba"><div class="bf"><p class="k">いま</p><p class="v">90分</p></div><i>›</i><div class="af"><p class="k">AIで</p><p class="v">30分</p></div></div>
+            <p class="d">樹種や季節の作業を整理し、年間の管理計画や提案文を作る。</p>
+          </div>
+          <div class="use o">
+            <div class="top"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><div><p class="area">事務所</p><p class="t">お問い合わせ・メールの返信</p></div></div>
+            <div class="ba"><div class="bf"><p class="k">いま</p><p class="v">15分</p></div><i>›</i><div class="af"><p class="k">AIで</p><p class="v">5分</p></div></div>
+            <p class="d">問い合わせ内容を読み取り、ていねいな返信文の下書きを作る。</p>
+          </div>
+          <div class="use f">
+            <div class="top"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6v3H9z"/><path d="M7 5H5v16h14V5h-2"/><path d="M8.5 12l2 2 4-4M8.5 17h7"/></svg></span><div><p class="area">現場</p><p class="t">日報・安全書類</p></div></div>
+            <div class="ba"><div class="bf"><p class="k">いま</p><p class="v">30分</p></div><i>›</i><div class="af"><p class="k">AIで</p><p class="v">10分</p></div></div>
+            <p class="d">話した内容を文字にして、日報や危険予知（KY）の記録に整える。</p>
+          </div>
+          <div class="use o">
+            <div class="top"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></span><div><p class="area">事務所</p><p class="t">実績・数字の集計</p></div></div>
+            <div class="ba"><div class="bf"><p class="k">いま</p><p class="v">120分</p></div><i>›</i><div class="af"><p class="k">AIで</p><p class="v">30分</p></div></div>
+            <p class="d">案件や作業時間の表から、月ごとの集計とグラフを作る。</p>
+          </div>
+        </div>
+        <div class="band g" style="margin-top:14px"><span>実際にどの業務から取り組むかは、ハンズオンの最初の<b>業務の棚卸し</b>で、貴社と一緒に決めます。</span></div>
+        <p class="s-foot">© 株式会社AI棒　｜　時間は一般的な目安です。業務の内容により変わります。</p><div class="s-num en"></div>
+        </div>
+      </div>
+    </div><figcaption>07 5｜貴社での活用イメージ</figcaption></figure>
+
+    <!-- ===== 08 ご費用と助成金 ===== -->
+    <figure class="slide-shell"><div class="clip">
+      <div class="slide">
+        <div class="s-body">
+        <p class="s-eyebrow">6｜ご費用と助成金</p>
+        <img class="s-logo" src="/biz/ebooks/proposal-tokai-green-works-2612/assets/biz-logo.svg" alt="byTech BUSINESS">
+        <h2 class="s-title">定価20万円のうち<b>15万円が助成</b>され、<b class="g">実質5万円</b>で受講できます。</h2>
+        <div class="fee">
+          <div class="pcard">
+            <div class="ph"><img src="/biz/ebooks/proposal-tokai-green-works-2612/assets/illus/support-meeting.webp" alt=""><div><p class="tg">eラーニング＋個別マンツーマン（2ヶ月）</p><p class="nm">AI業務効率化研修　1名</p></div></div>
+            <div class="pb">
+              <div class="split">
+                <div class="row"><span class="k">研修費用（定価）</span><span class="v">200,000<small>円</small></span></div>
+                <div class="bar2"><span class="sub" style="width:75%">助成金 150,000円</span><span class="own" style="width:25%">5万円</span></div>
+                <div class="row res"><span class="k">実質のご負担</span><span class="v">50,000<small>円</small></span></div>
+              </div>
+              <ul>
+                <li>eラーニング（1,000本以上）が<b>受講期間中は見放題</b></li>
+                <li>月2回の個人面談＋月1回の全体面談・<b>チャット相談</b></li>
+                <li>修了後も<b>1年間の伴走サポート</b></li>
+              </ul>
+            </div>
+          </div>
+          <div class="sflow">
+            <p class="h">助成金（人材開発支援助成金）を受け取るまでの流れ</p>
+            <div class="st"><span class="n">1</span><div><p class="t">計画届を提出<span class="pill a">開始の1ヶ月前まで</span></p><p class="d">訓練計画などを労働局へ。<b>書類づくりは当社がご案内</b>します。</p></div></div>
+            <div class="st"><span class="n">2</span><div><p class="t">お申し込み・お支払い<span class="pill b">計画届のあと</span></p><p class="d">研修費用はいったん<b>全額お支払い</b>いただきます。</p></div></div>
+            <div class="st"><span class="n">3</span><div><p class="t">研修を受講<span class="pill g">2ヶ月</span></p><p class="d">eラーニングと面談で、計画どおりに受講します。</p></div></div>
+            <div class="st"><span class="n">4</span><div><p class="t">支給申請 → 助成金の受け取り<span class="pill b">終了後2ヶ月以内</span></p><p class="d">審査を経て、助成金が振り込まれます。</p></div></div>
+          </div>
+        </div>
+        <div class="warn"><b>ご注意</b><span>契約・お支払いを<b>計画届の前</b>にしてしまうと、助成金の対象外になります。お申し込みは計画届を出したあとにお願いします。</span></div>
+        <p class="s-foot">© 株式会社AI棒　｜　金額は税抜。受講者が雇用保険の被保険者であることなどの要件があります。助成金の可否・金額は貴社の規模や要件により変わります。</p><div class="s-num en"></div>
+        </div>
+      </div>
+    </div><figcaption>08 6｜ご費用と助成金</figcaption></figure>
+
+    <!-- ===== 09 費用対効果 ===== -->
+    <figure class="slide-shell"><div class="clip">
+      <div class="slide">
+        <div class="s-body">
+        <p class="s-eyebrow">7｜費用対効果</p>
+        <img class="s-logo" src="/biz/ebooks/proposal-tokai-green-works-2612/assets/biz-logo.svg" alt="byTech BUSINESS">
+        <h2 class="s-title">1日30分の短縮で、<b class="g">年間約30万円</b>。<br>実質5万円の研修費は<b>約2ヶ月で回収</b>できます。</h2>
+        <div class="calc">
+          <div class="c"><p class="k">1日あたりの短縮</p><p class="v">30<small>分</small></p><p class="n">書類・メール・報告の<br>下書きをAIに任せた場合</p></div>
+          <span class="op">×</span>
+          <div class="c"><p class="k">年間の稼働日</p><p class="v">240<small>日</small></p><p class="n">月20日 × 12ヶ月</p></div>
+          <span class="op">＝</span>
+          <div class="c"><p class="k">年間の短縮時間</p><p class="v">120<small>時間</small></p><p class="n">1ヶ月あたり<br>約10時間</p></div>
+          <span class="op">×</span>
+          <div class="c"><p class="k">人件費（時給換算）</p><p class="v">2,500<small>円</small></p><p class="n">社会保険料などを<br>含めた目安</p></div>
+          <span class="op">＝</span>
+          <div class="c res"><p class="k">受講者1名 年間の効果</p><p class="v"><b>30</b><small>万円</small></p><p class="n">月あたり約2.5万円</p></div>
+        </div>
+        <div class="roi2">
+          <div class="bars">
+            <p class="k">受講者1名の費用と効果（1年間）</p>
+            <div class="row"><p class="lb">研修費用<small>助成金を使った場合</small></p><div class="bar cost"><span style="width:16.7%">5万円</span></div></div>
+            <div class="row"><p class="lb">研修費用<small>定価</small></p><div class="bar cost"><span style="width:66.7%">20万円</span></div></div>
+            <div class="row"><p class="lb">1年間の効果<small>1日30分の短縮</small></p><div class="bar gain"><span style="width:100%">30万円</span></div></div>
+          </div>
+          <div class="payback">
+            <div class="big"><p class="v">2<small>ヶ月</small></p><p class="k">で回収</p></div>
+            <div><p class="t">研修の修了とほぼ同時に、元が取れる計算です。</p><p class="d">さらに、つくった「業務の型」を社内のほかの方へ広げれば、<b>効果は人数分</b>ふえていきます。</p></div>
+          </div>
+        </div>
+        <p class="s-foot">© 株式会社AI棒　｜　短縮時間・時給は一般的な前提を置いた試算です。実際の効果は、ハンズオンの業務の棚卸しで貴社の数字に置き換えてお出しします。</p><div class="s-num en"></div>
+        </div>
+      </div>
+    </div><figcaption>09 7｜費用対効果</figcaption></figure>
+
+    <!-- ===== 10 次のステップ ===== -->
+    <figure class="slide-shell"><div class="clip">
+      <div class="slide">
+        <div class="s-body">
+        <p class="s-eyebrow">8｜導入の流れ</p>
+        <img class="s-logo" src="/biz/ebooks/proposal-tokai-green-works-2612/assets/biz-logo.svg" alt="byTech BUSINESS">
+        <h2 class="s-title">助成金の<b>計画届から逆算</b>して、研修開始まで4つのステップで進めます。</h2>
+        <div class="flow">
+          <div class="fs"><p class="n">STEP 01</p><img class="il" src="/biz/ebooks/proposal-tokai-green-works-2612/assets/illus/step-03.webp" alt=""><p class="t">お打ち合わせ</p><p class="d">受講される方・<b>最初に取り組む業務</b>・開始時期を決めます。</p></div>
+          <span class="farr">›</span>
+          <div class="fs"><p class="n">STEP 02</p><img class="il" src="/biz/ebooks/proposal-tokai-green-works-2612/assets/illus/step-01.webp" alt=""><p class="t">計画届の提出</p><p class="d"><b>開始の1ヶ月前まで</b>に労働局へ。必要な書類は当社がご案内します。</p></div>
+          <span class="farr">›</span>
+          <div class="fs"><p class="n">STEP 03</p><img class="il" src="/biz/ebooks/proposal-tokai-green-works-2612/assets/illus/step-02.webp" alt=""><p class="t">お申し込み・事前説明</p><p class="d">計画届のあとにお申し込み。受講される方へ<b>進め方とLMSの使い方</b>をご説明します。</p></div>
+          <span class="farr">›</span>
+          <div class="fs go"><p class="n">STEP 04</p><img class="il" src="/biz/ebooks/proposal-tokai-green-works-2612/assets/illus/step-04.webp" alt=""><p class="t">研修スタート</p><p class="d">eラーニングの受講開始。初回の面談は<b>業務の棚卸し</b>から始めます。</p></div>
+        </div>
+        <div class="ask">
+          <div class="c">
+            <p class="k">次のお打ち合わせで決めたいこと</p>
+            <p class="i"><span>1</span>受講される方（1名）と、その方の主なお仕事</p>
+            <p class="i"><span>2</span>マンツーマンで最初に取り組みたい業務</p>
+            <p class="i"><span>3</span>研修の開始日（例：2月1日開始なら、12月末までに計画届を提出）</p>
+          </div>
+          <div class="c dk">
+            <p class="k">まずはここから</p>
+            <p class="t">まず1名で<b>「AIで回る業務」</b>をつくり、社内に広げていきましょう。</p>
+            <p class="d">ご不明点は担当の塩田まで、お気軽にお問い合わせください。</p>
+          </div>
+        </div>
+        <p class="s-foot">© 株式会社AI棒</p><div class="s-num en"></div>
+        </div>
+      </div>
+    </div><figcaption>10 8｜導入の流れ</figcaption></figure>
+
+  </div>
+</body>
+</html>
