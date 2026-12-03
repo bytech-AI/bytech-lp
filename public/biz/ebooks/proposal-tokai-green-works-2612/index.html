@@ -316,8 +316,8 @@
   .ask .c.dk .t b { color: var(--green-pale); }
   .ask .c.dk .d { font-size: 13px; font-weight: 600; color: #c4d2e6; line-height: 1.65; margin-top: 7px; }
 
-  /* 3列ガント（1ヶ月目・2ヶ月目・修了後） */
-  .gantt.g3 .hd, .gantt.g3 .rw { grid-template-columns: 220px 1fr 1fr 1.3fr; }
+  /* 2ヶ月ガント（1ヶ月目・2ヶ月目） */
+  .gantt.g3 .hd, .gantt.g3 .rw { grid-template-columns: 220px 1fr 1fr; }
   .gantt.g3 .rw { min-height: 66px; }
   .gantt.g3 .bar { top: 13px; height: 40px; }
   .gantt .mk { position: absolute; top: 10px; width: 46px; height: 46px; border-radius: 50%; background: var(--green); color: #fff; font-size: 15px; font-weight: 900; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.05; }
@@ -373,9 +373,9 @@
   .layer .lb .t { font-size: 17.5px; }
   .layer .lb .d { font-size: 14px; }
   .layer .lh .nm small { display: block; font-size: 14px; font-weight: 800; margin-top: 2px; }
-  .gantt.g3 .rw { min-height: 82px; }
-  .gantt.g3 .bar { top: 19px; height: 44px; font-size: 13.5px; }
-  .gantt .mk { top: 15px; width: 52px; height: 52px; font-size: 17px; }
+  .gantt.g3 .rw { min-height: 104px; }
+  .gantt.g3 .bar { top: 28px; height: 48px; font-size: 14.5px; }
+  .gantt .mk { top: 24px; width: 56px; height: 56px; font-size: 18px; }
   .gantt .mk small { font-size: 9.5px; }
   .phase { margin-top: 24px; }
   .phase .p { padding: 22px 20px; }
@@ -503,8 +503,8 @@
           </div>
           <div class="box">
             <p class="k">受講人数・期間</p>
-            <p class="v"><b>1名</b>　／　<b class="g">2ヶ月</b>（修了後も1年間サポート）</p>
-            <p class="d">月2回の個人面談＋月1回の全体面談、面談の間はチャットで相談できます。修了後も1年間、活用の相談にお答えします。</p>
+            <p class="v"><b>1名</b>　／　<b class="g">2ヶ月</b>（eラーニング＋マンツーマン）</p>
+            <p class="d">月2回の個人面談＋月1回の全体面談、面談の間はチャットで相談できます。最後の面談で、社内に広げる手順までまとめます。</p>
           </div>
           <div class="box dk">
             <p class="k">ご費用（税抜）</p>
@@ -564,32 +564,27 @@
         <div class="s-body">
         <p class="s-eyebrow">2｜研修の全体像</p>
         <img class="s-logo" src="/biz/ebooks/proposal-tokai-green-works-2612/assets/biz-logo.svg" alt="byTech BUSINESS">
-        <h2 class="s-title">2ヶ月で<b>学ぶ → 当てはめる → 回す</b>。修了後も<b class="g">1年間</b>伴走します。</h2>
+        <h2 class="s-title">2ヶ月で<b>学ぶ</b> → <b class="g">当てはめる</b> → <b>回す</b>。</h2>
         <div class="gantt g3">
-          <div class="hd"><div>　</div><div>1ヶ月目</div><div>2ヶ月目</div><div>修了後（1年間）</div></div>
+          <div class="hd"><div>　</div><div>1ヶ月目</div><div>2ヶ月目</div></div>
           <div class="rw">
             <div class="lb"><p class="t">eラーニング</p><p class="d">好きな時間に視聴</p></div>
-            <div class="cell"></div><div class="cell"></div><div class="cell"></div>
-            <span class="bar el" style="left:226px;width:278px">必修：AIの基本と社内ルール</span>
-            <span class="bar el2" style="left:510px;width:276px">業務・ツール別のコース</span>
+            <div class="cell"></div><div class="cell"></div>
+            <span class="bar el" style="left:226px;width:462px">必修：AIの基本と社内ルール</span>
+            <span class="bar el2" style="left:700px;width:462px">業務・ツール別のコース</span>
           </div>
           <div class="rw">
             <div class="lb"><p class="t">個人面談</p><p class="d">月2回・講師と1対1</p></div>
-            <div class="cell"></div><div class="cell"></div><div class="cell"></div>
-            <span class="mk" style="left:280px">1<small>棚卸し</small></span>
-            <span class="mk" style="left:420px">2<small>実装</small></span>
-            <span class="mk" style="left:566px">3<small>実装</small></span>
-            <span class="mk" style="left:706px">4<small>仕上げ</small></span>
+            <div class="cell"></div><div class="cell"></div>
+            <span class="mk" style="left:312px">1<small>棚卸し</small></span>
+            <span class="mk" style="left:549px">2<small>実装</small></span>
+            <span class="mk" style="left:786px">3<small>実装</small></span>
+            <span class="mk" style="left:1023px">4<small>仕上げ</small></span>
           </div>
           <div class="rw">
             <div class="lb"><p class="t">全体面談・チャット</p><p class="d">月1回／随時</p></div>
-            <div class="cell"></div><div class="cell"></div><div class="cell"></div>
-            <span class="bar ho" style="left:226px;width:560px">チャットでいつでも相談（全体面談で成果を共有）</span>
-          </div>
-          <div class="rw">
-            <div class="lb"><p class="t">伴走サポート</p><p class="d">社内に広げる段階</p></div>
-            <div class="cell"></div><div class="cell"></div><div class="cell"></div>
-            <span class="bar ad" style="left:798px;width:362px">修了後も1年間、活用の相談に対応</span>
+            <div class="cell"></div><div class="cell"></div>
+            <span class="bar ho" style="left:226px;width:936px">チャットでいつでも相談（全体面談で成果を共有）</span>
           </div>
         </div>
         <div class="phase">
@@ -638,7 +633,7 @@
               <ul>
                 <li>どこまで見たかを<b>ご担当者・上司の方も確認</b>できる</li>
                 <li>面談の前に講師が進み具合を見て<b>つまずきを先回り</b></li>
-                <li>修了後も<b>社内の方の受講</b>に広げられる</li>
+                <li>自分の<b>学習ペースがつかみやすい</b></li>
               </ul>
             </div>
           </div>
@@ -675,7 +670,7 @@
             <div class="row"><span class="ic">01</span><div><p class="t">最初に、取り組む業務を決める</p><p class="d">業務を棚卸しし、研修期間中に取り組む課題を決めます。</p><div class="mw"><span class="must">Must｜必ず達成する</span><span>Want｜できれば達成したい</span></div></div></div>
             <div class="row"><span class="ic">02</span><div><p class="t">題材は、貴社の実際の仕事</p><p class="d">サンプルではなく、<b>見積書・報告書・日報など実物</b>を使うので、研修で作ったものがそのまま明日から使えます。</p></div></div>
             <div class="row"><span class="ic">03</span><div><p class="t">面談の間も、チャットで相談できる</p><p class="d">つまずいたらすぐ質問。<b>次の面談まで手が止まらない</b>ようにします。</p></div></div>
-            <div class="row" style="border-bottom:none"><span class="ic">04</span><div><p class="t">修了後も1年間、伴走します</p><p class="d">社内に広げる段階で出てくる相談にも、<b>引き続きお答えします</b>。</p></div></div>
+            <div class="row" style="border-bottom:none"><span class="ic">04</span><div><p class="t">最後に、社内に広げる手順をまとめる</p><p class="d">つくった業務の型を、<b>ほかの方も使える手順書</b>にして修了します。</p></div></div>
           </div>
         </div>
         <p class="s-foot">© 株式会社AI棒</p><div class="s-num en"></div>
@@ -747,7 +742,7 @@
               <ul>
                 <li>eラーニング（1,000本以上）が<b>受講期間中は見放題</b></li>
                 <li>月2回の個人面談＋月1回の全体面談・<b>チャット相談</b></li>
-                <li>修了後も<b>1年間の伴走サポート</b></li>
+                <li>業務の棚卸しから<b>実装まで講師が担当</b></li>
               </ul>
             </div>
           </div>
