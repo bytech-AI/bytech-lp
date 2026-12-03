@@ -432,6 +432,22 @@
   .ask .c .i { font-size: 14.5px; margin-top: 12px; }
   .ask .c.dk .t { font-size: 20px; }
 
+  /* 導入の流れ：実施済み・イマココ */
+  .flow .fs { position: relative; padding: 22px 16px 18px; }
+  .flow .fs .il { height: 84px; }
+  .flow .fs .t { font-size: 16.5px; }
+  .flow .fs .d { font-size: 12.8px; }
+  .flow .farr { flex: 0 0 22px; }
+  .fs .badge { position: absolute; top: -13px; left: 14px; font-size: 12px; font-weight: 900; padding: 4px 12px; border-radius: 999px; letter-spacing: .04em; }
+  .fs.done { background: #f4f6f8; border-color: #e3e8ef; }
+  .fs.done .il { opacity: .45; filter: grayscale(1); }
+  .fs.done .t, .fs.done .d { color: #8a93a3; }
+  .fs.done .badge { background: #8a93a3; color: #fff; }
+  .fs.now { border: 3px solid var(--amber); background: #fffaf0; box-shadow: 0 6px 18px rgba(240,180,41,.25); }
+  .fs.now .badge { background: var(--amber); color: #1a2330; font-size: 13px; }
+  .fs.now .badge::after { content: ""; position: absolute; left: 50%; bottom: -6px; transform: translateX(-50%); border: 6px solid transparent; border-bottom: none; border-top-color: var(--amber); }
+  .fs.now .n { color: #c48a00; }
+
   /* ===== PDF出力 ===== */
   @page { size: 1280px 720px; margin: 0; }
   @media print {
@@ -791,15 +807,17 @@
         <div class="s-body">
         <p class="s-eyebrow">8｜導入の流れ</p>
         <img class="s-logo" src="assets/biz-logo.svg" alt="byTech BUSINESS">
-        <h2 class="s-title">助成金の<b>計画届から逆算</b>して、研修開始まで4つのステップで進めます。</h2>
+        <h2 class="s-title">無料相談を経て、いまは<b>ご提案</b>の段階です。研修開始まであと3ステップ。</h2>
         <div class="flow">
-          <div class="fs"><p class="n">STEP 01</p><img class="il" src="assets/illus/step-03.webp" alt=""><p class="t">お打ち合わせ</p><p class="d">受講される方・<b>最初に取り組む業務</b>・開始時期を決めます。</p></div>
+          <div class="fs done"><span class="badge">✓ 実施済み</span><p class="n">STEP 01</p><img class="il" src="assets/illus/step-03.webp" alt=""><p class="t">無料相談</p><p class="d">貴社の課題と、研修でやりたいことを伺いました。</p></div>
           <span class="farr">›</span>
-          <div class="fs"><p class="n">STEP 02</p><img class="il" src="assets/illus/step-01.webp" alt=""><p class="t">計画届の提出</p><p class="d"><b>開始の1ヶ月前まで</b>に労働局へ。必要な書類は当社がご案内します。</p></div>
+          <div class="fs now"><span class="badge">イマココ</span><p class="n">STEP 02</p><img class="il" src="assets/illus/support-meeting.webp" alt=""><p class="t">ご提案・お打ち合わせ</p><p class="d">本資料をもとに、<b>受講される方・取り組む業務・開始日</b>を決めます。</p></div>
           <span class="farr">›</span>
-          <div class="fs"><p class="n">STEP 03</p><img class="il" src="assets/illus/step-02.webp" alt=""><p class="t">お申し込み・事前説明</p><p class="d">計画届のあとにお申し込み。受講される方へ<b>進め方とLMSの使い方</b>をご説明します。</p></div>
+          <div class="fs"><p class="n">STEP 03</p><img class="il" src="assets/illus/step-01.webp" alt=""><p class="t">計画届の提出</p><p class="d"><b>開始の1ヶ月前まで</b>に労働局へ。書類づくりは当社がご案内します。</p></div>
           <span class="farr">›</span>
-          <div class="fs go"><p class="n">STEP 04</p><img class="il" src="assets/illus/step-04.webp" alt=""><p class="t">研修スタート</p><p class="d">eラーニングの受講開始。初回の面談は<b>業務の棚卸し</b>から始めます。</p></div>
+          <div class="fs"><p class="n">STEP 04</p><img class="il" src="assets/illus/step-02.webp" alt=""><p class="t">お申し込み・お支払い</p><p class="d"><b>計画届のあと</b>にお申し込み。受講される方へ進め方をご説明します。</p></div>
+          <span class="farr">›</span>
+          <div class="fs go"><p class="n">STEP 05</p><img class="il" src="assets/illus/step-04.webp" alt=""><p class="t">研修スタート</p><p class="d">eラーニングの受講開始。初回の面談は<b>業務の棚卸し</b>から。</p></div>
         </div>
         <div class="ask">
           <div class="c">
