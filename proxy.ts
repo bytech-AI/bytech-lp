@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server'
 import type { NextRequest } from 'next/server'
+import { INDEXNOW_KEY } from './lib/indexnow'
 
 const STATIC_ASSET_RE = /\.(png|jpg|jpeg|gif|svg|webp|avif|ico|woff|woff2|ttf|otf|css|js)$/i
 
@@ -45,6 +46,12 @@ export async function proxy(request: NextRequest) {
 
   const guard = await guardProposal(request, pathname)
   if (guard && guard !== 'ok') return guard
+
+  // IndexNow のキーファイル（public/{KEY}.txt）。検索エンジンは送信したURLと同じホストの
+  // ルートに置いたキーを読みに来るため、biz / geek でもリライト・リダイレクトせず素通しする。
+  if (pathname === `/${INDEXNOW_KEY}.txt`) {
+    return NextResponse.next()
+  }
 
   // [LOCAL-ONLY 一時対応・コミットしないこと] localhost を biz.bytech.jp として扱いプレビュー
   if (hostname.startsWith('localhost') || hostname.startsWith('127.0.0.1')) {
@@ -188,6 +195,10 @@ export async function proxy(request: NextRequest) {
     }
     if (pathname === '/llms.txt') {
       return NextResponse.rewrite(new URL('/geek-static/llms.txt', request.url))
+    }
+    // お知らせ記事のサイトマップ（microCMS から毎回組み立てる。固定ページは /sitemap.xml 側）
+    if (pathname === '/news/sitemap.xml') {
+      return NextResponse.rewrite(new URL('/geek-news/sitemap.xml', request.url))
     }
     if (normalizedPath === '/thanks') {
       return NextResponse.rewrite(new URL('/geek-static/thanks.html', request.url))

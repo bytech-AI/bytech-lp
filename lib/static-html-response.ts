@@ -1,5 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
+import { AI_REFERRAL_SCRIPT } from "./ai-referral";
 
 const isDev = process.env.NODE_ENV !== "production";
 
@@ -484,6 +485,21 @@ async function inlineBlockingCss(html: string, relativePath: string): Promise<st
   return html;
 }
 
+// AI（ChatGPT・Perplexity 等）経由の訪問の判定（lib/ai-referral.ts）。<head> 直後＝GTM より前に置き、
+// GTM が読み込まれた時点で ai_source が dataLayer に入っているようにする。全静的ページ共通。
+function injectAiReferral(html: string) {
+  if (html.includes('id="bt-ai-ref"')) {
+    return html;
+  }
+  const tag = `<script id="bt-ai-ref">${AI_REFERRAL_SCRIPT}</script>`;
+  const headTag = html.match(/<head[^>]*>/i);
+  if (!headTag) {
+    return `${tag}${html}`;
+  }
+  const idx = html.indexOf(headTag[0]) + headTag[0].length;
+  return html.slice(0, idx) + tag + html.slice(idx);
+}
+
 export async function staticHtmlResponse(relativePath: string) {
   const [html, chrome] = await Promise.all([readStaticHtml(relativePath), loadChrome()]);
   const out = await inlineBlockingCss(
@@ -507,5 +523,5 @@ export async function staticHtmlResponse(relativePath: string) {
     ),
     relativePath,
   );
-  return new Response(out, { headers });
+  return new Response(injectAiReferral(out), { headers });
 }
