@@ -42,6 +42,11 @@ export default async function GeekNewsDetailPage({ params }: Props) {
   const image = geekNewsThumbnail(item);
   const url = `${SITE}/news/${item.id}`;
   const date = item.publishedAt || item.revisedAt;
+  // LLMO/SEO: 公開後に直した記事は「更新日」も出す（構造化データの dateModified と揃える）。公開日と同じ日なら出さない
+  const revised =
+    item.publishedAt && item.revisedAt && formatNewsDate(item.revisedAt) !== formatNewsDate(item.publishedAt)
+      ? item.revisedAt
+      : null;
 
   // 構造化データ。運営者は geek の他ページと同じ @id（#organization）を参照する
   const jsonLd = {
@@ -90,6 +95,7 @@ export default async function GeekNewsDetailPage({ params }: Props) {
           <article className="gn-article">
             <div className="gn-item__meta">
               <time dateTime={date}>{formatNewsDate(date)}</time>
+              {revised ? <time dateTime={revised}>更新日 {formatNewsDate(revised)}</time> : null}
               <span className="gn-cat">{newsCategory(item)}</span>
             </div>
             <h1 className="gn-article__ttl">{item.title}</h1>
