@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Jost } from "next/font/google";
 import "./globals.css";
+import { AI_REFERRAL_SCRIPT } from "@/lib/ai-referral";
 
 // ── 日本語本文の Noto Sans JP（可変・455KB）は配信をやめ、端末標準の日本語フォントを使う。
 // next/font だと @font-face が render-blocking CSS に載るため preload:false でも
@@ -39,7 +40,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ja" className={`${jost.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        {/* AI（ChatGPT・Perplexity 等）経由の訪問の判定。各ページの GTM・CV計測より前に動かす。
+            next/script は Next16 で inline 評価が壊れるためネイティブ <script>（biz/layout.tsx と同じ理由） */}
+        <script dangerouslySetInnerHTML={{ __html: AI_REFERRAL_SCRIPT }} />
+        {children}
+      </body>
     </html>
   );
 }
