@@ -10,6 +10,7 @@ import {
   EXPENSE_RATE,
   WAGE_PER_HOUR,
   EXPENSE_CAP,
+  ELEARNING_CAP,
   WAGE_HOUR_LIMIT,
   ANNUAL_CAP,
 } from "./grant.config";
@@ -39,6 +40,7 @@ const CLIENT_CFG = {
   expenseRate: EXPENSE_RATE,
   wagePerHour: WAGE_PER_HOUR,
   expenseCap: EXPENSE_CAP.map((t) => ({ maxHours: t.maxHours === Infinity ? null : t.maxHours, cap: t.cap })),
+  elearningCap: ELEARNING_CAP,
   wageHourLimit: WAGE_HOUR_LIMIT,
   annualCap: ANNUAL_CAP,
   failMap: Object.fromEntries(ALL_CHECK_ITEMS.map((i) => [i.id, i.fail])),
@@ -58,7 +60,7 @@ const GRANT_SCRIPT = `(function(){
   if(!root) return;
   var answers = {};
   Object.keys(CFG.failMap).forEach(function(id){ answers[id] = true; });
-  var state = { step:0, size:'sme', preset:'koritsuka', industry: CFG.industries[0].key };
+  var state = { step:0, size:'sme', preset:'koritsuka', industry: CFG.industries[0].key, elearning: true };
   var yen = function(n){ return '¥' + Math.round(n).toLocaleString('ja-JP'); };
   var el = function(id){ return document.getElementById(id); };
   var num = function(id, min){ var v = parseFloat((el(id)||{}).value); if(!isFinite(v)) v = 0; return Math.max(min, v); };
@@ -72,6 +74,7 @@ const GRANT_SCRIPT = `(function(){
   }
 
   function capFor(size, hours){
+    if(state.elearning) return CFG.elearningCap[size];
     for(var i=0;i<CFG.expenseCap.length;i++){ var t = CFG.expenseCap[i]; if(t.maxHours===null || hours < t.maxHours) return t.cap[size]; }
     return CFG.expenseCap[CFG.expenseCap.length-1].cap[size];
   }
@@ -174,7 +177,7 @@ const GRANT_SCRIPT = `(function(){
       var key = t.getAttribute('data-preset'); state.preset = key;
       root.querySelectorAll('[data-preset]').forEach(function(b){ b.classList.toggle('is-active', b===t); });
       var pre = CFG.presets.filter(function(p){ return p.key===key; })[0];
-      if(pre){ el('g-cost').value = pre.cost; el('g-hours').value = pre.hours; }
+      if(pre){ el('g-cost').value = pre.cost; el('g-hours').value = pre.hours; state.elearning = !!pre.elearning; var cb = el('g-elearning'); if(cb) cb.checked = state.elearning; }
       recalc();
       return;
     }
@@ -199,6 +202,9 @@ const GRANT_SCRIPT = `(function(){
   // 経費を手入力したらプリセットをカスタムに
   var costInput = el('g-cost');
   if(costInput){ costInput.addEventListener('input', function(){ state.preset='custom'; root.querySelectorAll('[data-preset]').forEach(function(b){ b.classList.toggle('is-active', b.getAttribute('data-preset')==='custom'); }); }); }
+
+  var elCb = el('g-elearning');
+  if(elCb){ elCb.addEventListener('change', function(){ state.elearning = elCb.checked; recalc(); }); }
 
   // 入力したら自動で再計算（ライブ）
   ['g-capital','g-employees','g-headcount','g-cost','g-hours','g-wagehours'].forEach(function(id){
@@ -260,6 +266,7 @@ export default function GrantPage() {
                 <li>経費の<strong>最大75%</strong>（中小企業）が助成対象</li>
                 <li>まず<strong>活用可否</strong>をチェック → 続けて<strong>助成額</strong>を試算</li>
                 <li>OFF-JT 10時間以上／計画届は訓練開始の約1か月前まで が主な条件</li>
+                <li><strong>受講者の職務に直結する研修</strong>が対象（2026年8月の改正で、汎用的なAI研修は対象外に）</li>
               </ul>
               <button type="button" className="grant-btn grant-btn--fill grant-btn--lg" data-goto="1">シミュレーションを始める →</button>
               <p className="grant-note">※本シミュレーションは概算であり、支給を保証するものではありません。実際の支給可否・金額は労働局の審査によります。</p>
@@ -361,6 +368,13 @@ export default function GrantPage() {
                   <label className="grant-label">うち対面研修の時間（賃金助成対象・任意）</label>
                   <input className="grant-input" id="g-wagehours" type="number" inputMode="numeric" min={0} step={1} defaultValue={0} />
                   <p className="grant-field__note">所定労働時間内の対面研修分。eラーニングは対象外です。</p>
+                </div>
+                <div className="grant-field">
+                  <label className="grant-label" style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                    <input id="g-elearning" type="checkbox" defaultChecked />
+                    eラーニングを含む研修
+                  </label>
+                  <p className="grant-field__note">eラーニングを含む研修の経費助成は、1人あたり上限15万円（大企業は10万円）です。</p>
                 </div>
               </div>
 
