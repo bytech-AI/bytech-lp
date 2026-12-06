@@ -285,6 +285,11 @@
   .flow6 .w { font-size: 13px; }
   .who-row span { font-size: 12.5px; }
   .band { font-size: 15.5px; padding: 15px 22px; }
+  .bar big { white-space: nowrap; letter-spacing: -.01em; }
+  .bar big i { font-style: normal; font-size: .55em; margin-left: 3px; }
+  .bar .b { padding-left: 18px; padding-right: 10px; }
+  .bar .b big { font-size: 34px; }
+  .rate th { width: 52%; padding-right: 12px; }
 </style>
 
 <style id="ebook-embed-overrides">
@@ -362,8 +367,8 @@
             <div>
               <div class="bar-lbl"><span>例：受講料 200,000円（税抜）・中小企業・受講者1名</span></div>
               <div class="bar">
-                <div class="a"><small>経費助成（75％）</small><big>150,000円</big></div>
-                <div class="b"><small>実質のご負担</small><big>50,000円</big></div>
+                <div class="a"><small>経費助成（75％）</small><big>150,000<i>円</i></big></div>
+                <div class="b"><small>実質のご負担</small><big>50,000<i>円</i></big></div>
               </div>
               <div class="bar-x"><span>0円</span><span>200,000円</span></div>
               <div class="tax"><span class="box">消費税 20,000円</span><span>消費税は助成の対象外です（ご負担になります）</span></div>
@@ -375,7 +380,7 @@
                 <table>
                   <tr><th>中小企業</th><td><b>75％</b></td></tr>
                   <tr><th>中小企業以外</th><td><b>60％</b></td></tr>
-                  <tr><th>上限（eラーニングを含む研修）</th><td>1人 15万円（中小企業以外 10万円）</td></tr>
+                  <tr><th>上限（eラーニングを含む研修）</th><td>1人15万円<br><span style="font-size:12.5px;font-weight:700;color:#6a7484">中小企業以外は10万円</span></td></tr>
                 </table>
               </div>
               <div class="rate">
