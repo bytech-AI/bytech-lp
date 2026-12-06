@@ -198,7 +198,7 @@ const HANDOFFS: { phase: string; when: string; items: Hand[] }[] = [
     ],
   },
 ];
-const DIR_LABEL: Record<Dir, string> = { us: "AI棒 → 貴社", you: "貴社 → AI棒", self: "貴社で" };
+const DIR_LABEL: Record<Dir, string> = { us: "AI棒からお送りする", you: "AI棒へお送りいただく", self: "貴社で行う" };
 
 export const dynamic = "force-static";
 export const dynamicParams = false;
@@ -276,31 +276,39 @@ const CSS = `
   .gm-file__ext { font-size: 11px; color: #8a93a3; font-weight: 700; }
   .gm-ours { margin: 10px 0 0; background: #eaf6f0; border-radius: 8px; padding: 12px 16px; font-size: 13.5px; line-height: 1.85; color: #1f6b4b; }
 
-  /* 書類のやりとり */
-  .gm-hand { list-style: none; margin: 0; padding: 0; position: relative; }
-  .gm-hand__ph { display: grid; grid-template-columns: 180px 1fr; gap: 24px; position: relative; padding-bottom: 26px; }
-  .gm-hand__ph:last-child { padding-bottom: 0; }
-  .gm-hand__ph::before { content: ""; position: absolute; left: 15px; top: 34px; bottom: 0; border-left: 2px dashed #cdd6e2; }
-  .gm-hand__ph:last-child::before { display: none; }
-  .gm-hand__head { display: flex; gap: 12px; align-items: flex-start; }
-  .gm-hand__no { flex: 0 0 auto; width: 32px; height: 32px; border-radius: 50%; background: #2c5c9c; color: #fff; font-size: 14px; font-weight: 900; display: flex; align-items: center; justify-content: center; position: relative; z-index: 1; }
-  .gm-hand__t { margin: 3px 0 0; font-size: 16px; font-weight: 900; color: #1a2330; }
-  .gm-hand__w { margin: 4px 0 0; font-size: 12px; font-weight: 700; color: #6a7484; line-height: 1.5; }
-  .gm-hand__items { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-  .gm-hand__it { display: grid; grid-template-columns: 112px 1fr; gap: 14px; align-items: center; padding: 12px 16px; border-radius: 10px; font-size: 14px; line-height: 1.75; color: #2e3746; }
-  .gm-hand__it--us { background: #eef4fc; }
-  .gm-hand__it--you { background: #fff6e8; }
-  .gm-hand__it--self { background: #f5f7fa; }
-  .gm-hand__dir { justify-self: start; white-space: nowrap; font-size: 12px; font-weight: 900; padding: 4px 10px; border-radius: 999px; }
-  .gm-hand__it--us .gm-hand__dir { background: #2c5c9c; color: #fff; }
-  .gm-hand__it--you .gm-hand__dir { background: #d98a1c; color: #fff; }
-  .gm-hand__it--self .gm-hand__dir { background: #fff; color: #5a6578; border: 1px solid #d7dde6; }
-  .gm-hand-legend { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: -10px 0 26px; font-size: 13px; color: #5a6578; }
-  .gm-hand-legend span::before { content: ""; display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
-  .gm-hand-legend .l-us::before { background: #2c5c9c; }
-  .gm-hand-legend .l-you::before { background: #d98a1c; }
-  .gm-hand-legend .l-self::before { background: #fff; border: 1px solid #c4ccd8; }
-  .gm-hand-note { margin: 26px 0 0; padding: 16px 20px; background: #eaf6f0; border-radius: 10px; font-size: 14px; line-height: 1.85; color: #2e3746; }
+  /* 書類のやりとり（2カラムのスイムレーン） */
+  .gm-sw { position: relative; border-radius: 12px; overflow: hidden; border: 1px solid #e3e8ef; }
+  .gm-sw__lanes { display: grid; grid-template-columns: 1fr 1fr; position: sticky; top: 0; z-index: 2; }
+  .gm-sw__lane { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 14px; font-size: 15px; font-weight: 900; color: #fff; }
+  .gm-sw__lane--us { background: #2c5c9c; }
+  .gm-sw__lane--you { background: #d98a1c; }
+  .gm-sw__lane small { font-size: 12px; font-weight: 700; opacity: .85; }
+  .gm-sw__body { background: linear-gradient(to right, #f4f8fd 50%, #fffaf1 50%); }
+  .gm-sw__ph { padding: 0 0 18px; }
+  .gm-sw__ph + .gm-sw__ph { border-top: 1px dashed #d4dbe5; }
+  .gm-sw__head { display: flex; justify-content: center; padding: 18px 16px 14px; }
+  .gm-sw__tag { display: inline-flex; align-items: center; gap: 10px; background: #fff; border: 1px solid #d7dde6; border-radius: 999px; padding: 6px 18px 6px 6px; box-shadow: 0 1px 3px rgba(26,35,48,.06); }
+  .gm-sw__no { width: 28px; height: 28px; border-radius: 50%; background: #1a2330; color: #fff; font-size: 13px; font-weight: 900; display: flex; align-items: center; justify-content: center; }
+  .gm-sw__t { font-size: 15px; font-weight: 900; color: #1a2330; }
+  .gm-sw__w { font-size: 12px; font-weight: 700; color: #6a7484; }
+  .gm-sw__rows { display: grid; grid-template-columns: 1fr 1fr; row-gap: 10px; padding: 0 22px; column-gap: 44px; }
+  .gm-sw__it { position: relative; background: #fff; border-radius: 10px; padding: 12px 16px; font-size: 14px; line-height: 1.75; color: #2e3746; box-shadow: 0 1px 3px rgba(26,35,48,.08); }
+  .gm-sw__it--us { grid-column: 1; border-left: 4px solid #2c5c9c; }
+  .gm-sw__it--you, .gm-sw__it--self { grid-column: 2; }
+  .gm-sw__it--you { border-left: 4px solid #d98a1c; }
+  .gm-sw__it--self { border-left: 4px solid #d7dde6; }
+  .gm-sw__kind { display: block; font-size: 11.5px; font-weight: 900; margin-bottom: 2px; }
+  .gm-sw__it--us .gm-sw__kind { color: #2c5c9c; }
+  .gm-sw__it--you .gm-sw__kind { color: #b56f0f; }
+  .gm-sw__it--self .gm-sw__kind { color: #8a93a3; }
+  /* 相手のレーンへ渡す矢印 */
+  .gm-sw__it--us::after, .gm-sw__it--you::after { content: ""; position: absolute; top: 50%; width: 30px; height: 2px; margin-top: -1px; }
+  .gm-sw__it--us::after { right: -38px; background: #2c5c9c; }
+  .gm-sw__it--you::after { left: -38px; background: #d98a1c; }
+  .gm-sw__it--us::before, .gm-sw__it--you::before { content: ""; position: absolute; top: 50%; margin-top: -6px; border: 6px solid transparent; }
+  .gm-sw__it--us::before { right: -44px; border-left: 8px solid #2c5c9c; border-right: 0; }
+  .gm-sw__it--you::before { left: -44px; border-right: 8px solid #d98a1c; border-left: 0; }
+  .gm-hand-note { margin: 24px 0 0; padding: 16px 20px; background: #eaf6f0; border-radius: 10px; font-size: 14px; line-height: 1.85; color: #2e3746; }
   .gm-hand-note b { color: #1f6b4b; }
 
   /* よくある質問（アコーディオン） */
@@ -376,9 +384,14 @@ const CSS = `
     .gm-step__body { padding-top: 4px; }
     .gm-step__title { font-size: 18px; }
     .gm-file { grid-template-columns: 1fr auto; gap: 6px 10px; }
-    .gm-hand__ph { grid-template-columns: 1fr; gap: 12px; }
-    .gm-hand__ph::before { display: none; }
-    .gm-hand__it { grid-template-columns: 1fr; gap: 6px; padding: 12px 14px; font-size: 13.5px; }
+    .gm-sw__lane { padding: 10px 6px; font-size: 13.5px; gap: 6px; }
+    .gm-sw__lane small { display: none; }
+    .gm-sw__tag { flex-wrap: wrap; justify-content: center; border-radius: 14px; padding: 6px 12px; row-gap: 2px; }
+    .gm-sw__rows { padding: 0 8px; column-gap: 0; }
+    .gm-sw__it { grid-column: 1 / -1 !important; font-size: 13.5px; padding: 10px 12px; }
+    .gm-sw__it--us { margin-right: 14%; }
+    .gm-sw__it--you, .gm-sw__it--self { margin-left: 14%; }
+    .gm-sw__it::before, .gm-sw__it::after { display: none; }
     .gm-faq summary { font-size: 14.5px; gap: 10px; }
     .gm-faq__a { gap: 10px; }
     .gm-faq__a p { font-size: 14px; }
@@ -576,28 +589,33 @@ export default async function GrantManualPage({ params }: { params: Promise<{ to
         <section className="gm-card">
           <h2 className="gm-h2">AI棒との書類のやりとり</h2>
           <p className="gm-h2-lead">AI棒が発行する書類を先にお渡しし、貴社の様式は提出前にAI棒が確認します。</p>
-          <p className="gm-hand-legend"><span className="l-us">AI棒からお送りするもの</span><span className="l-you">貴社からお送りいただくもの</span><span className="l-self">貴社で行うこと</span></p>
-          <ol className="gm-hand">
-            {HANDOFFS.map((ph, i) => (
-              <li key={ph.phase} className="gm-hand__ph">
-                <div className="gm-hand__head">
-                  <span className="gm-hand__no">{i + 1}</span>
-                  <div>
-                    <p className="gm-hand__t">{ph.phase}</p>
-                    <p className="gm-hand__w">{ph.when}</p>
+          <div className="gm-sw">
+            <div className="gm-sw__lanes" aria-hidden="true">
+              <div className="gm-sw__lane gm-sw__lane--us">AI棒<small>研修会社</small></div>
+              <div className="gm-sw__lane gm-sw__lane--you">貴社<small>受講企業</small></div>
+            </div>
+            <ol className="gm-sw__body" style={{ listStyle: "none", margin: 0, padding: 0 }}>
+              {HANDOFFS.map((ph, i) => (
+                <li key={ph.phase} className="gm-sw__ph">
+                  <div className="gm-sw__head">
+                    <span className="gm-sw__tag">
+                      <span className="gm-sw__no">{i + 1}</span>
+                      <span className="gm-sw__t">{ph.phase}</span>
+                      <span className="gm-sw__w">{ph.when}</span>
+                    </span>
                   </div>
-                </div>
-                <ul className="gm-hand__items">
-                  {ph.items.map((it, j) => (
-                    <li key={j} className={`gm-hand__it gm-hand__it--${it.dir}`}>
-                      <span className="gm-hand__dir">{DIR_LABEL[it.dir]}</span>
-                      <span>{it.text}</span>
-                    </li>
-                  ))}
-                </ul>
-              </li>
-            ))}
-          </ol>
+                  <ul className="gm-sw__rows" style={{ listStyle: "none", margin: 0 }}>
+                    {ph.items.map((it, j) => (
+                      <li key={j} className={`gm-sw__it gm-sw__it--${it.dir}`} style={{ gridRow: j + 1 }}>
+                        <span className="gm-sw__kind">{DIR_LABEL[it.dir]}</span>
+                        {it.text}
+                      </li>
+                    ))}
+                  </ul>
+                </li>
+              ))}
+            </ol>
+          </div>
           <p className="gm-hand-note">
             <b>AI棒とのやりとりは、基本的にメール（PDF）で進められます。</b>例外は様式第12号（支給申請承諾書）です。AI棒が記入・押印して労働局に出す書類のため、郵送や窓口で提出する場合は、AI棒から<b>原本を郵送</b>します（電子申請の場合はPDFで足ります）。<br />受講者さまの署名が入る様式第8-1号・8-3号は、AI棒の記入欄を埋めたものをお送りします。署名のあとは貴社で労働局へ提出・保管いただくため、<b>AI棒へ送り返していただく必要はありません</b>。
             <br />やりとりの窓口：AI棒の担当営業（件名に「計画届の確認」など、内容と貴社名をお入れください）
