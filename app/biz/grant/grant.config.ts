@@ -1,9 +1,10 @@
 // 人材開発支援助成金「事業展開等リスキリング支援コース」シミュレーション用の定数・ロジック。
 //
-// ★数値の出典: 厚生労働省パンフレット「人材開発支援助成金（事業展開等リスキリング支援コース）
-//   のご案内（詳細版）」(PL050401 / 令和5年4月1日以降提出の計画届に基づく訓練が対象)。
-// ★要確認: 賃金助成の単価は令和7年度に引き上げられている可能性があります(報道あり)。
-//   最新の厚労省パンフレットで確認し、下記 WAGE_PER_HOUR を更新してください。
+// ★数値の出典: 厚生労働省「令和8年度版 事業展開等リスキリング支援コースのご案内（令和8年8月3日版）」
+//   https://www.mhlw.go.jp/content/11800000/001731978.pdf（P38 助成額・限度額）
+//   と支給要領（令和8年8月3日版）。2026-12 に確認。
+// ★R8.8.3改正: DX訓練でも「職務に間接的に必要なもの」「職種を問わず共通に必要なもの」は対象外。
+//   eラーニングを含む訓練は同一労働者につき1年度1回まで。
 //
 // 活用チェック項目(ELIGIBILITY_GROUPS)は、社内の「助成金活用チェックシート」を基に構成。
 
@@ -17,12 +18,11 @@ export const EXPENSE_RATE: Record<CompanySize, number> = {
 
 // 賃金助成(1人1時間あたり)。※eラーニング・通信・定額制・育休中の訓練は対象外(経費助成のみ)。
 export const WAGE_PER_HOUR: Record<CompanySize, number> = {
-  sme: 960,
-  large: 480,
+  sme: 1000,
+  large: 500,
 };
 
 // 経費助成の限度額(1人1訓練あたり)。実訓練時間の区分ごと。
-// ※eラーニング等(標準学習時間が定められているものを除く)は一律「10時間以上100時間未満」区分。
 export const EXPENSE_CAP: {
   maxHours: number;
   cap: Record<CompanySize, number>;
@@ -31,6 +31,12 @@ export const EXPENSE_CAP: {
   { maxHours: 200, cap: { sme: 400_000, large: 250_000 } },
   { maxHours: Infinity, cap: { sme: 500_000, large: 300_000 } },
 ];
+
+// eラーニング・通信制を含む訓練(通学制・同時双方向型と組み合わせる場合も含む)の経費助成限度額(1人1訓練あたり)。
+export const ELEARNING_CAP: Record<CompanySize, number> = {
+  sme: 150_000,
+  large: 100_000,
+};
 
 export const WAGE_HOUR_LIMIT = 1200; // 賃金助成の限度時間(専門実践は1600)
 export const ANNUAL_CAP = 100_000_000; // 1事業所1年度あたりの支給限度額(1億円)
@@ -46,8 +52,9 @@ export const INDUSTRIES = [
 
 // バイテックの標準コース(経費/人のプリセット)
 export const COURSE_PRESETS = [
-  { key: "koritsuka", label: "AI業務効率化研修", cost: 200_000, hours: 10 },
-  { key: "jidoka", label: "AI業務自動化研修", cost: 300_000, hours: 10 },
+  // elearning: eラーニングを含む研修 → 経費助成の上限は ELEARNING_CAP
+  { key: "koritsuka", label: "AI業務効率化研修", cost: 200_000, hours: 10, elearning: true },
+  { key: "jidoka", label: "AI業務自動化研修", cost: 300_000, hours: 10, elearning: true },
 ] as const;
 
 // ── 活用可否チェック(助成金活用チェックシート準拠) ─────────────
@@ -94,7 +101,8 @@ export const ELIGIBILITY_GROUPS: CheckGroup[] = [
     title: "D. 研修の性質",
     items: [
       { id: "D-1", label: "研修がDX（デジタル技術の活用・AI活用等）に関する内容である", note: "バイテックのAI活用研修は該当します。", fail: "fixed", defaultYes: true },
-      { id: "D-2", label: "対象者の職務に関連する内容である", fail: "hard" },
+      { id: "D-2", label: "受講者の今の職務に直結する内容である（例：経理担当者が月次資料をAIで作る）", note: "2026年8月の改正で、汎用的なプロンプト研修やAIリテラシー・DXの概念を学ぶだけの研修は対象外になりました。バイテックは部門・職務別の研修パッケージでご提案します。", fail: "hard" },
+      { id: "D-3", label: "受講者が今年度、eラーニングを含む研修で本助成金をまだ使っていない", note: "eラーニングを含む研修は、同じ受講者につき1年度1回までです（2026年8月3日以降の計画届から）。", fail: "hard" },
     ],
   },
   {
@@ -102,7 +110,7 @@ export const ELIGIBILITY_GROUPS: CheckGroup[] = [
     title: "E. 運用のお約束",
     items: [
       { id: "E-1", label: "研修期間中も対象者を雇用保険の被保険者として雇用継続でき、受講率8割以上（eラーニングは修了）を満たせる", fail: "hard" },
-      { id: "E-2", label: "契約・お支払いは、計画届の提出「後」に行う", note: "提出前に契約・着手すると対象外になります。", fail: "hard" },
+      { id: "E-2", label: "研修は、計画届を提出したあとに始める", note: "お申し込み・ご契約は計画届の前で問題ありません（申込書や契約書の写しを計画届に添付します）。計画届より前に研修を始めると対象外になります。お支払いは支給申請までに全額済ませます。", fail: "hard" },
       { id: "E-3", label: "研修開始の約1か月前までに計画届を提出できる（提出可能期間は開始の6か月前〜1か月前）", note: "助成金活用の場合、すぐに受講開始できない理由がこの項目です。", fail: "hard" },
     ],
   },
@@ -130,6 +138,7 @@ export type AmountInput = {
   hoursPerPerson: number; // 1人あたり実訓練時間
   costPerPerson: number; // 1人あたり訓練経費
   wageHoursPerPerson: number; // うち賃金助成対象(所定労働時間内・対面)の訓練時間
+  elearning?: boolean; // eラーニングを含む研修か(経費助成上限が ELEARNING_CAP になる)
 };
 
 export type AmountResult = {
@@ -145,15 +154,16 @@ export type AmountResult = {
   rate: number;
 };
 
-function expenseCapFor(size: CompanySize, hours: number): number {
+function expenseCapFor(size: CompanySize, hours: number, elearning = false): number {
+  if (elearning) return ELEARNING_CAP[size];
   const tier = EXPENSE_CAP.find((t) => hours < t.maxHours) ?? EXPENSE_CAP[EXPENSE_CAP.length - 1];
   return tier.cap[size];
 }
 
 export function calcAmount(input: AmountInput): AmountResult {
-  const { size, headcount, hoursPerPerson, costPerPerson, wageHoursPerPerson } = input;
+  const { size, headcount, hoursPerPerson, costPerPerson, wageHoursPerPerson, elearning } = input;
   const rate = EXPENSE_RATE[size];
-  const cap = expenseCapFor(size, hoursPerPerson);
+  const cap = expenseCapFor(size, hoursPerPerson, elearning);
   const rawExpense = Math.floor(costPerPerson * rate);
   const expensePerPerson = Math.min(rawExpense, cap);
   const capApplied = rawExpense > cap;
