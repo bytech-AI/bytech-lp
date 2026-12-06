@@ -135,9 +135,10 @@ const CSS = `
     .gm-step__no { font-size: 10px; padding: 3px 8px; letter-spacing: .04em; margin-top: -10px; }
     .gm-step__body { padding-top: 4px; }
     .gm-step__title { font-size: 18px; }
-    .gm-file { grid-template-columns: 1fr auto; }
-    .gm-file__who { grid-column: 1; }
-    .gm-file a { grid-row: 1 / span 2; grid-column: 2; }
+    .gm-file { grid-template-columns: 1fr auto; gap: 6px 10px; }
+    .gm-file__name { grid-column: 1 / -1; }
+    .gm-file__who { grid-column: 1; white-space: nowrap; }
+    .gm-file a { grid-column: 2; }
   }
 `;
 
@@ -186,7 +187,8 @@ export default async function GrantManualPage({ params }: { params: Promise<{ to
   const { token } = await params;
   if (token !== TOKEN) notFound();
   const base = `/assets/grant-manual/${TOKEN}`;
-  const ill = "/assets/grant-manual/illus";
+  // 画像(.jpg等)は proxy で素通しされ /biz への書き換えが効かないため、/biz/ 起点の絶対パスで参照する
+  const ill = "/biz/assets/grant-manual/illus";
   const pdfHref = `/assets/docs/${DECK}.pdf`;
 
   const steps: Step[] = [
