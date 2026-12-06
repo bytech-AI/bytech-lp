@@ -202,16 +202,21 @@ const DIR_LABEL: Record<Dir, string> = { us: "AI棒 → 貴社", you: "貴社 �
 
 // 目次：いま読んでいる項目に色をつける
 const TOC_JS = `(function(){
-  var links=[].slice.call(document.querySelectorAll('.gm-toc a'));
-  var map={};links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a;});
-  var ids=Object.keys(map);
   function onScroll(){
-    var cur=null;
-    for(var i=0;i<ids.length;i++){var el=document.getElementById(ids[i]);if(el&&el.getBoundingClientRect().top<140)cur=ids[i];}
-    links.forEach(function(a){a.classList.remove('is-on');});
-    if(cur){map[cur].classList.add('is-on');var m=cur.match(/^step-/);if(m&&map.flow)map.flow.classList.add('is-on');}
+    var links=[].slice.call(document.querySelectorAll('.gm-toc a'));
+    var cur=null,curLink=null;
+    links.forEach(function(a){
+      a.classList.remove('is-on');
+      var el=document.getElementById(a.getAttribute('href').slice(1));
+      if(el&&el.getBoundingClientRect().top<140&&(!curLink||el.getBoundingClientRect().top>=document.getElementById(cur).getBoundingClientRect().top)){cur=el.id;curLink=a;}
+    });
+    if(links.length&&window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-4){curLink=links[links.length-1];cur=curLink.getAttribute('href').slice(1);}
+    if(!curLink)return;
+    curLink.classList.add('is-on');
+    if(/^step-/.test(cur)){var f=document.querySelector('.gm-toc a[href="#flow"]');if(f)f.classList.add('is-on');}
   }
-  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+  window.addEventListener('scroll',onScroll,{passive:true});
+  window.addEventListener('load',onScroll);onScroll();
 })();`;
 
 export const dynamic = "force-static";
