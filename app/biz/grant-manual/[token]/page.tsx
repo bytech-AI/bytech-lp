@@ -200,6 +200,20 @@ const HANDOFFS: { phase: string; when: string; items: Hand[] }[] = [
 ];
 const DIR_LABEL: Record<Dir, string> = { us: "AI棒 → 貴社", you: "貴社 → AI棒", self: "貴社で" };
 
+// 目次：いま読んでいる項目に色をつける
+const TOC_JS = `(function(){
+  var links=[].slice.call(document.querySelectorAll('.gm-toc a'));
+  var map={};links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a;});
+  var ids=Object.keys(map);
+  function onScroll(){
+    var cur=null;
+    for(var i=0;i<ids.length;i++){var el=document.getElementById(ids[i]);if(el&&el.getBoundingClientRect().top<140)cur=ids[i];}
+    links.forEach(function(a){a.classList.remove('is-on');});
+    if(cur){map[cur].classList.add('is-on');var m=cur.match(/^step-/);if(m&&map.flow)map.flow.classList.add('is-on');}
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+})();`;
+
 export const dynamic = "force-static";
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -217,7 +231,37 @@ const CSS = `
   .gm-hd { background: #fff; border-bottom: 1px solid #e6eaf0; padding: 18px 16px; display: flex; justify-content: center; }
   .gm-hd img { height: 34px; display: block; }
   .gm-ft { text-align: center; padding: 28px 16px 36px; font-size: 12px; color: #8a93a3; }
-  .gm-wrap { max-width: 1040px; margin: 0 auto; padding: 40px 32px 72px; }
+  .gm-wrap { max-width: 1280px; margin: 0 auto; padding: 40px 32px 72px; }
+  html { scroll-behavior: smooth; }
+  [id] { scroll-margin-top: 24px; }
+
+  /* 2カラム（左：目次・ダウンロード／右：本文） */
+  .gm-layout { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 28px; align-items: start; margin-top: 28px; }
+  .gm-side { position: sticky; top: 24px; display: grid; gap: 16px; max-height: calc(100vh - 48px); overflow-y: auto; }
+  .gm-side__box { background: #fff; border-radius: 14px; padding: 22px 18px; }
+  .gm-side__h { font-size: 12px; font-weight: 900; letter-spacing: .12em; color: #8a93a3; margin: 0 0 10px 8px; }
+  .gm-toc { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+  .gm-toc a { display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 8px; font-size: 14px; font-weight: 800; color: #3a4556; text-decoration: none; line-height: 1.4; }
+  .gm-toc a:hover { background: #f1f4f8; color: #2c5c9c; }
+  .gm-toc a.is-on { background: #eaf1fa; color: #2c5c9c; }
+  .gm-toc__n { flex: 0 0 auto; width: 22px; height: 22px; border-radius: 50%; background: #eef1f5; color: #5a6578; font-size: 11px; font-weight: 900; display: flex; align-items: center; justify-content: center; }
+  .gm-toc a.is-on .gm-toc__n { background: #2c5c9c; color: #fff; }
+  .gm-toc__sub { list-style: none; margin: 2px 0 6px 21px; padding: 0 0 0 12px; border-left: 2px solid #e6eaf0; display: grid; gap: 0; }
+  .gm-toc__sub a { font-size: 12.5px; font-weight: 700; color: #6a7484; padding: 6px 8px; gap: 8px; }
+  .gm-toc__sub a span { font-size: 10.5px; font-weight: 900; color: #2c5c9c; letter-spacing: .04em; }
+  .gm-side__dl { display: grid; gap: 8px; }
+  .gm-side__dl a { display: flex; align-items: center; gap: 10px; padding: 11px 14px; border-radius: 10px; font-size: 13px; font-weight: 800; text-decoration: none; line-height: 1.45; }
+  .gm-side__dl a small { display: block; font-size: 11px; font-weight: 700; opacity: .8; }
+  .gm-side__dl a::before { content: "↓"; flex: 0 0 auto; width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 900; }
+  .gm-side__dl .is-fill::before { background: rgba(255,255,255,.18); }
+  .gm-side__dl .is-line::before { background: #eaf1fa; }
+  .gm-side__dl .is-fill { background: #2c5c9c; color: #fff; }
+  .gm-side__dl .is-line { background: #fff; color: #2c5c9c; border: 1.5px solid #c9d6e8; }
+  .gm-side__dl a:hover { opacity: .9; }
+  .gm-side__help { margin: 0; font-size: 12px; line-height: 1.8; color: #6a7484; padding: 0 4px; }
+  .gm-side__help b { display: block; font-size: 12.5px; color: #1a2330; }
+  .gm-main .gm-card { padding: 44px 48px 48px; }
+
   .gm-card { background: #fff; border-radius: 14px; padding: 52px 60px 56px; }
   .gm-card + .gm-card { margin-top: 28px; }
   .gm-eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 800; color: #2f9e6e; letter-spacing: .08em; margin: 0 0 12px; }
@@ -359,11 +403,25 @@ const CSS = `
   .gv--full .gv-count span { color: rgba(255,255,255,.6); }
   .gm-note { font-size: 12.5px; line-height: 1.9; color: #5a6578; margin: 24px 0 0; }
 
+  @media (max-width: 1000px) {
+    .gm-layout { grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: 18px; }
+    .gm-side, .gm-side__box, .gm-toc { min-width: 0; }
+    .gm-side { position: sticky; top: 0; z-index: 20; max-height: none; overflow: visible; margin: 0 -32px 18px; display: block; }
+    .gm-side__box { border-radius: 0; padding: 10px 16px; box-shadow: 0 2px 8px rgba(26,35,48,.08); }
+    .gm-side__dl, .gm-side__h, .gm-toc__sub { display: none !important; }
+    .gm-toc { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+    .gm-toc::-webkit-scrollbar { display: none; }
+    .gm-toc a { white-space: nowrap; font-size: 13px; padding: 7px 12px; border: 1px solid #e3e8ef; border-radius: 999px; }
+    .gm-toc__n { display: none; }
+    [id] { scroll-margin-top: 70px; }
+  }
   @media (max-width: 800px) {
     .gm-hd img { height: 28px; }
     .gm-wrap { padding: 20px 14px 48px; }
+    .gm-side { margin: 0 -14px 14px; }
     .gm-card { padding: 30px 18px 34px; border-radius: 10px; }
     .gm-card + .gm-card { margin-top: 18px; }
+    .gm-main .gm-card { padding: 30px 18px 34px; }
     .gm-hero { grid-template-columns: 1fr; gap: 12px; }
     .gm-hero img { max-width: 220px; margin: 0 auto; }
     .gm-title { font-size: 26px; }
@@ -523,7 +581,7 @@ export default async function GrantManualPage({ params }: { params: Promise<{ to
         <img src="/biz/assets/img/common/hd-logo-dark.svg" alt="バイテック法人AI研修" />
       </header>
       <main className="gm-wrap">
-        <article className="gm-card">
+        <article className="gm-card gm-hero-card">
           <div className="gm-hero">
             <div>
               <p className="gm-eyebrow">ご契約企業さま専用</p>
@@ -548,12 +606,44 @@ export default async function GrantManualPage({ params }: { params: Promise<{ to
           </div>
         </article>
 
-        <section className="gm-card">
+        <div className="gm-layout">
+        <aside className="gm-side">
+          <nav className="gm-side__box" aria-label="目次">
+            <p className="gm-side__h">目次</p>
+            <ol className="gm-toc">
+              <li>
+                <a href="#flow"><span className="gm-toc__n">1</span>申請の流れ</a>
+                <ol className="gm-toc__sub">
+                  {steps.map((s, i) => (
+                    <li key={s.title}><a href={`#step-${i + 1}`}><span>STEP{i + 1}</span>{s.title}</a></li>
+                  ))}
+                </ol>
+              </li>
+              <li><a href="#hand"><span className="gm-toc__n">2</span>AI棒との書類のやりとり</a></li>
+              <li><a href="#faq"><span className="gm-toc__n">3</span>よくあるご質問</a></li>
+              <li><a href="#slides"><span className="gm-toc__n">4</span>マニュアル（スライド）</a></li>
+              <li><a href="#ref"><span className="gm-toc__n">5</span>参考資料</a></li>
+            </ol>
+          </nav>
+          <div className="gm-side__box gm-side__dl">
+            <p className="gm-side__h" style={{ marginBottom: 4 }}>ダウンロード</p>
+            <a className="is-fill" href={`${base}/all.zip`} download="人材開発支援助成金_申請書類一式（事業展開等リスキリング支援コース）.zip">
+              <span>書類一式<small>ZIP・18ファイル</small></span>
+            </a>
+            <a className="is-line" href={pdfHref} download="助成金活用マニュアル.pdf">
+              <span>マニュアル<small>PDF・スライド14枚</small></span>
+            </a>
+            <p className="gm-side__help"><b>ご不明な点は</b>AI棒の担当営業までご連絡ください。</p>
+          </div>
+        </aside>
+
+        <div className="gm-main">
+        <section className="gm-card" id="flow">
           <h2 className="gm-h2">申請の流れ</h2>
           <p className="gm-h2-lead">6つのステップで進みます。各ステップで必要な書類は、その場でダウンロードできます。</p>
           <ol className="gm-steps">
             {steps.map((s, i) => (
-              <li className={`gm-step${s.tone ? ` gm-step--${s.tone}` : ""}`} key={s.title}>
+              <li className={`gm-step${s.tone ? ` gm-step--${s.tone}` : ""}`} key={s.title} id={`step-${i + 1}`}>
                 <div className="gm-step__side">
                   <div className="gm-step__ill">
                     <img src={`${ill}/step-${i + 1}.jpg`} alt="" loading="lazy" />
@@ -573,7 +663,7 @@ export default async function GrantManualPage({ params }: { params: Promise<{ to
           </ol>
         </section>
 
-        <section className="gm-card">
+        <section className="gm-card" id="hand">
           <h2 className="gm-h2">AI棒との書類のやりとり</h2>
           <p className="gm-h2-lead">AI棒が発行する書類を先にお渡しし、貴社の様式は提出前にAI棒が確認します。</p>
           <p className="gm-hand-legend"><span className="l-us">AI棒からお送りするもの</span><span className="l-you">貴社からお送りいただくもの</span><span className="l-self">貴社で行うこと</span></p>
@@ -604,7 +694,7 @@ export default async function GrantManualPage({ params }: { params: Promise<{ to
           </p>
         </section>
 
-        <section className="gm-card">
+        <section className="gm-card" id="faq">
           <h2 className="gm-h2">よくあるご質問</h2>
           <p className="gm-h2-lead">申請を進めるなかで、よくいただくご質問です。</p>
           <div className="gm-faq">
@@ -617,7 +707,7 @@ export default async function GrantManualPage({ params }: { params: Promise<{ to
           </div>
         </section>
 
-        <section className="gm-card">
+        <section className="gm-card" id="slides">
           <h2 className="gm-h2">助成金活用マニュアル（スライド）</h2>
           <p className="gm-h2-lead">要件のチェックリスト、計画届・支給申請の注意点、書式ごとの記入ポイント、入金までの流れをまとめています。</p>
           <DeckViewer src={`/ebooks/${DECK}/index.html`} labels={SLIDE_LABELS} />
@@ -628,7 +718,7 @@ export default async function GrantManualPage({ params }: { params: Promise<{ to
           </div>
         </section>
 
-        <section className="gm-card">
+        <section className="gm-card" id="ref">
           <h2 className="gm-h2">参考資料</h2>
           <p className="gm-h2-lead">厚生労働省の資料と、書類一覧のまとめです。</p>
           <FileRows base={base} items={REFERENCE} />
@@ -638,7 +728,10 @@ export default async function GrantManualPage({ params }: { params: Promise<{ to
             お問い合わせ：株式会社AI棒（バイテック法人AI研修）　TEL 03-6821-9089　customer-success@bytech.jp
           </p>
         </section>
+        </div>
+        </div>
       </main>
+      <script dangerouslySetInnerHTML={{ __html: TOC_JS }} />
       <footer className="gm-ft">© 2025 株式会社AI棒</footer>
     </>
   );
