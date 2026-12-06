@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import DeckViewer from "./DeckViewer";
 
 // 助成金活用マニュアル（ご契約企業さま専用・全コース共通）。
 // ・URL を知っている人だけが開く前提（推測されにくい token をパスに使う）。サイト内リンク・sitemap 掲載なし、全ページ noindex
@@ -13,6 +14,11 @@ type FileItem = { file: string; name: string; who?: string; note?: string };
 const TOKEN = "3vw04wcpg55d";
 const UPDATED = "2026年12月6日";
 const DECK = `grant-manual-${TOKEN}`;
+// スライドの目次（deck.html の各スライドの figcaption と同じ並び）
+const SLIDE_LABELS = [
+  "表紙", "全体の流れ", "助成額のしくみ", "要件チェック①", "要件チェック②", "計画届のポイント", "計画届の記入",
+  "研修期間中", "支給申請のポイント", "支給申請の記入", "入金までの流れ", "よくあるNG", "役割分担", "お問い合わせ",
+];
 
 const PLAN: FileItem[] = [
   { file: "form1-1.xlsx", name: "様式第1-1号 職業訓練実施計画届", who: "貴社", note: "実施方法は「eラーニング」と「同時双方向型の通信訓練」の両方" },
@@ -114,9 +120,44 @@ const CSS = `
   .gm-file__ext { font-size: 11px; color: #8a93a3; font-weight: 700; }
   .gm-ours { margin: 10px 0 0; background: #eaf6f0; border-radius: 8px; padding: 12px 16px; font-size: 13.5px; line-height: 1.85; color: #1f6b4b; }
 
-  /* スライド */
-  .gm-deck { position: relative; width: 100%; overflow: hidden; border: 1px solid #e3e8ef; background: #e9edf3; }
-  .gm-deck iframe { display: block; width: 1280px; height: 720px; border: 0; transform-origin: top left; }
+  /* スライド（横送りビューア） */
+  .gv-toc { list-style: none; margin: 0 0 14px; padding: 0 0 6px; display: flex; overflow-x: auto; }
+  .gv-toc__item { flex: 0 0 auto; }
+  .gv-toc__item + .gv-toc__item { margin-left: -6px; }
+  .gv-toc__btn { height: 42px; display: flex; align-items: center; white-space: nowrap; padding: 0 26px 0 28px; font-size: 13px; font-weight: 700; border: 0; cursor: pointer; background: #eef1f5; color: #5a6578; font-family: inherit; transition: background .15s; }
+  .gv-toc__btn--first { padding-left: 16px; }
+  .gv-toc__btn:hover { background: #e1e8f1; color: #1a2330; }
+  .gv-toc__btn[data-active="true"] { background: #2c5c9c; color: #fff; }
+  .gv-stage { position: relative; overflow: hidden; aspect-ratio: 1280 / 720; border: 1px solid #e3e8ef; border-radius: 6px; box-shadow: 0 1px 4px rgba(26,35,48,.06); background: #fff; }
+  .gv-box { position: relative; overflow: hidden; flex: 0 0 auto; }
+  .gv-box iframe { position: absolute; left: 0; top: 0; border: 0; transform-origin: top left; display: block; }
+  .gv-zone { position: absolute; top: 0; bottom: 0; width: 25%; background: transparent; border: 0; padding: 0; }
+  .gv-zone--prev { left: 0; cursor: w-resize; }
+  .gv-zone--next { right: 0; cursor: e-resize; }
+  .gv-bar { display: flex; align-items: center; gap: 10px; margin-top: 14px; }
+  .gv-nav { width: 38px; height: 38px; border-radius: 50%; border: 1px solid #d7dde6; background: #fff; color: #1a2330; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+  .gv-nav:hover { background: #f1f4f8; }
+  .gv-nav:disabled { opacity: .4; cursor: default; }
+  .gv-count { margin: 0; font-size: 14px; font-weight: 700; color: #1a2330; font-variant-numeric: tabular-nums; }
+  .gv-count span { padding-left: 12px; font-weight: 500; color: #8a93a3; }
+  .gv-fs { margin-left: auto; display: inline-flex; align-items: center; gap: 8px; border-radius: 999px; border: 1px solid #d7dde6; background: #fff; padding: 9px 18px; font-size: 13.5px; font-weight: 800; color: #1a2330; cursor: pointer; font-family: inherit; }
+  .gv-fs:hover { background: #f1f4f8; }
+  .gv-ico { display: block; flex: 0 0 auto; }
+  .gv-ico--prev, .gv-ico--next { width: 10px; height: 10px; border-top: 2.5px solid currentColor; border-left: 2.5px solid currentColor; }
+  .gv-ico--prev { transform: translateX(2px) rotate(-45deg); }
+  .gv-ico--next { transform: translateX(-2px) rotate(135deg); }
+  .gv-ico--max, .gv-ico--min { width: 14px; height: 14px; position: relative; background:
+    linear-gradient(currentColor,currentColor) 0 0/5px 2px no-repeat, linear-gradient(currentColor,currentColor) 0 0/2px 5px no-repeat,
+    linear-gradient(currentColor,currentColor) 100% 0/5px 2px no-repeat, linear-gradient(currentColor,currentColor) 100% 0/2px 5px no-repeat,
+    linear-gradient(currentColor,currentColor) 0 100%/5px 2px no-repeat, linear-gradient(currentColor,currentColor) 0 100%/2px 5px no-repeat,
+    linear-gradient(currentColor,currentColor) 100% 100%/5px 2px no-repeat, linear-gradient(currentColor,currentColor) 100% 100%/2px 5px no-repeat; }
+  .gv-ico--min { transform: scale(.8); }
+  .gv--full { display: flex; flex-direction: column; height: 100vh; background: #000; }
+  .gv--css { position: fixed; inset: 0; z-index: 1000; height: 100dvh; }
+  .gv--full .gv-stage { flex: 1; aspect-ratio: auto; border: 0; border-radius: 0; box-shadow: none; background: #000; display: flex; align-items: center; justify-content: center; }
+  .gv--full .gv-bar { margin: 0; padding: 12px 20px; }
+  .gv--full .gv-count { color: #fff; }
+  .gv--full .gv-count span { color: rgba(255,255,255,.6); }
   .gm-note { font-size: 12.5px; line-height: 1.9; color: #5a6578; margin: 24px 0 0; }
 
   @media (max-width: 800px) {
@@ -136,29 +177,15 @@ const CSS = `
     .gm-step__body { padding-top: 4px; }
     .gm-step__title { font-size: 18px; }
     .gm-file { grid-template-columns: 1fr auto; gap: 6px 10px; }
+    .gv-toc__btn { height: 36px; font-size: 12px; padding: 0 20px 0 24px; }
+    .gv-count span { display: none; }
+    .gv-fs { padding: 8px 14px; font-size: 12.5px; }
     .gm-file__name { grid-column: 1 / -1; }
     .gm-file__who { grid-column: 1; white-space: nowrap; }
     .gm-file a { grid-column: 2; }
   }
 `;
 
-// スライド(幅1280px固定)をコンテナ幅にスケールし、高さを実コンテンツに合わせる（提案書ページと同じ）。
-// next/scriptはNext16でinline評価が壊れるためネイティブ<script>。
-const DECK_FIT_JS = `
-(function(){
-  function fit(){
-    var w=document.querySelector('.gm-deck');if(!w)return;
-    var f=w.querySelector('iframe');if(!f)return;
-    var s=w.clientWidth/1280;
-    f.style.transform='scale('+s+')';
-    try{var d=f.contentDocument;var h=d&&d.body?d.body.scrollHeight:0;if(h>0){f.style.height=h+'px';w.style.height=(h*s)+'px';}}catch(e){}
-  }
-  var tries=0;var t=setInterval(function(){fit();if(++tries>40)clearInterval(t);},250);
-  window.addEventListener('resize',fit);document.addEventListener('DOMContentLoaded',fit);
-  var fr=document.querySelector('.gm-deck iframe');
-  if(fr)fr.addEventListener('load',function(){fit();setTimeout(fit,300);setTimeout(fit,1200);});
-})();
-`;
 
 const ext = (f: string) => f.split(".").pop()?.toUpperCase();
 
@@ -342,10 +369,7 @@ export default async function GrantManualPage({ params }: { params: Promise<{ to
         <section className="gm-card">
           <h2 className="gm-h2">助成金活用マニュアル（スライド）</h2>
           <p className="gm-h2-lead">要件のチェックリスト、計画届・支給申請の注意点、書式ごとの記入ポイント、入金までの流れをまとめています。</p>
-          <div className="gm-deck">
-            <iframe src={`/ebooks/${DECK}/index.html`} title="助成金活用マニュアル スライド" scrolling="no" />
-          </div>
-          <script dangerouslySetInnerHTML={{ __html: DECK_FIT_JS }} />
+          <DeckViewer src={`/ebooks/${DECK}/index.html`} labels={SLIDE_LABELS} />
           <div className="gm-btns">
             <a className="gm-btn gm-btn--line" href={pdfHref} download="助成金活用マニュアル.pdf">
               スライドをダウンロード（PDF）
