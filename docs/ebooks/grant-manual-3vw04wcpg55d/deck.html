@@ -1,0 +1,675 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>助成金活用マニュアル</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+  /* 助成金活用マニュアル（ご契約企業さま専用・全コース共通）。
+     /grant-manual/<token> の閲覧ページで iframe 表示し、PDFも配布する。noindex・サイト内リンクなし。
+     出典：人材開発支援助成金（事業展開等リスキリング支援コース）支給要領・共通要領（令和8年8月3日以降の計画届に適用する版）。
+     修正したら `node scripts/build-ebook.mjs grant-manual-3vw04wcpg55d --pdf` を実行する。
+     各スライドは .s-main を縦方向の中央に置く（下に余白が偏らないように）。 */
+  :root {
+    --blue: #2c5c9c; --blue-deep: #1a2e50; --blue-bright: #1a6fb5; --blue-pale: #8fb0d8; --sky: #8fd0ff;
+    --green: #2f9e6e; --green-deep: #1f6b4b; --green-tint: #eaf6f0;
+    --ink: #2a2f3a; --sub: #5a6578; --line: #e3e8ef; --tint: #eef4fb; --amber: #f0b429; --amber-tint: #fdf3dc;
+    --red: #c9463d; --red-tint: #fbf0ef;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #f4f6f8; font-family: "Noto Sans JP", "Hiragino Sans", sans-serif; color: var(--ink); padding: 48px 0 96px; }
+  .note { max-width: 1120px; margin: 0 auto 28px; font-size: 13px; font-weight: 700; color: #8a93a3; }
+  .deck { display: flex; flex-direction: column; gap: 34px; align-items: center; counter-reset: pg; }
+  .slide-shell { width: 1120px; counter-increment: pg; }
+  .slide-shell figcaption { font-size: 12px; font-weight: 700; color: #8a93a3; margin: 8px 2px 0; }
+  .slide { width: 1280px; height: 720px; transform: scale(0.875); transform-origin: top left; background: #fff; position: relative; overflow: hidden; }
+  .slide-shell .clip { height: 630px; overflow: hidden; box-shadow: 0 2px 10px rgba(26,35,48,.08); }
+
+  /* ===== 共通 ===== */
+  .s-body { position: absolute; inset: 0; padding: 34px 60px 46px; display: flex; flex-direction: column; z-index: 1; }
+  .s-head { flex: 0 0 auto; padding-right: 200px; }
+  .s-main { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; padding: 14px 0 6px; }
+  .s-eyebrow { display: flex; align-items: center; gap: 9px; font-size: 14px; font-weight: 800; color: var(--blue); letter-spacing: .06em; }
+  .s-eyebrow::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--green); }
+  .s-logo { position: absolute; top: 36px; right: 60px; height: 28px; z-index: 2; }
+  .s-title { font-size: 30px; font-weight: 900; color: #1a2330; line-height: 1.4; margin-top: 8px; }
+  .s-title b { color: var(--blue-bright); }
+  .s-title b.r { color: var(--red); }
+  .s-lead { font-size: 14.5px; font-weight: 600; color: #4a5568; line-height: 1.7; margin-top: 6px; }
+  .s-foot { position: absolute; left: 60px; right: 120px; bottom: 14px; font-size: 10.5px; color: #9aa3b2; line-height: 1.6; z-index: 5; }
+  .s-num { position: absolute; right: 0; bottom: 0; width: 64px; height: 64px; background: var(--blue); border-radius: 64px 0 0 0; color: #fff; font-size: 13px; font-weight: 700; display: flex; align-items: flex-end; justify-content: flex-end; padding: 0 14px 10px 0; z-index: 5; }
+  .s-num::before { content: counter(pg); }
+  .pill { display: inline-flex; align-items: center; font-size: 11.5px; font-weight: 800; padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
+  .pill.b { color: var(--blue); background: var(--tint); }
+  .pill.g { color: var(--green-deep); background: var(--green-tint); }
+  .pill.a { color: #8a5a00; background: var(--amber-tint); }
+  .pill.r { color: var(--red); background: var(--red-tint); }
+  .band { display: flex; align-items: center; gap: 12px; background: var(--tint); border: 1.5px solid var(--blue); padding: 12px 20px; font-size: 14.5px; font-weight: 800; color: var(--blue-deep); line-height: 1.6; margin-top: 18px; }
+  .band::before { content: "!"; flex: 0 0 auto; width: 22px; height: 22px; border-radius: 50%; background: var(--blue); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 900; }
+  .band b { color: var(--blue-bright); }
+  .band.r { background: var(--red-tint); border-color: var(--red); color: #7a2620; }
+  .band.r::before { background: var(--red); }
+  .band.r b { color: var(--red); }
+  .band.g { background: var(--green-tint); border-color: var(--green); color: var(--green-deep); }
+  .band.g::before { content: "✓"; background: var(--green); }
+
+  /* ===== 表紙 ===== */
+  .cv .eyebrow { position: absolute; left: 72px; top: 80px; display: inline-flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 800; color: var(--green); letter-spacing: .12em; }
+  .cv .eyebrow::before { content: ""; width: 28px; height: 3px; background: var(--green); }
+  .cv .t { position: absolute; left: 70px; top: 128px; font-size: 60px; font-weight: 900; color: var(--blue); line-height: 1.3; letter-spacing: .02em; }
+  .cv .sub { position: absolute; left: 73px; top: 222px; font-size: 19px; font-weight: 800; color: #2a2f3a; line-height: 1.7; }
+  .cv .chips { position: absolute; left: 73px; top: 300px; display: flex; gap: 10px; }
+  .cv .chips span { font-size: 14px; font-weight: 800; padding: 7px 16px; border-radius: 999px; }
+  .cv .meta { position: absolute; left: 73px; top: 360px; font-size: 13.5px; font-weight: 700; color: #8a93a3; line-height: 1.9; }
+  .cv .il { position: absolute; left: 330px; top: 392px; width: 410px; }
+  .cv .logo { position: absolute; left: 72px; bottom: 56px; height: 36px; }
+  .cv .panel { position: absolute; right: 0; top: 0; bottom: 0; width: 420px; background: var(--blue-deep); color: #fff; padding: 64px 46px 0; }
+  .cv .panel .ph { font-size: 12.5px; font-weight: 800; letter-spacing: .14em; color: var(--sky); margin-bottom: 10px; }
+  .cv .panel .pi { border-top: 1px solid rgba(255,255,255,.16); padding: 12px 0; display: flex; gap: 14px; align-items: center; }
+  .cv .panel .n { flex: 0 0 auto; width: 26px; height: 26px; border-radius: 50%; background: var(--green); font-size: 12.5px; font-weight: 900; display: flex; align-items: center; justify-content: center; }
+  .cv .panel .pk { font-size: 15px; font-weight: 800; }
+  .cv .panel .pv { font-size: 11.5px; color: #b8c7de; margin-top: 1px; }
+  .cv .panel .conf { position: absolute; left: 46px; right: 46px; bottom: 34px; font-size: 11px; color: #9fb1cc; line-height: 1.7; }
+
+  /* ===== 全体の流れ ===== */
+  .flow6 { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0; position: relative; }
+  .flow6 .st { position: relative; text-align: center; padding: 0 8px; }
+  .flow6 .st:not(:last-child)::after { content: ""; position: absolute; top: 64px; right: -9px; width: 18px; height: 18px; border-top: 4px solid var(--blue-pale); border-right: 4px solid var(--blue-pale); transform: rotate(45deg); }
+  .flow6 .im { width: 132px; height: 132px; border-radius: 50%; background: var(--tint); margin: 0 auto; overflow: hidden; display: flex; align-items: center; justify-content: center; border: 4px solid #fff; box-shadow: 0 0 0 2px var(--blue-pale); }
+  .flow6 .im img { width: 118px; height: 118px; object-fit: contain; mix-blend-mode: multiply; }
+  .flow6 .no { display: inline-block; margin-top: 12px; font-size: 12px; font-weight: 900; letter-spacing: .1em; color: #fff; background: var(--blue); padding: 2px 12px; border-radius: 999px; }
+  .flow6 .st.hl .no { background: var(--red); }
+  .flow6 .st.end .no { background: var(--green); }
+  .flow6 .k { font-size: 17px; font-weight: 900; color: #1a2330; margin-top: 8px; }
+  .flow6 .d { font-size: 12px; color: var(--sub); line-height: 1.6; margin-top: 4px; min-height: 58px; }
+  .flow6 .w { display: inline-block; margin-top: 6px; font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 6px; background: var(--amber-tint); color: #8a5a00; line-height: 1.4; }
+  .flow6 .st.hl .w { background: var(--red-tint); color: var(--red); }
+  .who-row { display: grid; grid-template-columns: repeat(6, 1fr); margin-top: 18px; border-top: 1px dashed #c9d3e0; padding-top: 10px; }
+  .who-row span { text-align: center; font-size: 11.5px; font-weight: 700; color: var(--sub); }
+  .who-row b { color: var(--blue); }
+
+  /* ===== 助成額 ===== */
+  .calc { display: grid; grid-template-columns: 1.25fr 1fr; gap: 36px; align-items: center; }
+  .bar-wrap { }
+  .bar-lbl { display: flex; justify-content: space-between; font-size: 13px; font-weight: 800; color: var(--sub); margin-bottom: 6px; }
+  .bar { display: flex; height: 92px; border-radius: 10px; overflow: hidden; font-weight: 900; color: #fff; }
+  .bar .a { flex: 75; background: var(--green); display: flex; flex-direction: column; justify-content: center; padding-left: 22px; }
+  .bar .b { flex: 25; background: var(--blue); display: flex; flex-direction: column; justify-content: center; padding-left: 16px; }
+  .bar small { font-size: 12.5px; font-weight: 700; opacity: .9; }
+  .bar big { font-size: 28px; line-height: 1.2; }
+  .bar-x { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; color: #8a93a3; margin-top: 8px; }
+  .tax { margin-top: 14px; display: flex; gap: 10px; align-items: center; font-size: 13px; font-weight: 700; color: var(--sub); }
+  .tax .box { flex: 0 0 auto; border: 2px dashed #b8c2d0; border-radius: 8px; padding: 6px 12px; color: #6a7484; }
+  .rates { display: grid; gap: 12px; }
+  .rate { border: 1.5px solid var(--line); border-radius: 10px; padding: 14px 18px; }
+  .rate .h { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 900; color: #1a2330; }
+  .rate table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 13px; }
+  .rate th { text-align: left; font-weight: 700; color: var(--sub); padding: 4px 0; width: 46%; }
+  .rate td { font-weight: 900; color: var(--blue-deep); padding: 4px 0; }
+  .rate td b { color: var(--green); font-size: 18px; }
+  .rate p { font-size: 12px; color: var(--sub); margin-top: 6px; line-height: 1.6; }
+
+  /* ===== チェックリスト ===== */
+  .ck-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 22px; }
+  .ck { display: flex; gap: 14px; align-items: flex-start; border: 1.5px solid var(--line); border-radius: 10px; padding: 14px 16px; background: #fff; }
+  .ck .bx { flex: 0 0 auto; width: 26px; height: 26px; border: 2.5px solid var(--blue); border-radius: 6px; margin-top: 1px; position: relative; }
+  .ck .bx::after { content: ""; position: absolute; left: 7px; top: 2px; width: 7px; height: 13px; border-right: 3px solid var(--green); border-bottom: 3px solid var(--green); transform: rotate(45deg); opacity: .0; }
+  .ck .t { font-size: 15px; font-weight: 900; color: #1a2330; line-height: 1.45; }
+  .ck .d { font-size: 12px; color: var(--sub); line-height: 1.6; margin-top: 3px; }
+  .ck .d b { color: var(--red); }
+  .ck.must { border-color: #f0c7c3; background: #fffafa; }
+  .ck-side { display: grid; grid-template-columns: 1fr 230px; gap: 26px; align-items: center; }
+  .ck-side .il { width: 230px; mix-blend-mode: multiply; }
+
+  /* ===== 期限の図 ===== */
+  .tl { position: relative; height: 150px; margin: 6px 10px 0; }
+  .tl .axis { position: absolute; left: 0; right: 0; top: 74px; height: 6px; background: #dfe6ef; border-radius: 3px; }
+  .tl .ok { position: absolute; top: 66px; height: 22px; background: var(--green); border-radius: 4px; color: #fff; font-size: 12.5px; font-weight: 900; display: flex; align-items: center; justify-content: center; }
+  .tl .ng { position: absolute; top: 66px; height: 22px; background: repeating-linear-gradient(45deg, #f6d4d1 0 8px, #fbe7e5 8px 16px); border-radius: 4px; color: var(--red); font-size: 12.5px; font-weight: 900; display: flex; align-items: center; justify-content: center; }
+  .tl .pt { position: absolute; top: 0; transform: translateX(-50%); text-align: center; font-size: 12px; font-weight: 800; color: var(--sub); line-height: 1.4; }
+  .tl .pt b { display: block; font-size: 15px; color: #1a2330; }
+  .tl .pt::after { content: ""; display: block; width: 2px; height: 26px; background: #b8c2d0; margin: 4px auto 0; }
+  .tl .pt.start b { color: var(--blue-bright); }
+  .tl .bt { position: absolute; top: 100px; transform: translateX(-50%); font-size: 12px; font-weight: 700; color: #8a93a3; white-space: nowrap; }
+  .cards3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 16px; }
+  .card { border: 1.5px solid var(--line); border-radius: 10px; padding: 14px 18px; }
+  .card .h { font-size: 15px; font-weight: 900; color: var(--blue-deep); display: flex; align-items: center; gap: 8px; }
+  .card .h i { font-style: normal; width: 24px; height: 24px; border-radius: 50%; background: var(--tint); color: var(--blue); font-size: 12px; font-weight: 900; display: flex; align-items: center; justify-content: center; }
+  .card p { font-size: 12.5px; color: var(--sub); line-height: 1.7; margin-top: 6px; }
+  .card p b { color: var(--red); }
+
+  /* ===== 書式の記入ポイント ===== */
+  .forms { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 18px; }
+  .fm { display: grid; grid-template-columns: 74px 1fr; gap: 14px; border: 1.5px solid var(--line); border-radius: 10px; padding: 12px 16px; align-items: start; }
+  .fm .no { background: var(--blue); color: #fff; border-radius: 8px; text-align: center; padding: 8px 0 7px; font-weight: 900; line-height: 1.15; }
+  .fm .no small { display: block; font-size: 10px; font-weight: 700; opacity: .85; }
+  .fm .no span { font-size: 18px; }
+  .fm .no.c { background: var(--green); }
+  .fm .k { font-size: 14.5px; font-weight: 900; color: #1a2330; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .fm ul { list-style: none; margin-top: 5px; }
+  .fm li { font-size: 12px; color: #3e4757; line-height: 1.6; padding-left: 14px; position: relative; }
+  .fm li::before { content: ""; position: absolute; left: 2px; top: 8px; width: 5px; height: 5px; border-radius: 50%; background: var(--blue-pale); }
+  .fm li b { color: var(--red); }
+
+  /* ===== 研修中 ===== */
+  .dur { display: grid; grid-template-columns: 250px 1fr; gap: 30px; align-items: center; }
+  .dur .il { width: 250px; mix-blend-mode: multiply; }
+  .dur-list { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .dl { border-left: 5px solid var(--blue); background: #f8fafd; padding: 12px 16px; }
+  .dl .k { font-size: 15px; font-weight: 900; color: #1a2330; }
+  .dl .k span { color: var(--blue-bright); }
+  .dl p { font-size: 12.5px; color: var(--sub); line-height: 1.7; margin-top: 4px; }
+  .dl p b { color: var(--red); }
+
+  /* ===== 入金までの流れ ===== */
+  .pay { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; }
+  .pay .ps { position: relative; padding: 18px 18px 16px; background: var(--tint); margin-right: 22px; clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 50%, calc(100% - 18px) 100%, 0 100%); padding-right: 30px; min-height: 168px; }
+  .pay .ps:last-child { margin-right: 0; background: var(--green-tint); }
+  .pay .ps .n { font-size: 12px; font-weight: 900; color: var(--blue); letter-spacing: .08em; }
+  .pay .ps:last-child .n { color: var(--green-deep); }
+  .pay .ps .k { font-size: 17px; font-weight: 900; color: #1a2330; margin-top: 4px; }
+  .pay .ps p { font-size: 12px; color: var(--sub); line-height: 1.65; margin-top: 6px; }
+  .pay .ps .tm { display: inline-block; margin-top: 8px; font-size: 11.5px; font-weight: 800; color: #8a5a00; background: var(--amber-tint); padding: 2px 9px; border-radius: 999px; }
+  .cash { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-top: 18px; }
+
+  /* ===== NG ===== */
+  .ng-wrap { display: grid; grid-template-columns: 1fr 210px; gap: 24px; align-items: center; }
+  .ng-wrap .il { width: 210px; mix-blend-mode: multiply; }
+  .ng-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; }
+  .ngc { display: flex; gap: 12px; align-items: flex-start; border: 1.5px solid #f0c7c3; background: #fffafa; border-radius: 10px; padding: 12px 14px; }
+  .ngc .x { flex: 0 0 auto; width: 26px; height: 26px; border-radius: 50%; background: var(--red); color: #fff; font-weight: 900; font-size: 14px; display: flex; align-items: center; justify-content: center; }
+  .ngc .k { font-size: 14px; font-weight: 900; color: #1a2330; line-height: 1.45; }
+  .ngc p { font-size: 12px; color: var(--sub); line-height: 1.55; margin-top: 3px; }
+  .ngc p b { color: var(--green-deep); }
+
+  /* ===== 役割分担 ===== */
+  .roles { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 18px; }
+  .role { border-radius: 12px; overflow: hidden; border: 1.5px solid var(--line); }
+  .role .h { padding: 14px 18px; color: #fff; font-size: 17px; font-weight: 900; background: var(--blue); }
+  .role .h small { display: block; font-size: 11.5px; font-weight: 700; opacity: .85; }
+  .role.us .h { background: var(--green); }
+  .role.sr .h { background: #6b7789; }
+  .role ul { list-style: none; padding: 12px 18px 16px; }
+  .role li { font-size: 12.5px; line-height: 1.6; padding: 5px 0 5px 20px; position: relative; border-bottom: 1px dashed var(--line); color: #3e4757; }
+  .role li:last-child { border-bottom: 0; }
+  .role li::before { content: "✓"; position: absolute; left: 0; top: 5px; font-weight: 900; color: var(--blue); }
+  .role.us li::before { color: var(--green); }
+  .role.sr li::before { color: #6b7789; }
+
+  /* ===== 最終 ===== */
+  .end .s-body { justify-content: center; align-items: center; text-align: center; }
+  .end .big { font-size: 34px; font-weight: 900; color: var(--blue-deep); line-height: 1.5; }
+  .end .big b { color: var(--green); }
+  .end .sm { font-size: 15px; color: var(--sub); line-height: 1.9; margin-top: 14px; }
+  .end .contact { display: inline-flex; gap: 28px; margin-top: 30px; padding: 18px 34px; border-radius: 999px; background: var(--tint); font-size: 16px; font-weight: 800; color: var(--blue-deep); }
+  .end .logo { height: 34px; margin-top: 34px; }
+
+  @media print {
+    body { padding: 0; background: #fff; }
+    * { box-shadow: none !important; }
+    .note { display: none; }
+    .deck { gap: 0; display: block; }
+    .slide-shell { width: 1280px; }
+    .slide-shell figcaption { display: none; }
+    .slide-shell .clip { height: 720px; overflow: hidden; box-shadow: none; }
+    .slide { transform: none; }
+    figure.slide-shell { page-break-after: always; break-after: page; margin: 0; }
+    figure.slide-shell:last-child { page-break-after: auto; }
+  }
+
+  /* ===== 拡大（紙面を埋める） ===== */
+  .s-title { font-size: 32px; }
+  .ck-grid { gap: 16px 24px; }
+  .ck { padding: 18px 20px; }
+  .ck .t { font-size: 17.5px; }
+  .ck .d { font-size: 14px; }
+  .ck .bx { width: 28px; height: 28px; }
+  .forms { gap: 16px 20px; }
+  .fm { grid-template-columns: 86px 1fr; padding: 16px 20px; }
+  .fm .no span { font-size: 21px; }
+  .fm .no small { font-size: 11px; }
+  .fm .k { font-size: 17px; }
+  .fm li { font-size: 14px; line-height: 1.7; }
+  .fm li::before { top: 10px; }
+  .card { padding: 20px 24px; }
+  .card .h { font-size: 18px; }
+  .card .h i { width: 28px; height: 28px; font-size: 13px; }
+  .card p { font-size: 14.5px; line-height: 1.75; margin-top: 8px; }
+  .cards3 { margin-top: 26px; gap: 20px; }
+  .tl { height: 168px; }
+  .tl .axis { top: 86px; height: 8px; }
+  .tl .ok, .tl .ng { top: 76px; height: 28px; font-size: 14px; }
+  .tl .pt { font-size: 13px; white-space: nowrap; }
+  .tl .pt b { font-size: 18px; }
+  .tl .pt::after { height: 30px; }
+  .tl .pt.start { transform: translateX(-80%); }
+  .tl .bt { top: 118px; font-size: 13.5px; }
+  .bar { height: 132px; }
+  .bar big { font-size: 40px; }
+  .bar small { font-size: 14px; }
+  .bar-lbl { font-size: 15px; }
+  .tax { font-size: 14.5px; }
+  .rate { padding: 18px 22px; }
+  .rate .h { font-size: 17px; }
+  .rate table { font-size: 14.5px; }
+  .rate td b { font-size: 22px; }
+  .rate p { font-size: 13.5px; }
+  .dur { grid-template-columns: 290px 1fr; }
+  .dur .il { width: 290px; }
+  .dur-list { gap: 16px; }
+  .dl { padding: 16px 20px; }
+  .dl .k { font-size: 17px; }
+  .dl p { font-size: 14px; }
+  .pay .ps { min-height: 200px; padding: 22px 34px 20px 22px; }
+  .pay .ps .k { font-size: 20px; }
+  .pay .ps p { font-size: 14px; }
+  .pay .ps .tm { font-size: 13px; }
+  .cash { margin-top: 22px; }
+  .ng-grid { gap: 14px 18px; }
+  .ngc { padding: 15px 18px; }
+  .ngc .k { font-size: 16px; }
+  .ngc p { font-size: 13.5px; }
+  .ngc .x { width: 30px; height: 30px; font-size: 16px; }
+  .ng-wrap { grid-template-columns: 1fr 240px; }
+  .ng-wrap .il { width: 240px; }
+  .role .h { font-size: 20px; padding: 18px 22px; }
+  .role ul { padding: 14px 22px 20px; }
+  .role li { font-size: 14.5px; padding: 8px 0 8px 22px; }
+  .role li::before { top: 8px; }
+  .flow6 .im { width: 150px; height: 150px; }
+  .flow6 .im img { width: 134px; height: 134px; }
+  .flow6 .st:not(:last-child)::after { top: 72px; }
+  .flow6 .k { font-size: 19px; }
+  .flow6 .d { font-size: 13px; }
+  .flow6 .w { font-size: 13px; }
+  .who-row span { font-size: 12.5px; }
+  .band { font-size: 15.5px; padding: 15px 22px; }
+</style>
+</head>
+<body>
+  <p class="note">助成金活用マニュアル（ご契約企業さま専用・全コース共通）</p>
+  <div class="deck">
+
+    <!-- ===== 01 表紙 ===== -->
+    <figure class="slide-shell"><div class="clip">
+      <div class="slide cv">
+        <p class="eyebrow">ご契約企業さま専用</p>
+        <p class="t">助成金活用マニュアル</p>
+        <p class="sub">人材開発支援助成金（事業展開等リスキリング支援コース）<br>申請の進め方と、気をつけるポイント</p>
+        <div class="chips"><span style="background:var(--tint);color:var(--blue)">要件チェックリスト</span><span style="background:var(--green-tint);color:var(--green-deep)">書式の記入ポイント</span><span style="background:var(--amber-tint);color:#8a5a00">入金までの流れ</span></div>
+        <p class="meta">2026年12月版（令和8年8月3日以降に計画届を出す場合）<br>バイテック法人AI研修（株式会社AI棒）</p>
+        <img class="il" src="assets/illus/cover.jpg" alt="">
+        <img class="logo" src="assets/biz-logo.svg" alt="byTech BUSINESS">
+        <div class="panel">
+          <p class="ph">この資料の流れ</p>
+          <div class="pi"><span class="n">1</span><div><p class="pk">全体の流れと助成額</p><p class="pv">6つのステップ／いくら戻ってくるか</p></div></div>
+          <div class="pi"><span class="n">2</span><div><p class="pk">要件チェックリスト</p><p class="pv">会社・労務環境／受講者・研修の受け方</p></div></div>
+          <div class="pi"><span class="n">3</span><div><p class="pk">計画届</p><p class="pv">社内の準備・提出期限・書式の記入ポイント</p></div></div>
+          <div class="pi"><span class="n">4</span><div><p class="pk">研修期間中</p><p class="pv">記録の残し方・お支払い</p></div></div>
+          <div class="pi"><span class="n">5</span><div><p class="pk">支給申請</p><p class="pv">期限・書類・書式の記入ポイント</p></div></div>
+          <div class="pi"><span class="n">6</span><div><p class="pk">入金まで</p><p class="pv">審査・支給決定・入金と注意点</p></div></div>
+          <div class="pi"><span class="n">7</span><div><p class="pk">よくあるNGと役割分担</p><p class="pv">対象外になるケース／誰が何をするか</p></div></div>
+          <p class="conf">本資料は、バイテック法人AI研修をご契約いただいた企業さま向けの資料です。社外への転載はご遠慮ください。</p>
+        </div>
+      </div>
+    </div><figcaption>表紙</figcaption></figure>
+
+    <!-- ===== 02 全体の流れ ===== -->
+    <figure class="slide-shell"><div class="clip">
+      <div class="slide"><div class="s-body">
+        <div class="s-head">
+          <p class="s-eyebrow">全体の流れ</p>
+          <h2 class="s-title">申請は<b>6つのステップ</b>。いちばん大事なのは<br><b class="r">「計画届を出してから研修を始める」</b>こと</h2>
+        </div>
+        <img class="s-logo" src="assets/biz-logo.svg" alt="byTech BUSINESS">
+        <div class="s-main">
+          <div class="flow6">
+            <div class="st"><div class="im"><img src="assets/illus/step-1.jpg" alt=""></div><span class="no">STEP 1</span><p class="k">社内の準備</p><p class="d">職業能力開発推進者の選任<br>事業内職業能力開発計画の作成</p><span class="w">計画届より前に</span></div>
+            <div class="st"><div class="im"><img src="assets/illus/step-2.jpg" alt=""></div><span class="no">STEP 2</span><p class="k">お申し込み</p><p class="d">研修のお申し込み・ご契約<br>申込控えは計画届に添付</p><span class="w">計画届の前でOK</span></div>
+            <div class="st hl"><div class="im"><img src="assets/illus/step-3.jpg" alt=""></div><span class="no">STEP 3</span><p class="k">計画届の提出</p><p class="d">管轄の労働局へ<br>職業訓練実施計画届など</p><span class="w">研修開始の<br>6ヶ月前〜1ヶ月前</span></div>
+            <div class="st"><div class="im"><img src="assets/illus/step-4.jpg" alt=""></div><span class="no">STEP 4</span><p class="k">研修</p><p class="d">eラーニング＋オンライン研修<br>就業時間内に受講</p><span class="w">お支払いは<br>研修開始の7日前まで</span></div>
+            <div class="st"><div class="im"><img src="assets/illus/step-5.jpg" alt=""></div><span class="no">STEP 5</span><p class="k">支給申請</p><p class="d">支給申請書・実施状況の報告<br>領収書などを提出</p><span class="w">研修終了の翌日から<br>2ヶ月以内</span></div>
+            <div class="st end"><div class="im"><img src="assets/illus/step-6.jpg" alt=""></div><span class="no">STEP 6</span><p class="k">審査・入金</p><p class="d">労働局の審査<br>支給決定のあと口座へ入金</p><span class="w">数ヶ月かかることも</span></div>
+          </div>
+          <div class="who-row"><span>担当：<b>貴社</b></span><span>担当：<b>貴社・AI棒</b></span><span>担当：<b>貴社</b>（AI棒が書類をご案内）</span><span>担当：<b>受講者・AI棒</b></span><span>担当：<b>貴社</b>（AI棒が証明書類を発行）</span><span>担当：<b>労働局</b></span></div>
+          <div class="band r"><span><b>計画届より前に研修を始めると、助成の対象外</b>になります。研修開始日は、計画届の提出から1ヶ月以上あとに設定してください。</span></div>
+        </div>
+        <p class="s-foot">出典：人材開発支援助成金（事業展開等リスキリング支援コース）支給要領（令和8年8月3日版）</p><div class="s-num"></div>
+      </div></div>
+    </div><figcaption>全体の流れ</figcaption></figure>
+
+    <!-- ===== 03 助成額 ===== -->
+    <figure class="slide-shell"><div class="clip">
+      <div class="slide"><div class="s-body">
+        <div class="s-head">
+          <p class="s-eyebrow">助成額のしくみ</p>
+          <h2 class="s-title">中小企業なら研修費の<b>75％</b>が戻ってくる。<br>ただし<b>いったん全額を会社で支払う</b>のが前提です</h2>
+        </div>
+        <img class="s-logo" src="assets/biz-logo.svg" alt="byTech BUSINESS">
+        <div class="s-main">
+          <div class="calc">
+            <div>
+              <div class="bar-lbl"><span>例：受講料 200,000円（税抜）・中小企業・受講者1名</span></div>
+              <div class="bar">
+                <div class="a"><small>経費助成（75％）</small><big>150,000円</big></div>
+                <div class="b"><small>実質のご負担</small><big>50,000円</big></div>
+              </div>
+              <div class="bar-x"><span>0円</span><span>200,000円</span></div>
+              <div class="tax"><span class="box">消費税 20,000円</span><span>消費税は助成の対象外です（ご負担になります）</span></div>
+              <div class="band g" style="margin-top:16px"><span>入金は支給申請のあと。研修費は<b>先に全額お支払い</b>いただき、あとから助成金が入ります。</span></div>
+            </div>
+            <div class="rates">
+              <div class="rate">
+                <p class="h"><span class="pill g">経費助成</span>研修費の一部が戻る</p>
+                <table>
+                  <tr><th>中小企業</th><td><b>75％</b></td></tr>
+                  <tr><th>中小企業以外</th><td><b>60％</b></td></tr>
+                  <tr><th>上限（eラーニングを含む研修）</th><td>1人 15万円（中小企業以外 10万円）</td></tr>
+                </table>
+              </div>
+              <div class="rate">
+                <p class="h"><span class="pill b">賃金助成</span>研修時間の賃金の一部</p>
+                <table>
+                  <tr><th>1時間あたり</th><td>1,000円（中小企業以外 500円）</td></tr>
+                </table>
+                <p>就業時間内に受けたオンライン研修の時間が対象です。eラーニングの時間は対象外です。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="s-foot">金額は目安です。eラーニングを含む研修は、同じ受講者につき1年度1回までです。</p><div class="s-num"></div>
+      </div></div>
+    </div><figcaption>助成額のしくみ</figcaption></figure>
+
+    <!-- ===== 04 チェックリスト① ===== -->
+    <figure class="slide-shell"><div class="clip">
+      <div class="slide"><div class="s-body">
+        <div class="s-head">
+          <p class="s-eyebrow">要件チェックリスト①　会社・労務環境</p>
+          <h2 class="s-title">まず、<b>会社として助成金を受けられる状態か</b>を確認しましょう</h2>
+        </div>
+        <img class="s-logo" src="assets/biz-logo.svg" alt="byTech BUSINESS">
+        <div class="s-main">
+          <div class="ck-grid">
+            <div class="ck must"><span class="bx"></span><div><p class="t">雇用保険の適用事業所である</p><p class="d">受講者が雇用保険に入っていることが前提です。</p></div></div>
+            <div class="ck must"><span class="bx"></span><div><p class="t">労働保険料を滞納していない</p><p class="d">前年度より前の労働保険料が未納だと<b>支給されません</b>。</p></div></div>
+            <div class="ck must"><span class="bx"></span><div><p class="t">過去1年以内に、労働関係法令の違反で送検されていない</p><p class="d">支給申請日の前日から1年さかのぼって確認されます。</p></div></div>
+            <div class="ck must"><span class="bx"></span><div><p class="t">助成金の不正受給で、不支給の措置を受けていない</p><p class="d">役員などが関わっていた場合も含みます。</p></div></div>
+            <div class="ck"><span class="bx"></span><div><p class="t">職業能力開発推進者を選んでいる</p><p class="d">人事・総務などの部課長等を1名。計画届の前に選びます。</p></div></div>
+            <div class="ck"><span class="bx"></span><div><p class="t">事業内職業能力開発計画を作り、社員に知らせている</p><p class="d">労働組合等（なければ社員の代表）の意見を聴いて作成します。</p></div></div>
+            <div class="ck"><span class="bx"></span><div><p class="t">出勤簿（タイムカード）・賃金台帳を毎月つけている</p><p class="d">研修日の出勤状況が確認できない時間は、受講時間に数えられません。</p></div></div>
+            <div class="ck"><span class="bx"></span><div><p class="t">受講者の雇用契約書または労働条件通知書がある</p><p class="d">所定労働時間・休日・賃金が分かるもの。支給申請で提出します。</p></div></div>
+          </div>
+        </div>
+        <p class="s-foot">出典：雇用関係助成金 共通要領（不支給要件）、事業展開等リスキリング支援コース 支給要領 0301・0804。赤枠は満たしていないと申請自体ができない項目です。</p><div class="s-num"></div>
+      </div></div>
+    </div><figcaption>要件チェックリスト①</figcaption></figure>
+
+    <!-- ===== 05 チェックリスト② ===== -->
+    <figure class="slide-shell"><div class="clip">
+      <div class="slide"><div class="s-body">
+        <div class="s-head">
+          <p class="s-eyebrow">要件チェックリスト②　受講者・研修の受け方・費用</p>
+          <h2 class="s-title">研修は<b>「業務として、就業時間内に、会社の負担で」</b><br>受けるのが条件です</h2>
+        </div>
+        <img class="s-logo" src="assets/biz-logo.svg" alt="byTech BUSINESS">
+        <div class="s-main">
+          <div class="ck-grid">
+            <div class="ck must"><span class="bx"></span><div><p class="t">受講者は雇用保険の被保険者で、研修期間中も在籍している</p><p class="d">計画届に書いた人と、支給申請の人が<b>同じでないと対象外</b>です。</p></div></div>
+            <div class="ck must"><span class="bx"></span><div><p class="t">研修は業務として、就業時間内に受けさせる</p><p class="d">eラーニングも労働時間です。<b>研修中の賃金を必ず支払う</b>必要があります。</p></div></div>
+            <div class="ck must"><span class="bx"></span><div><p class="t">研修費は会社が全額負担する</p><p class="d">受講者に一部を負担させる、研修会社から返金・キャッシュバックを受けると<b>対象外</b>です。</p></div></div>
+            <div class="ck must"><span class="bx"></span><div><p class="t">研修の内容が、受講者の職務に直結している</p><p class="d">令和8年8月の改正で、職種を問わない一般的なAI研修は<b>対象外</b>になりました。</p></div></div>
+            <div class="ck"><span class="bx"></span><div><p class="t">オンライン研修は8割以上出席し、eラーニングは期間内に修了する</p><p class="d">欠席が出そうなときは、早めに日程の調整をご相談ください。</p></div></div>
+            <div class="ck"><span class="bx"></span><div><p class="t">同じ受講者が、同じ年度にeラーニングを含む研修でこの助成金を使っていない</p><p class="d">eラーニングを含む研修は、1人につき1年度1回までです。</p></div></div>
+          </div>
+        </div>
+        <p class="s-foot">出典：事業展開等リスキリング支援コース 支給要領 0301ト・0302・0303・0501（令和8年8月3日版）、改正リーフレット。</p><div class="s-num"></div>
+      </div></div>
+    </div><figcaption>要件チェックリスト②</figcaption></figure>
+
+    <!-- ===== 06 計画届のポイント ===== -->
+    <figure class="slide-shell"><div class="clip">
+      <div class="slide"><div class="s-body">
+        <div class="s-head">
+          <p class="s-eyebrow">STEP 3　計画届のポイント</p>
+          <h2 class="s-title">計画届は<b>研修開始の6ヶ月前〜1ヶ月前</b>に。<br>ギリギリを避け、<b>余裕をもって</b>出しましょう</h2>
+        </div>
+        <img class="s-logo" src="assets/biz-logo.svg" alt="byTech BUSINESS">
+        <div class="s-main">
+          <div class="tl">
+            <div class="axis"></div>
+            <div class="ok" style="left:4%;width:66%">この間に提出（労働局に届いた日で判断）</div>
+            <div class="ng" style="left:70%;width:26%">間に合わない</div>
+            <div class="pt" style="left:4%"><b>9月1日</b>6ヶ月前</div>
+            <div class="pt" style="left:70%"><b>2月1日</b>1ヶ月前（期限）</div>
+            <div class="pt start" style="left:96%"><b>3月1日</b>研修開始</div>
+            <div class="bt" style="left:37%">例：研修開始日が3月1日の場合</div>
+          </div>
+          <div class="cards3">
+            <div class="card"><p class="h"><i>1</i>提出のしかた</p><p>事業所を管轄する労働局へ、郵送・窓口・電子申請（雇用関係助成金ポータル）で提出します。電子申請には<b>GビズIDプライム</b>が必要で、取得に時間がかかります。</p></div>
+            <div class="card"><p class="h"><i>2</i>年末年始・郵送に注意</p><p>郵送は<b>労働局に届いた日</b>で判断されます。12月29日〜1月3日は閉庁です。1〜2月開始の研修は特に早めに。</p></div>
+            <div class="card"><p class="h"><i>3</i>内容が変わったら</p><p>受講者・日程などが変わるときは、<b>変更届</b>が必要です。変更が分かった時点で、すぐAI棒にご連絡ください。</p></div>
+          </div>
+        </div>
+        <p class="s-foot">出典：支給要領 0602（提出期間）・0700（変更届）。提出期間の数え方は支給要領の例によります。</p><div class="s-num"></div>
+      </div></div>
+    </div><figcaption>計画届のポイント</figcaption></figure>
+
+    <!-- ===== 07 計画届 書式の記入ポイント ===== -->
+    <figure class="slide-shell"><div class="clip">
+      <div class="slide"><div class="s-body">
+        <div class="s-head">
+          <p class="s-eyebrow">STEP 3　計画届の書式　記入のポイント</p>
+          <h2 class="s-title">計画届で出すのは<b>4つの様式＋添付書類</b>。<br>ここを押さえれば迷いません</h2>
+        </div>
+        <img class="s-logo" src="assets/biz-logo.svg" alt="byTech BUSINESS">
+        <div class="s-main">
+          <div class="forms">
+            <div class="fm"><div class="no"><small>様式第</small><span>1-1</span><small>号</small></div><div><p class="k">職業訓練実施計画届 <span class="pill b">貴社</span></p><ul>
+              <li>実施方法は「eラーニング」と「同時双方向型の通信訓練」の<b>両方</b>にチェック</li>
+              <li>訓練時間＝eラーニングの標準学習時間＋オンライン研修の時間（研修案内に記載）</li>
+              <li>訓練の実施期間・受講料は、お申込み内容と同じにする</li></ul></div></div>
+            <div class="fm"><div class="no"><small>様式第</small><span>1-3</span><small>号</small></div><div><p class="k">事業展開等実施計画 <span class="pill b">貴社</span></p><ul>
+              <li>「DX化」を選び、<b>どの業務を、AIでどう変えるか</b>を具体的に書く</li>
+              <li>受講者の担当業務と研修内容のつながりが分かるように</li>
+              <li>「AIを学ぶ」だけの書き方は避ける（職務直結が条件）</li></ul></div></div>
+            <div class="fm"><div class="no"><small>様式第</small><span>3-1</span><small>号</small></div><div><p class="k">対象労働者一覧 <span class="pill b">貴社</span></p><ul>
+              <li>受講者全員を記入（雇用保険の被保険者であること）</li>
+              <li>ここに書いた人が<b>支給申請でもそのまま対象</b>になる</li></ul></div></div>
+            <div class="fm"><div class="no"><small>様式第</small><span>11</span><small>号</small></div><div><p class="k">事前確認書 <span class="pill b">貴社</span></p><ul>
+              <li>推進者の選任・事業内計画などのチェック欄をすべて確認</li>
+              <li><b>事業主ご自身</b>が内容を確認し、お名前を記入（代理不可）</li></ul></div></div>
+            <div class="fm" style="grid-column: 1 / -1"><div class="no c"><small>添付</small><span>書類</span></div><div><p class="k">AI棒がご用意するもの <span class="pill g">AI棒</span></p><ul>
+              <li>研修のカリキュラム（研修案内）　／　申込書の写し（お申し込み後に届く控えメールを印刷してご利用ください）</li></ul></div></div>
+          </div>
+        </div>
+        <p class="s-foot">様式・記載例は、ご契約企業さま専用ページからダウンロードできます。記載例（厚生労働省）もあわせてご覧ください。</p><div class="s-num"></div>
+      </div></div>
+    </div><figcaption>計画届の記入ポイント</figcaption></figure>
+
+    <!-- ===== 08 研修期間中 ===== -->
+    <figure class="slide-shell"><div class="clip">
+      <div class="slide"><div class="s-body">
+        <div class="s-head">
+          <p class="s-eyebrow">STEP 4　研修期間中に気をつけること</p>
+          <h2 class="s-title">支給申請で困らないように、<b>研修中から記録を残しておく</b></h2>
+        </div>
+        <img class="s-logo" src="assets/biz-logo.svg" alt="byTech BUSINESS">
+        <div class="s-main">
+          <div class="dur">
+            <img class="il" src="assets/illus/step-4.jpg" alt="">
+            <div class="dur-list">
+              <div class="dl"><p class="k"><span>01</span>　研修開始の7日前までにお支払い</p><p>振込の控えは保管してください。支給申請で領収書とあわせて提出します。</p></div>
+              <div class="dl"><p class="k"><span>02</span>　研修は就業時間内に</p><p>就業時間外・休日の受講は<b>賃金助成の対象外</b>です。研修中も通常どおり賃金を支払います。</p></div>
+              <div class="dl"><p class="k"><span>03</span>　出勤簿に研修日を残す</p><p>オンライン研修の日は、出勤簿・タイムカードで<b>出勤が確認できること</b>が必要です。</p></div>
+              <div class="dl"><p class="k"><span>04</span>　オンライン研修は全回出席を目標に</p><p>8割以上の出席が条件です。欠席しそうなときは、早めに日程を調整しましょう。</p></div>
+              <div class="dl"><p class="k"><span>05</span>　eラーニングは期間内に修了</p><p>期間を過ぎて修了すると対象外です。進み具合はAI棒も確認し、お知らせします。</p></div>
+              <div class="dl"><p class="k"><span>06</span>　受講者の退職・休職はすぐ連絡</p><p>対象者が変わると扱いが変わります。分かった時点でご連絡ください。</p></div>
+            </div>
+          </div>
+        </div>
+        <p class="s-foot">出典：支給要領 0302・0508・0904。お支払い期限は当社の契約条件です（助成金の要件は「支給申請までに全額支払い済み」）。</p><div class="s-num"></div>
+      </div></div>
+    </div><figcaption>研修期間中</figcaption></figure>
+
+    <!-- ===== 09 支給申請のポイント ===== -->
+    <figure class="slide-shell"><div class="clip">
+      <div class="slide"><div class="s-body">
+        <div class="s-head">
+          <p class="s-eyebrow">STEP 5　支給申請のポイント</p>
+          <h2 class="s-title">支給申請は<b>研修終了の翌日から2ヶ月以内</b>。<br>1日でも過ぎると<b class="r">受け取れません</b></h2>
+        </div>
+        <img class="s-logo" src="assets/biz-logo.svg" alt="byTech BUSINESS">
+        <div class="s-main">
+          <div class="tl">
+            <div class="axis"></div>
+            <div class="ok" style="left:30%;width:56%">この間に支給申請（2ヶ月以内）</div>
+            <div class="ng" style="left:86%;width:12%">期限切れ</div>
+            <div class="pt" style="left:4%"><b>研修期間</b>eラーニング＋オンライン</div>
+            <div class="pt start" style="left:30%"><b>研修終了の翌日</b>申請できる</div>
+            <div class="pt" style="left:86%"><b>2ヶ月後</b>期限</div>
+          </div>
+          <div class="cards3">
+            <div class="card"><p class="h"><i>1</i>書類は研修中から準備</p><p>AI棒は研修修了後、修了証・LMSの受講記録・様式第12号などを<b>すぐに発行</b>します。貴社の様式は研修中に下書きしておくと安心です。</p></div>
+            <div class="card"><p class="h"><i>2</i>日付と金額をそろえる</p><p>請求書・領収書・振込の控えの金額は、経費助成の内訳と一致させます。証拠書類の日付は<b>申請日より前</b>であることが必要です。</p></div>
+            <div class="card"><p class="h"><i>3</i>計画届と同じ内容で</p><p>受講者・研修期間・研修時間が計画届と違うと、<b>対象外</b>になることがあります。変わった場合は変更届を出しているか確認を。</p></div>
+          </div>
+        </div>
+        <p class="s-foot">出典：支給要領 0803（申請期間）・0804（申請書類）・0905。</p><div class="s-num"></div>
+      </div></div>
+    </div><figcaption>支給申請のポイント</figcaption></figure>
+
+    <!-- ===== 10 支給申請 書式の記入ポイント ===== -->
+    <figure class="slide-shell"><div class="clip">
+      <div class="slide"><div class="s-body">
+        <div class="s-head">
+          <p class="s-eyebrow">STEP 5　支給申請の書式　記入のポイント</p>
+          <h2 class="s-title">支給申請の書式は、<b>誰が書くか</b>を分けて準備すると早い</h2>
+        </div>
+        <img class="s-logo" src="assets/biz-logo.svg" alt="byTech BUSINESS">
+        <div class="s-main">
+          <div class="forms">
+            <div class="fm"><div class="no"><small>様式第</small><span>4-2</span><small>号</small></div><div><p class="k">支給申請書 <span class="pill b">貴社</span></p><ul>
+              <li>研修期間・受講者は計画届と同じに（電子申請は計画届の受付番号も）</li>
+              <li>あわせて支給要件確認申立書・支払方法届（初回のみ）を提出</li></ul></div></div>
+            <div class="fm"><div class="no"><small>様式第</small><span>6-2</span><small>号</small></div><div><p class="k">経費助成の内訳 <span class="pill b">貴社</span></p><ul>
+              <li>受講料は<b>税抜の金額</b>で（消費税は対象外）</li>
+              <li>領収書・振込の控えの金額と一致させる</li></ul></div></div>
+            <div class="fm"><div class="no"><small>様式第</small><span>8-1</span><small>号</small></div><div><p class="k">OFF-JT実施状況報告書 <span class="pill b">貴社</span><span class="pill a">受講者</span><span class="pill g">AI棒</span></p><ul>
+              <li>オンライン研修の日付・時間・出席を記入</li>
+              <li>受講者は<b>自筆で署名</b>、AI棒が実施を証明</li></ul></div></div>
+            <div class="fm"><div class="no"><small>様式第</small><span>8-3</span><small>号</small></div><div><p class="k">eラーニング訓練実施結果報告書 <span class="pill a">受講者</span><span class="pill b">貴社</span></p><ul>
+              <li>修了日が<b>研修期間内</b>であることを確認</li>
+              <li>LMSの受講記録・修了証（AI棒発行）と内容をそろえる</li></ul></div></div>
+            <div class="fm"><div class="no"><small>様式第</small><span>13</span><small>号</small></div><div><p class="k">事業所確認票 <span class="pill b">貴社</span></p><ul>
+              <li>中小企業として申請する場合に提出（資本金・従業員数）</li></ul></div></div>
+            <div class="fm"><div class="no"><small>様式第</small><span>28</span><small>号</small></div><div><p class="k">受講料等の価格設定に関する疎明書 <span class="pill b">貴社</span></p><ul>
+              <li>記入内容はAI棒がご案内します</li></ul></div></div>
+          </div>
+          <div class="band" style="margin-top:14px"><span>このほか、<b>雇用契約書（労働条件通知書）・出勤簿・賃金台帳</b>の写しと、AI棒が発行する<b>修了証・LMS記録・請求書・領収書・様式第12号</b>を添付します。</span></div>
+        </div>
+        <p class="s-foot">出典：支給要領 0804。書類は支給決定日の翌日から5年間保存が必要です。</p><div class="s-num"></div>
+      </div></div>
+    </div><figcaption>支給申請の記入ポイント</figcaption></figure>
+
+    <!-- ===== 11 入金まで ===== -->
+    <figure class="slide-shell"><div class="clip">
+      <div class="slide"><div class="s-body">
+        <div class="s-head">
+          <p class="s-eyebrow">STEP 6　助成金の入金までの流れ</p>
+          <h2 class="s-title">支給申請から入金までは<b>数ヶ月</b>。<br>その間の資金繰りも見込んでおきましょう</h2>
+        </div>
+        <img class="s-logo" src="assets/biz-logo.svg" alt="byTech BUSINESS">
+        <div class="s-main">
+          <div class="pay">
+            <div class="ps"><p class="n">01</p><p class="k">支給申請</p><p>研修終了の翌日から2ヶ月以内に、労働局へ提出します。</p><span class="tm">期限厳守</span></div>
+            <div class="ps"><p class="n">02</p><p class="k">労働局の審査</p><p>書類の確認。追加資料の提出や、受講者・研修会社への確認、事業所への調査が入ることもあります。</p><span class="tm">数ヶ月かかることも</span></div>
+            <div class="ps"><p class="n">03</p><p class="k">支給決定通知</p><p>「支給決定通知書」が届きます。支給されない場合は「不支給決定通知書」が届きます。</p><span class="tm">金額を確認</span></div>
+            <div class="ps"><p class="n">04</p><p class="k">指定口座へ入金</p><p>支払方法・受取人住所届で届け出た口座に振り込まれます。</p><span class="tm" style="background:#d6efe3;color:var(--green-deep)">完了</span></div>
+          </div>
+          <div class="cash">
+            <div class="card"><p class="h"><i>!</i>研修費は先に全額支払い</p><p>助成金は<b>あとから</b>入ります。支給申請までに研修費の支払いが終わっていることが条件です。</p></div>
+            <div class="card"><p class="h"><i>!</i>書類は5年間保存</p><p>提出した書類の原本は、<b>支給決定日の翌日から5年間</b>保存が必要です。あとから確認されることがあります。</p></div>
+            <div class="card"><p class="h"><i>!</i>問い合わせにはすぐ対応</p><p>審査中の労働局からの連絡に答えないと、<b>審査が止まる</b>ことがあります。AI棒への確認事項もすぐ回答します。</p></div>
+          </div>
+        </div>
+        <p class="s-foot">出典：支給要領 1001（支給決定）、共通要領 0404（書類の保存）。審査期間は労働局や時期によって異なります。</p><div class="s-num"></div>
+      </div></div>
+    </div><figcaption>入金までの流れ</figcaption></figure>
+
+    <!-- ===== 12 NG ===== -->
+    <figure class="slide-shell"><div class="clip">
+      <div class="slide"><div class="s-body">
+        <div class="s-head">
+          <p class="s-eyebrow">よくあるNG</p>
+          <h2 class="s-title">こんなときは<b class="r">助成の対象外</b>に。<br>事前に防げるものばかりです</h2>
+        </div>
+        <img class="s-logo" src="assets/biz-logo.svg" alt="byTech BUSINESS">
+        <div class="s-main">
+          <div class="ng-wrap">
+            <div class="ng-grid">
+              <div class="ngc"><span class="x">×</span><div><p class="k">計画届の前に研修を始めた</p><p>→ <b>開始日は計画届の1ヶ月以上あと</b>に</p></div></div>
+              <div class="ngc"><span class="x">×</span><div><p class="k">計画届と違う人が受講した</p><p>→ <b>変わるときは変更届</b>を先に</p></div></div>
+              <div class="ngc"><span class="x">×</span><div><p class="k">就業時間外・無給で受講させた</p><p>→ <b>業務として就業時間内</b>に、賃金を支払う</p></div></div>
+              <div class="ngc"><span class="x">×</span><div><p class="k">研修費の一部を受講者が負担した</p><p>→ <b>会社が全額負担</b>。返金・特典もNG</p></div></div>
+              <div class="ngc"><span class="x">×</span><div><p class="k">eラーニングが期間内に終わらなかった</p><p>→ <b>週ごとの目安</b>を決めて進める</p></div></div>
+              <div class="ngc"><span class="x">×</span><div><p class="k">支給申請の期限を過ぎた</p><p>→ 研修終了の<b>翌日から2ヶ月以内</b>に</p></div></div>
+              <div class="ngc"><span class="x">×</span><div><p class="k">出勤簿で研修日の出勤が確認できない</p><p>→ <b>研修日の打刻・記録</b>を忘れずに</p></div></div>
+              <div class="ngc"><span class="x">×</span><div><p class="k">労働保険料が未納のまま申請した</p><p>→ <b>申請前に納付状況を確認</b></p></div></div>
+            </div>
+            <img class="il" src="assets/illus/ng.jpg" alt="">
+          </div>
+        </div>
+        <p class="s-foot">出典：支給要領 0301〜0303・0803・0904・0905、共通要領（不支給要件）。</p><div class="s-num"></div>
+      </div></div>
+    </div><figcaption>よくあるNG</figcaption></figure>
+
+    <!-- ===== 13 役割分担 ===== -->
+    <figure class="slide-shell"><div class="clip">
+      <div class="slide"><div class="s-body">
+        <div class="s-head">
+          <p class="s-eyebrow">役割分担</p>
+          <h2 class="s-title">申請は<b>貴社が行う</b>のが基本。<br>AI棒は研修と証明書類、書き方のご案内を担当します</h2>
+        </div>
+        <img class="s-logo" src="assets/biz-logo.svg" alt="byTech BUSINESS">
+        <div class="s-main">
+          <div class="roles">
+            <div class="role"><p class="h"><small>申請する人</small>貴社</p><ul>
+              <li>推進者の選任・事業内計画の作成</li>
+              <li>計画届・支給申請の作成と提出</li>
+              <li>研修費のお支払い（研修開始7日前まで）</li>
+              <li>就業時間内の受講と、出勤簿・賃金台帳の管理</li>
+              <li>書類の5年間保存</li></ul></div>
+            <div class="role us"><p class="h"><small>研修を行う人</small>AI棒（バイテック法人AI研修）</p><ul>
+              <li>研修の実施とLMSでの進捗管理</li>
+              <li>研修案内（カリキュラム）・申込控えの提供</li>
+              <li>修了証・LMS記録・請求書・領収書の発行</li>
+              <li>様式第8-1号の証明、様式第12号の作成</li>
+              <li>書式の書き方のご案内</li></ul></div>
+            <div class="role sr"><p class="h"><small>任意</small>社会保険労務士</p><ul>
+              <li>申請書類の作成・提出の代行</li>
+              <li>労務環境（就業規則・賃金台帳など）の確認</li>
+              <li>ご希望の場合は、提携の社労士をご紹介します</li></ul></div>
+          </div>
+          <div class="band" style="margin-top:20px"><span>研修会社は申請の<b>代行</b>はできません（社会保険労務士の業務です）。書き方のご質問には、いつでもお答えします。</span></div>
+        </div>
+        <p class="s-foot">社会保険労務士への依頼費用は、助成の対象外です。</p><div class="s-num"></div>
+      </div></div>
+    </div><figcaption>役割分担</figcaption></figure>
+
+    <!-- ===== 14 最終 ===== -->
+    <figure class="slide-shell"><div class="clip">
+      <div class="slide end"><div class="s-body">
+        <img src="assets/illus/cover.jpg" alt="" style="width:300px;mix-blend-mode:multiply">
+        <p class="big">迷ったら、<b>書類を出す前に</b>ご相談ください。</p>
+        <p class="sm">期限・受講者・研修日程が変わりそうなときは、分かった時点でご連絡ください。<br>早めに分かれば、ほとんどの場合は対象外にならずに済みます。</p>
+        <p class="contact"><span>株式会社AI棒（バイテック法人AI研修）</span><span>TEL 03-6821-9089</span><span>customer-success@bytech.jp</span></p>
+        <img class="logo" src="assets/biz-logo.svg" alt="byTech BUSINESS">
+        <div class="s-num"></div>
+      </div></div>
+    </div><figcaption>お問い合わせ</figcaption></figure>
+
+  </div>
+</body>
+</html>

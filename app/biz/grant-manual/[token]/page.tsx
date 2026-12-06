@@ -1,117 +1,162 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { BizHeader, BizFooter } from "../../_chrome/BizChrome";
 
-// 助成金活用マニュアル（ご契約企業さま専用）。
+// 助成金活用マニュアル（ご契約企業さま専用・全コース共通）。
 // ・URL を知っている人だけが開く前提（推測されにくい token をパスに使う）。サイト内リンク・sitemap 掲載なし、全ページ noindex
-// ・ファイルは public/biz/assets/grant-manual/<token>/ に置く（biz ホストでは /assets/grant-manual/<token>/... で配信）
-// ・中身は厚労省の公開様式（令和8年8月3日版）と、AI棒の案内・研修案内（コースごと）
-// 新しいコースのマニュアルを足すときは MANUALS に1件追加し、token を新しく発行してファイルを置く。
+// ・サイトのナビゲーションは出さない（ヘッダーは中央のロゴのみ、フッターはコピーライトのみ）
+// ・書類は public/biz/assets/grant-manual/<token>/、イラストは public/biz/assets/grant-manual/illus/
+// ・スライド版は docs/ebooks/grant-manual-<token>/deck.html → `node scripts/build-ebook.mjs grant-manual-<token> --pdf`
+// ・コース固有の内容（研修名・研修案内）は載せない。研修案内はコースごとに別途お渡しする
 
 type FileItem = { file: string; name: string; who?: string; note?: string };
-type Manual = {
-  token: string;
-  course: string;
-  updated: string;
-  files: { plan: FileItem[]; claim: FileItem[]; reference: FileItem[] };
-};
+
+const TOKEN = "3vw04wcpg55d";
+const UPDATED = "2026年12月6日";
+const DECK = `grant-manual-${TOKEN}`;
 
 const PLAN: FileItem[] = [
-  { file: "form1-1.xlsx", name: "様式第1-1号 職業訓練実施計画届", who: "貴社", note: "実施方法は「同時双方向型の通信訓練」と「eラーニング」の両方" },
+  { file: "form1-1.xlsx", name: "様式第1-1号 職業訓練実施計画届", who: "貴社", note: "実施方法は「eラーニング」と「同時双方向型の通信訓練」の両方" },
   { file: "form1-1-example.pdf", name: "様式第1-1号 記載例（厚生労働省）", who: "参考" },
-  { file: "form1-3.xlsx", name: "様式第1-3号 事業展開等実施計画", who: "貴社", note: "「DX化」を選び、研修でどの業務をどう効率化するかを具体的に記入" },
-  { file: "form3-1.xlsx", name: "様式第3-1号 対象労働者一覧", who: "貴社" },
-  { file: "form11.xlsx", name: "様式第11号 事前確認書", who: "貴社", note: "代表者さまのお名前を記入" },
+  { file: "form1-3.xlsx", name: "様式第1-3号 事業展開等実施計画", who: "貴社", note: "「DX化」を選び、どの業務をAIでどう変えるかを具体的に" },
+  { file: "form3-1.xlsx", name: "様式第3-1号 対象労働者一覧", who: "貴社", note: "ここに書いた人が支給申請でもそのまま対象になります" },
+  { file: "form11.xlsx", name: "様式第11号 事前確認書", who: "貴社", note: "事業主ご自身が確認し、お名前を記入" },
 ];
 const CLAIM: FileItem[] = [
   { file: "common1.docx", name: "支給要件確認申立書（共通要領 様式第1号）", who: "貴社" },
-  { file: "common1-annex.xls", name: "支払方法・受取人住所届（共通要領 様式第1号 別添）", who: "貴社", note: "初回のみ" },
+  { file: "common1-annex.xls", name: "支払方法・受取人住所届（共通要領 様式第1号 別添）", who: "貴社", note: "初回のみ。助成金の振込先口座を届け出ます" },
   { file: "form4-2.xlsx", name: "様式第4-2号 支給申請書", who: "貴社" },
-  { file: "form6-2.xlsx", name: "様式第6-2号 経費助成の内訳", who: "貴社" },
-  { file: "form8-1.xlsx", name: "様式第8-1号 OFF-JT実施状況報告書", who: "貴社・受講者・AI棒", note: "オンライン個別研修の実施状況。受講者さまは自筆で署名" },
-  { file: "form8-3.xlsx", name: "様式第8-3号 eラーニング訓練実施結果報告書", who: "受講者・貴社" },
-  { file: "form13.xlsx", name: "様式第13号 事業所確認票", who: "貴社", note: "中小企業に該当する場合" },
-  { file: "form28.docx", name: "様式第28号 受講料等の価格設定に関する疎明書", who: "貴社", note: "署名のみ" },
+  { file: "form6-2.xlsx", name: "様式第6-2号 経費助成の内訳", who: "貴社", note: "受講料は税抜の金額で（消費税は対象外）" },
+  { file: "form8-1.xlsx", name: "様式第8-1号 OFF-JT実施状況報告書", who: "貴社・受講者・AI棒", note: "オンライン研修の実施状況。受講者さまは自筆で署名" },
+  { file: "form8-3.xlsx", name: "様式第8-3号 eラーニング訓練実施結果報告書", who: "受講者・貴社", note: "修了日が研修期間内であることを確認" },
+  { file: "form13.xlsx", name: "様式第13号 事業所確認票", who: "貴社", note: "中小企業として申請する場合" },
+  { file: "form28.docx", name: "様式第28号 受講料等の価格設定に関する疎明書", who: "貴社", note: "記入内容はAI棒がご案内します" },
 ];
-
-const MANUALS: Manual[] = [
-  {
-    token: "3vw04wcpg55d",
-    course: "AI業務効率化研修｜営業事務・受発注業務コース（Google Gemini版）",
-    updated: "2026年12月6日",
-    files: {
-      plan: PLAN,
-      claim: CLAIM,
-      reference: [
-        { file: "00-guide.pdf", name: "申請書類のご案内（はじめにお読みください）" },
-        { file: "course-bo4-gemini.pdf", name: "研修案内（カリキュラム）", note: "計画届に添付する研修のカリキュラムとしてお使いください" },
-        { file: "mhlw-pamphlet.pdf", name: "厚生労働省 事業展開等リスキリング支援コースのご案内（令和8年8月3日版）" },
-        { file: "mhlw-guideline.pdf", name: "厚生労働省 支給要領（令和8年8月3日版）" },
-        { file: "mhlw-revision.pdf", name: "厚生労働省 改正リーフレット（令和8年8月3日からの変更点）" },
-      ],
-    },
-  },
+const REFERENCE: FileItem[] = [
+  { file: "00-guide.pdf", name: "申請書類のご案内（はじめにお読みください）" },
+  { file: "mhlw-pamphlet.pdf", name: "厚生労働省 事業展開等リスキリング支援コースのご案内（令和8年8月3日版）" },
+  { file: "mhlw-guideline.pdf", name: "厚生労働省 支給要領（令和8年8月3日版）" },
+  { file: "mhlw-revision.pdf", name: "厚生労働省 改正リーフレット（令和8年8月3日からの変更点）" },
 ];
-
-const getManual = (token: string) => MANUALS.find((m) => m.token === token);
 
 export const dynamic = "force-static";
 export const dynamicParams = false;
 export function generateStaticParams() {
-  return MANUALS.map((m) => ({ token: m.token }));
+  return [{ token: TOKEN }];
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ token: string }> }): Promise<Metadata> {
-  const { token } = await params;
-  const m = getManual(token);
-  return {
-    title: "助成金活用マニュアル｜バイテック法人AI研修",
-    alternates: m ? { canonical: `/grant-manual/${m.token}` } : undefined,
-    robots: { index: false, follow: false, nocache: true },
-  };
-}
+export const metadata: Metadata = {
+  title: "助成金活用マニュアル｜バイテック法人AI研修",
+  alternates: { canonical: `/grant-manual/${TOKEN}` },
+  robots: { index: false, follow: false, nocache: true },
+};
 
 const CSS = `
-  .top-header-wrap { position: absolute !important; }
-  body { background: #f4f6f8; color: #2a2f3a; margin: 0; }
-  .gm-wrap { max-width: 1040px; margin: 0 auto; padding: 120px 32px 90px; }
-  .gm-card { background: #fff; border-radius: 14px; padding: 56px 64px 64px; }
-  .gm-eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 800; color: #2c5c9c; letter-spacing: .08em; margin: 0 0 12px; }
-  .gm-eyebrow::before { content: ""; width: 22px; height: 3px; background: #2c5c9c; }
-  .gm-title { font-size: 32px; font-weight: 800; line-height: 1.45; color: #1a2330; margin: 0 0 12px; }
-  .gm-sub { font-size: 14px; color: #5a6578; margin: 0; line-height: 1.8; }
+  body { background: #f4f6f8; color: #2a2f3a; margin: 0; font-family: var(--font-noto-jp), "Noto Sans JP", sans-serif; }
+  .gm-hd { background: #fff; border-bottom: 1px solid #e6eaf0; padding: 18px 16px; display: flex; justify-content: center; }
+  .gm-hd img { height: 34px; display: block; }
+  .gm-ft { text-align: center; padding: 28px 16px 36px; font-size: 12px; color: #8a93a3; }
+  .gm-wrap { max-width: 1040px; margin: 0 auto; padding: 40px 32px 72px; }
+  .gm-card { background: #fff; border-radius: 14px; padding: 52px 60px 56px; }
+  .gm-card + .gm-card { margin-top: 28px; }
+  .gm-eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 800; color: #2f9e6e; letter-spacing: .08em; margin: 0 0 12px; }
+  .gm-eyebrow::before { content: ""; width: 22px; height: 3px; background: #2f9e6e; }
+  .gm-hero { display: grid; grid-template-columns: 1fr 260px; gap: 32px; align-items: center; }
+  .gm-hero img { width: 100%; mix-blend-mode: multiply; }
+  .gm-title { font-size: 34px; font-weight: 900; line-height: 1.4; color: #2c5c9c; margin: 0 0 12px; }
+  .gm-sub { font-size: 15px; color: #465060; margin: 0; line-height: 1.85; font-weight: 600; }
   .gm-conf { margin: 22px 0 0; padding: 12px 16px; border: 1px solid #e3e8ef; background: #f9fafc; font-size: 12.5px; line-height: 1.8; color: #5a6578; }
-  .gm-all { display: flex; justify-content: center; margin: 32px 0 0; }
-  .gm-all a { display: inline-flex; align-items: center; gap: 12px; background: #2c5c9c; color: #fff; border-radius: 9999px; padding: 16px 36px; font-size: 16px; font-weight: 800; text-decoration: none; }
-  .gm-all a:hover { opacity: .92; }
-  .gm-h2 { font-size: 19px; font-weight: 800; color: #1a2330; margin: 48px 0 14px; padding-left: 12px; border-left: 4px solid #2c5c9c; }
-  .gm-flow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
-  .gm-flow div { background: #f3f6fb; border-radius: 8px; padding: 12px 10px; font-size: 12.5px; line-height: 1.6; text-align: center; color: #3a4556; }
-  .gm-flow b { display: block; color: #2c5c9c; font-size: 13.5px; margin-bottom: 4px; }
-  .gm-warn { margin-top: 12px; border: 1.5px solid #c0392b; border-radius: 8px; padding: 12px 16px; font-size: 13.5px; line-height: 1.8; }
-  .gm-warn b { color: #c0392b; }
-  .gm-list { list-style: none; padding: 0; margin: 0; font-size: 14px; line-height: 1.9; }
-  .gm-list li { padding-left: 18px; position: relative; }
-  .gm-list li::before { content: "・"; position: absolute; left: 0; }
+  .gm-btns { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin: 30px 0 0; }
+  .gm-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; border-radius: 9999px; padding: 16px 30px; font-size: 15px; font-weight: 800; text-decoration: none; }
+  .gm-btn--fill { background: #2c5c9c; color: #fff; }
+  .gm-btn--line { background: #fff; color: #2c5c9c; border: 1.5px solid #2c5c9c; }
+  .gm-btn:hover { opacity: .9; }
+  .gm-h2 { font-size: 22px; font-weight: 900; color: #1a2330; margin: 0 0 6px; }
+  .gm-h2-lead { font-size: 14px; color: #5a6578; margin: 0 0 28px; line-height: 1.8; }
+
+  /* ステップ */
+  .gm-steps { list-style: none; margin: 0; padding: 0; }
+  .gm-step { display: grid; grid-template-columns: 132px 1fr; gap: 28px; position: relative; padding-bottom: 40px; }
+  .gm-step:last-child { padding-bottom: 0; }
+  .gm-step::before { content: ""; position: absolute; left: 65px; top: 150px; bottom: 6px; width: 3px; background: repeating-linear-gradient(#c9d6e8 0 8px, transparent 8px 14px); }
+  .gm-step:last-child::before { display: none; }
+  .gm-step__side { text-align: center; position: relative; z-index: 1; }
+  .gm-step__ill { width: 132px; height: 132px; border-radius: 50%; background: #eef4fb; border: 4px solid #fff; box-shadow: 0 0 0 2px #8fb0d8; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  .gm-step__ill img { width: 116px; height: 116px; object-fit: contain; mix-blend-mode: multiply; }
+  .gm-step__no { display: inline-block; margin-top: -14px; position: relative; font-size: 12px; font-weight: 900; letter-spacing: .1em; color: #fff; background: #2c5c9c; padding: 4px 14px; border-radius: 999px; }
+  .gm-step--hl .gm-step__no { background: #c9463d; }
+  .gm-step--end .gm-step__no { background: #2f9e6e; }
+  .gm-step--hl .gm-step__ill { box-shadow: 0 0 0 2px #e8a29c; }
+  .gm-step__body { padding-top: 14px; min-width: 0; }
+  .gm-step__head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .gm-step__title { font-size: 21px; font-weight: 900; color: #1a2330; margin: 0; }
+  .gm-when { display: inline-block; font-size: 12.5px; font-weight: 800; padding: 4px 12px; border-radius: 999px; background: #fdf3dc; color: #8a5a00; }
+  .gm-step--hl .gm-when { background: #fbf0ef; color: #c9463d; }
+  .gm-who { font-size: 12.5px; font-weight: 700; color: #6a7484; margin: 6px 0 0; }
+  .gm-step__desc { font-size: 14.5px; line-height: 1.9; color: #3e4757; margin: 10px 0 0; }
+  .gm-step__desc b { color: #c9463d; }
+  .gm-points { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 8px; }
+  .gm-points li { font-size: 14px; line-height: 1.75; color: #3e4757; padding: 10px 14px 10px 40px; background: #f6f9fc; border-radius: 8px; position: relative; }
+  .gm-points li::before { content: "✓"; position: absolute; left: 14px; top: 10px; color: #2f9e6e; font-weight: 900; }
+  .gm-points a { color: #2c5c9c; font-weight: 700; margin-left: 4px; }
+  .gm-warn { margin: 14px 0 0; display: flex; gap: 12px; align-items: flex-start; border: 1.5px solid #c9463d; background: #fbf0ef; border-radius: 10px; padding: 14px 16px; font-size: 14px; line-height: 1.8; color: #7a2620; }
+  .gm-warn::before { content: "!"; flex: 0 0 auto; width: 24px; height: 24px; border-radius: 50%; background: #c9463d; color: #fff; font-weight: 900; display: flex; align-items: center; justify-content: center; margin-top: 2px; }
+  .gm-warn b { color: #c9463d; }
+  .gm-sub-h { font-size: 14px; font-weight: 900; color: #2c5c9c; margin: 20px 0 8px; }
+
+  /* ファイル */
   .gm-files { border-top: 1px solid #e6eaf0; }
-  .gm-file { display: grid; grid-template-columns: 1fr 150px 130px; gap: 12px; align-items: center; padding: 14px 4px; border-bottom: 1px solid #e6eaf0; }
-  .gm-file__name { font-size: 14.5px; font-weight: 700; color: #1a2330; }
+  .gm-file { display: grid; grid-template-columns: 1fr 130px auto; gap: 12px; align-items: center; padding: 12px 4px; border-bottom: 1px solid #e6eaf0; }
+  .gm-file__name { font-size: 14px; font-weight: 700; color: #1a2330; margin: 0; }
   .gm-file__note { display: block; font-size: 12.5px; font-weight: 500; color: #6a7484; margin-top: 2px; }
-  .gm-file__who { font-size: 12.5px; font-weight: 700; color: #3a4556; }
-  .gm-file a { justify-self: end; display: inline-flex; align-items: center; gap: 6px; border: 1px solid #d7dde6; border-radius: 9999px; padding: 8px 16px; font-size: 13px; font-weight: 800; color: #2c5c9c; text-decoration: none; white-space: nowrap; }
+  .gm-file__who { font-size: 12px; font-weight: 700; color: #3a4556; margin: 0; }
+  .gm-file a { justify-self: end; display: inline-flex; align-items: center; gap: 6px; border: 1px solid #d7dde6; border-radius: 9999px; padding: 7px 14px; font-size: 13px; font-weight: 800; color: #2c5c9c; text-decoration: none; white-space: nowrap; background: #fff; }
   .gm-file a:hover { border-color: #2c5c9c; }
   .gm-file__ext { font-size: 11px; color: #8a93a3; font-weight: 700; }
-  .gm-ours { margin-top: 10px; background: #f3f6fb; border-radius: 8px; padding: 14px 18px; font-size: 13.5px; line-height: 1.9; }
-  .gm-foot { margin-top: 48px; padding-top: 24px; border-top: 1px solid #e6eaf0; font-size: 12.5px; line-height: 1.9; color: #5a6578; }
+  .gm-ours { margin: 10px 0 0; background: #eaf6f0; border-radius: 8px; padding: 12px 16px; font-size: 13.5px; line-height: 1.85; color: #1f6b4b; }
+
+  /* スライド */
+  .gm-deck { position: relative; width: 100%; overflow: hidden; border: 1px solid #e3e8ef; background: #e9edf3; }
+  .gm-deck iframe { display: block; width: 1280px; height: 720px; border: 0; transform-origin: top left; }
+  .gm-note { font-size: 12.5px; line-height: 1.9; color: #5a6578; margin: 24px 0 0; }
+
   @media (max-width: 800px) {
-    .gm-wrap { padding: 88px 14px 60px; }
-    .gm-card { padding: 32px 18px 40px; border-radius: 10px; }
-    .gm-title { font-size: 24px; }
-    .gm-flow { grid-template-columns: 1fr; }
+    .gm-hd img { height: 28px; }
+    .gm-wrap { padding: 20px 14px 48px; }
+    .gm-card { padding: 30px 18px 34px; border-radius: 10px; }
+    .gm-card + .gm-card { margin-top: 18px; }
+    .gm-hero { grid-template-columns: 1fr; gap: 12px; }
+    .gm-hero img { max-width: 220px; margin: 0 auto; }
+    .gm-title { font-size: 26px; }
+    .gm-btn { width: 100%; padding: 15px 18px; font-size: 14px; }
+    .gm-step { grid-template-columns: 76px 1fr; gap: 14px; }
+    .gm-step::before { left: 37px; top: 92px; }
+    .gm-step__ill { width: 76px; height: 76px; border-width: 3px; }
+    .gm-step__ill img { width: 66px; height: 66px; }
+    .gm-step__no { font-size: 10px; padding: 3px 8px; letter-spacing: .04em; margin-top: -10px; }
+    .gm-step__body { padding-top: 4px; }
+    .gm-step__title { font-size: 18px; }
     .gm-file { grid-template-columns: 1fr auto; }
     .gm-file__who { grid-column: 1; }
     .gm-file a { grid-row: 1 / span 2; grid-column: 2; }
   }
+`;
+
+// スライド(幅1280px固定)をコンテナ幅にスケールし、高さを実コンテンツに合わせる（提案書ページと同じ）。
+// next/scriptはNext16でinline評価が壊れるためネイティブ<script>。
+const DECK_FIT_JS = `
+(function(){
+  function fit(){
+    var w=document.querySelector('.gm-deck');if(!w)return;
+    var f=w.querySelector('iframe');if(!f)return;
+    var s=w.clientWidth/1280;
+    f.style.transform='scale('+s+')';
+    try{var d=f.contentDocument;var h=d&&d.body?d.body.scrollHeight:0;if(h>0){f.style.height=h+'px';w.style.height=(h*s)+'px';}}catch(e){}
+  }
+  var tries=0;var t=setInterval(function(){fit();if(++tries>40)clearInterval(t);},250);
+  window.addEventListener('resize',fit);document.addEventListener('DOMContentLoaded',fit);
+  var fr=document.querySelector('.gm-deck iframe');
+  if(fr)fr.addEventListener('load',function(){fit();setTimeout(fit,300);setTimeout(fit,1200);});
+})();
 `;
 
 const ext = (f: string) => f.split(".").pop()?.toUpperCase();
@@ -135,84 +180,189 @@ function FileRows({ base, items }: { base: string; items: FileItem[] }) {
   );
 }
 
+type Step = { tone?: "hl" | "end"; title: string; when: string; who: string; body: React.ReactNode };
+
 export default async function GrantManualPage({ params }: { params: Promise<{ token: string }> }) {
   const { token } = await params;
-  const m = getManual(token);
-  if (!m) notFound();
-  const base = `/assets/grant-manual/${m.token}`;
+  if (token !== TOKEN) notFound();
+  const base = `/assets/grant-manual/${TOKEN}`;
+  const ill = "/assets/grant-manual/illus";
+  const pdfHref = `/assets/docs/${DECK}.pdf`;
+
+  const steps: Step[] = [
+    {
+      title: "社内の準備",
+      when: "計画届より前に",
+      who: "担当：貴社",
+      body: (
+        <>
+          <p className="gm-step__desc">計画届を出す前に、社内で次の準備を済ませておきます（提出は不要です）。</p>
+          <ul className="gm-points">
+            <li><b>職業能力開発推進者の選任</b>：人事・総務などの部課長等を1名選びます。</li>
+            <li>
+              <b>事業内職業能力開発計画の作成と社員への周知</b>：労働組合等（なければ社員の代表）の意見を聴いて作成します。
+              <a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/jinzaikaihatsu/jigyounaikaihatukeikaku.html" target="_blank" rel="noopener">厚生労働省のひな形・作成例</a>
+            </li>
+            <li>労働保険料の納付状況、出勤簿・賃金台帳・受講者の労働条件通知書がそろっているかも確認しておきましょう。</li>
+          </ul>
+        </>
+      ),
+    },
+    {
+      title: "お申し込み・ご契約",
+      when: "計画届の前でOK",
+      who: "担当：貴社・AI棒",
+      body: (
+        <p className="gm-step__desc">
+          研修のお申し込み後に届く控えメールは、「申込書の写し」として計画届に添付します。研修のカリキュラム（研修案内）はAI棒からお渡しします。
+        </p>
+      ),
+    },
+    {
+      tone: "hl",
+      title: "計画届の提出",
+      when: "研修開始の6ヶ月前〜1ヶ月前",
+      who: "担当：貴社",
+      body: (
+        <>
+          <p className="gm-step__desc">事業所を管轄する労働局へ、郵送・窓口・電子申請で提出します。郵送は労働局に<b>届いた日</b>で判断されます（12月29日〜1月3日は閉庁）。</p>
+          <p className="gm-warn">
+            <span><b>計画届を提出する前に研修を始めると、助成の対象外</b>になります。研修開始日は、計画届の提出から1ヶ月以上あとに設定してください。</span>
+          </p>
+          <p className="gm-sub-h">計画届で提出する書類</p>
+          <FileRows base={base} items={PLAN} />
+          <p className="gm-ours"><b>AI棒がご用意するもの</b>：研修のカリキュラム（研修案内）／申込書の写し（控えメール）</p>
+        </>
+      ),
+    },
+    {
+      title: "研修",
+      when: "お支払いは研修開始の7日前まで",
+      who: "担当：受講者・AI棒",
+      body: (
+        <ul className="gm-points">
+          <li>研修は<b>業務として就業時間内</b>に受けます。eラーニングも労働時間で、研修中の賃金の支払いが必要です。</li>
+          <li>オンライン研修は<b>8割以上の出席</b>、eラーニングは<b>研修期間内の修了</b>が条件です。</li>
+          <li>研修日の出勤簿（タイムカード）を残し、研修費の振込の控えを保管してください。</li>
+          <li>受講者の退職・休職や日程の変更が分かったら、すぐAI棒にご連絡ください（変更届が必要になることがあります）。</li>
+        </ul>
+      ),
+    },
+    {
+      title: "支給申請",
+      when: "研修終了の翌日から2ヶ月以内",
+      who: "担当：貴社（AI棒が証明書類を発行）",
+      body: (
+        <>
+          <p className="gm-step__desc">期限を1日でも過ぎると受け取れません。受講者・研修期間・研修時間は計画届と同じ内容にします。</p>
+          <p className="gm-sub-h">支給申請で提出する書類</p>
+          <FileRows base={base} items={CLAIM} />
+          <p className="gm-ours">
+            <b>AI棒がご用意するもの</b>：修了証・LMSの受講記録／請求書・領収書／様式第12号 支給申請承諾書
+            <br />
+            このほか、受講者の雇用契約書（労働条件通知書）・出勤簿・賃金台帳の写しをご用意ください。
+          </p>
+        </>
+      ),
+    },
+    {
+      tone: "end",
+      title: "審査・入金",
+      when: "数ヶ月かかることも",
+      who: "担当：労働局",
+      body: (
+        <ul className="gm-points">
+          <li>労働局の審査のあと「支給決定通知書」が届き、届け出た口座に助成金が振り込まれます。</li>
+          <li>審査中に追加資料の提出や確認の連絡が来ることがあります。すぐに対応しましょう。</li>
+          <li>提出した書類は、支給決定日の翌日から<b>5年間保存</b>が必要です。</li>
+        </ul>
+      ),
+    },
+  ];
 
   return (
     <>
       <style dangerouslySetInnerHTML={{ __html: CSS }} />
-      <BizHeader />
+      <header className="gm-hd">
+        <img src="/biz/assets/img/common/hd-logo-dark.svg" alt="バイテック法人AI研修" />
+      </header>
       <main className="gm-wrap">
         <article className="gm-card">
-          <p className="gm-eyebrow">ご契約企業さま専用</p>
-          <h1 className="gm-title">助成金活用マニュアル</h1>
-          <p className="gm-sub">
-            人材開発支援助成金（事業展開等リスキリング支援コース）の申請に必要な書類と進め方をまとめています。
-            <br />
-            対象の研修：{m.course}
-          </p>
+          <div className="gm-hero">
+            <div>
+              <p className="gm-eyebrow">ご契約企業さま専用</p>
+              <h1 className="gm-title">助成金活用マニュアル</h1>
+              <p className="gm-sub">
+                人材開発支援助成金（事業展開等リスキリング支援コース）の進め方と、申請に必要な書類をまとめています。
+              </p>
+            </div>
+            <img src={`${ill}/cover.jpg`} alt="" />
+          </div>
           <p className="gm-conf">
             本ページは、バイテック法人AI研修をご契約いただいた企業さま専用のご案内です。URLの社外への共有はご遠慮ください。
-            様式は厚生労働省の公開様式（令和8年8月3日以降に計画届を提出する場合のもの）です。最終更新：{m.updated}
+            様式は厚生労働省の公開様式（令和8年8月3日以降に計画届を提出する場合のもの）です。最終更新：{UPDATED}
           </p>
-          <div className="gm-all">
-            <a href={`${base}/all.zip`} download="人材開発支援助成金_申請書類一式（事業展開等リスキリング支援コース）.zip">
+          <div className="gm-btns">
+            <a className="gm-btn gm-btn--fill" href={`${base}/all.zip`} download="人材開発支援助成金_申請書類一式（事業展開等リスキリング支援コース）.zip">
               書類一式をまとめてダウンロード（ZIP）
             </a>
+            <a className="gm-btn gm-btn--line" href={pdfHref} download="助成金活用マニュアル.pdf">
+              マニュアル（スライド）をダウンロード（PDF）
+            </a>
           </div>
+        </article>
 
+        <section className="gm-card">
           <h2 className="gm-h2">申請の流れ</h2>
-          <div className="gm-flow">
-            <div><b>① 社内の準備</b>職業能力開発推進者の選任・事業内職業能力開発計画の作成</div>
-            <div><b>② お申し込み</b>申込控えを計画届に添付</div>
-            <div><b>③ 計画届の提出</b>研修開始の1ヶ月前まで</div>
-            <div><b>④ 研修（2ヶ月）</b>お支払いは研修開始の7日前まで</div>
-            <div><b>⑤ 支給申請</b>研修終了の翌日から2ヶ月以内</div>
+          <p className="gm-h2-lead">6つのステップで進みます。各ステップで必要な書類は、その場でダウンロードできます。</p>
+          <ol className="gm-steps">
+            {steps.map((s, i) => (
+              <li className={`gm-step${s.tone ? ` gm-step--${s.tone}` : ""}`} key={s.title}>
+                <div className="gm-step__side">
+                  <div className="gm-step__ill">
+                    <img src={`${ill}/step-${i + 1}.jpg`} alt="" loading="lazy" />
+                  </div>
+                  <span className="gm-step__no">STEP {i + 1}</span>
+                </div>
+                <div className="gm-step__body">
+                  <div className="gm-step__head">
+                    <h3 className="gm-step__title">{s.title}</h3>
+                    <span className="gm-when">{s.when}</span>
+                  </div>
+                  <p className="gm-who">{s.who}</p>
+                  {s.body}
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section className="gm-card">
+          <h2 className="gm-h2">助成金活用マニュアル（スライド）</h2>
+          <p className="gm-h2-lead">要件のチェックリスト、計画届・支給申請の注意点、書式ごとの記入ポイント、入金までの流れをまとめています。</p>
+          <div className="gm-deck">
+            <iframe src={`/ebooks/${DECK}/index.html`} title="助成金活用マニュアル スライド" scrolling="no" />
           </div>
-          <p className="gm-warn">
-            <b>計画届を提出する前に研修を始めると、助成の対象外</b>になります。研修開始日は、計画届の提出から1ヶ月以上あとに設定してください。（お申し込み・ご契約は計画届の前で問題ありません）
-          </p>
-
-          <h2 className="gm-h2">① 計画届より前に、社内で準備するもの（提出は不要）</h2>
-          <ul className="gm-list">
-            <li><b>職業能力開発推進者の選任</b>：人事・総務などの部課長等を1名選びます</li>
-            <li>
-              <b>事業内職業能力開発計画の作成と社員への周知</b>：
-              <a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/jinzaikaihatsu/jigyounaikaihatukeikaku.html" target="_blank" rel="noopener">厚生労働省のひな形・作成例</a>
-              をご利用ください
-            </li>
-          </ul>
-
-          <h2 className="gm-h2">③ 計画届で提出する書類</h2>
-          <FileRows base={base} items={m.files.plan} />
-          <div className="gm-ours">
-            <b>AI棒がご用意するもの</b>：研修のカリキュラム（下の「研修案内」）／申込書の写し（お申し込み後に届く控えメールを印刷してご利用ください）
+          <script dangerouslySetInnerHTML={{ __html: DECK_FIT_JS }} />
+          <div className="gm-btns">
+            <a className="gm-btn gm-btn--line" href={pdfHref} download="助成金活用マニュアル.pdf">
+              スライドをダウンロード（PDF）
+            </a>
           </div>
+        </section>
 
-          <h2 className="gm-h2">⑤ 支給申請で提出する書類</h2>
-          <FileRows base={base} items={m.files.claim} />
-          <div className="gm-ours">
-            <b>AI棒がご用意するもの</b>：修了証・LMSの受講記録（研修修了後）／請求書・領収書／様式第12号 支給申請承諾書（AI棒が記入してお渡しします）
-            <br />
-            ※ 雇用契約書または労働条件通知書の写し（受講者さまのもの）もあわせてご提出ください。
-          </div>
-
+        <section className="gm-card">
           <h2 className="gm-h2">参考資料</h2>
-          <FileRows base={base} items={m.files.reference} />
-
-          <p className="gm-foot">
+          <p className="gm-h2-lead">厚生労働省の資料と、書類一覧のまとめです。</p>
+          <FileRows base={base} items={REFERENCE} />
+          <p className="gm-note">
             ・電子申請（雇用関係助成金ポータル）もご利用いただけます。電子申請にはGビズIDプライムが必要です。
             <br />
-            ・助成の可否・金額は労働局の審査により決まります。書類の書き方はAI棒がご案内します。
-            <br />
-            お問い合わせ：株式会社AI棒（バイテック法人AI研修）　TEL 03-6821-9089　support@bytech.jp
+            お問い合わせ：株式会社AI棒（バイテック法人AI研修）　TEL 03-6821-9089　customer-success@bytech.jp
           </p>
-        </article>
+        </section>
       </main>
-      <BizFooter />
+      <footer className="gm-ft">© 2025 株式会社AI棒</footer>
     </>
   );
 }
