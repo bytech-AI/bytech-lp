@@ -180,7 +180,7 @@ const HANDOFFS: { phase: string; when: string; items: Hand[] }[] = [
   },
   {
     phase: "研修",
-    when: "研修期間中", "受講の注意点",
+    when: "研修期間中",
     items: [
       { dir: "us", text: "eラーニングの進み具合をお知らせします。オンライン研修の実施記録はAI棒で残します" },
       { dir: "self", text: "出勤簿（タイムカード）を毎日つける" },
