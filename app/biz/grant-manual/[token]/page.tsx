@@ -730,7 +730,7 @@ export default async function GrantManualPage({ params }: { params: Promise<{ to
           <p className="gm-note">
             ・電子申請（雇用関係助成金ポータル）もご利用いただけます。電子申請にはGビズIDプライムが必要です。
             <br />
-            お問い合わせ：株式会社AI棒（バイテック法人AI研修）　TEL 03-6821-9089　customer-success@bytech.jp
+            お問い合わせ：株式会社AI棒（バイテック法人AI研修）　customer-success@bytech.jp
           </p>
         </section>
         </div>
