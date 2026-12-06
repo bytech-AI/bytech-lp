@@ -44,6 +44,66 @@ const REFERENCE: FileItem[] = [
   { file: "mhlw-revision.pdf", name: "厚生労働省 改正リーフレット（令和8年8月3日からの変更点）" },
 ];
 
+type Faq = { q: string; a: React.ReactNode };
+const FAQS: Faq[] = [
+  {
+    q: "職業能力開発推進者は、書面にしておく必要がありますか？",
+    a: (
+      <>
+        <p>決まった様式で届け出る必要はありません。計画届に付ける「様式第11号 事前確認書」で、推進者を選任していることを事業主ご自身が確認します。</p>
+        <p>ただし、審査中や支給後の調査で確認されることがあるため、<b>事業内職業能力開発計画に推進者の氏名を書いておく</b>、社内向けの任命の通知（辞令・社内メールなど）を残しておく、のどちらかをおすすめします。</p>
+      </>
+    ),
+  },
+  {
+    q: "研修費の振込明細は、銀行の振込明細でいいですか？",
+    a: (
+      <>
+        <p>はい、銀行の振込明細（振込の控え）で大丈夫です。ネットバンキングの場合は、振込完了画面や振込受付結果を印刷・PDFにしたものを使うのが一般的です。</p>
+        <p>支給申請では、<b>AI棒の請求書・領収書と、銀行の振込明細の3点</b>をそろえて提出します。振込明細では、払った人（貴社）・振込先（AI棒）・日付・金額が分かることが必要です。</p>
+        <p><b>社長や担当者の個人口座から払うと、会社が負担した証明になりません。</b>必ず会社名義の口座から振り込んでください。</p>
+      </>
+    ),
+  },
+  {
+    q: "研修を就業時間外や休日に受けてもいいですか？",
+    a: (
+      <>
+        <p>研修は<b>業務として、就業時間内に</b>受けるのが基本です。eラーニングも労働時間として扱われ、研修中の賃金の支払いが必要です。</p>
+        <p>やむを得ず時間外に受ける場合も業務として扱い、時間外の賃金を支払う必要があります。その時間は賃金助成の対象になりません。</p>
+      </>
+    ),
+  },
+  {
+    q: "出勤簿（タイムカード）は、どの日の分が必要ですか？",
+    a: (
+      <p>オンライン研修を受けた日の出勤簿が必要です。出勤が確認できない日の研修時間は、受講時間として数えられません。eラーニングは原則として不要ですが、就業時間内に受けた記録として、ふだんどおりつけておくと安心です。</p>
+    ),
+  },
+  {
+    q: "計画届の期限（研修開始の1ヶ月前）を過ぎてしまったら？",
+    a: <p>研修開始日を後ろにずらし、計画届の提出から1ヶ月以上あとになるように設定し直せば申請できます。日程の調整はAI棒にご相談ください。</p>,
+  },
+  {
+    q: "受講者が研修の途中で退職・休職したら？",
+    a: <p>研修期間中に雇用保険の被保険者でなくなった方は、助成の対象外になります。受講者の変更や日程の変更が必要になることもあるため、分かった時点ですぐAI棒にご連絡ください。</p>,
+  },
+  {
+    q: "申請は社会保険労務士に頼む必要がありますか？",
+    a: (
+      <p>貴社ご自身で申請できます。書類の書き方はAI棒がご案内します。申請書類の作成・提出の代行は社会保険労務士の業務のため、研修会社は代行できません。代行をご希望の場合は、提携の社会保険労務士をご紹介します（依頼費用は助成の対象外です）。</p>
+    ),
+  },
+  {
+    q: "郵送と電子申請、どちらがいいですか？",
+    a: <p>どちらでも申請できます。電子申請（雇用関係助成金ポータル）は、事前にGビズIDプライムの取得が必要で、発行までに時間がかかります。郵送の場合は、労働局に届いた日で期限が判断されるため、余裕をもって送ってください。</p>,
+  },
+  {
+    q: "助成金はいつ入金されますか？",
+    a: <p>支給申請のあと、労働局の審査を経て「支給決定通知書」が届き、その後に指定の口座へ振り込まれます。審査には数ヶ月かかることがあります。研修費はいったん全額を貴社でお支払いいただく必要があるため、資金繰りもあわせてご検討ください。</p>,
+  },
+];
+
 export const dynamic = "force-static";
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -120,6 +180,22 @@ const CSS = `
   .gm-file__ext { font-size: 11px; color: #8a93a3; font-weight: 700; }
   .gm-ours { margin: 10px 0 0; background: #eaf6f0; border-radius: 8px; padding: 12px 16px; font-size: 13.5px; line-height: 1.85; color: #1f6b4b; }
 
+  /* よくある質問（アコーディオン） */
+  .gm-faq { border-top: 1px solid #e6eaf0; }
+  .gm-faq details { border-bottom: 1px solid #e6eaf0; }
+  .gm-faq summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 14px; padding: 18px 4px; font-size: 15.5px; font-weight: 800; color: #1a2330; line-height: 1.6; }
+  .gm-faq summary::-webkit-details-marker { display: none; }
+  .gm-faq summary::before { content: "Q"; flex: 0 0 auto; width: 30px; height: 30px; border-radius: 50%; background: #2c5c9c; color: #fff; font-size: 14px; font-weight: 900; display: flex; align-items: center; justify-content: center; }
+  .gm-faq summary::after { content: ""; flex: 0 0 auto; margin-left: auto; width: 9px; height: 9px; border-right: 2.5px solid #8a93a3; border-bottom: 2.5px solid #8a93a3; transform: rotate(45deg); transition: transform .2s; }
+  .gm-faq details[open] summary::after { transform: rotate(-135deg); }
+  .gm-faq summary:hover { color: #2c5c9c; }
+  .gm-faq__a { display: flex; gap: 14px; padding: 0 4px 20px; }
+  .gm-faq__a::before { content: "A"; flex: 0 0 auto; width: 30px; height: 30px; border-radius: 50%; background: #eaf6f0; color: #1f6b4b; font-size: 14px; font-weight: 900; display: flex; align-items: center; justify-content: center; }
+  .gm-faq__a div { min-width: 0; }
+  .gm-faq__a p { margin: 0; font-size: 14.5px; line-height: 1.9; color: #3e4757; }
+  .gm-faq__a p + p { margin-top: 8px; }
+  .gm-faq__a b { color: #c9463d; }
+
   /* スライド（横送りビューア） */
   .gv-toc { list-style: none; margin: 0 0 14px; padding: 0 0 6px; display: flex; overflow-x: auto; }
   .gv-toc__item { flex: 0 0 auto; }
@@ -177,6 +253,9 @@ const CSS = `
     .gm-step__body { padding-top: 4px; }
     .gm-step__title { font-size: 18px; }
     .gm-file { grid-template-columns: 1fr auto; gap: 6px 10px; }
+    .gm-faq summary { font-size: 14.5px; gap: 10px; }
+    .gm-faq__a { gap: 10px; }
+    .gm-faq__a p { font-size: 14px; }
     .gv-toc__btn { height: 36px; font-size: 12px; padding: 0 20px 0 24px; }
     .gv-count span { display: none; }
     .gv-fs { padding: 8px 14px; font-size: 12.5px; }
@@ -273,7 +352,7 @@ export default async function GrantManualPage({ params }: { params: Promise<{ to
           <li>研修は<b>業務として就業時間内</b>に受けます。eラーニングも労働時間で、研修中の賃金の支払いが必要です。</li>
           <li>オンライン研修は<b>8割以上の出席</b>、eラーニングは<b>研修期間内の修了</b>が条件です。</li>
           <li><b>出勤簿（タイムカード）</b>：研修の日も、ふだんどおり出勤・退勤の記録を残してください。研修を勤務時間内に受けたことの確認に使います。</li>
-          <li><b>研修費の振込明細</b>：AI棒へ研修費（受講料）を振り込んだときの明細（振込の控え）を保管してください。会社が研修費を全額払ったことの証明として、支給申請で使います。</li>
+          <li><b>研修費の振込明細</b>：AI棒へ研修費（受講料）を振り込んだときの銀行の振込明細（ネットバンキングなら振込完了画面の印刷）を保管してください。会社が研修費を全額払ったことの証明として、支給申請で使います。<b>会社名義の口座から</b>振り込んでください。</li>
           <li>受講者の退職・休職や日程の変更が分かったら、すぐAI棒にご連絡ください（変更届が必要になることがあります）。</li>
         </ul>
       ),
@@ -365,6 +444,19 @@ export default async function GrantManualPage({ params }: { params: Promise<{ to
               </li>
             ))}
           </ol>
+        </section>
+
+        <section className="gm-card">
+          <h2 className="gm-h2">よくあるご質問</h2>
+          <p className="gm-h2-lead">申請を進めるなかで、よくいただくご質問です。</p>
+          <div className="gm-faq">
+            {FAQS.map((f) => (
+              <details key={f.q}>
+                <summary>{f.q}</summary>
+                <div className="gm-faq__a"><div>{f.a}</div></div>
+              </details>
+            ))}
+          </div>
         </section>
 
         <section className="gm-card">
