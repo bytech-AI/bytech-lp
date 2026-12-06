@@ -17,7 +17,7 @@ const DECK = `grant-manual-${TOKEN}`;
 // スライドの目次（deck.html の各スライドの figcaption と同じ並び）
 const SLIDE_LABELS = [
   "表紙", "全体の流れ", "助成額のしくみ", "要件チェック①", "要件チェック②", "計画届のポイント", "計画届の記入",
-  "研修期間中", "支給申請のポイント", "支給申請の記入", "入金までの流れ", "よくあるNG", "役割分担", "お問い合わせ",
+  "研修期間中", "受講の注意点", "支給申請のポイント", "支給申請の記入", "入金までの流れ", "よくあるNG", "役割分担", "お問い合わせ",
 ];
 
 const PLAN: FileItem[] = [
@@ -180,7 +180,7 @@ const HANDOFFS: { phase: string; when: string; items: Hand[] }[] = [
   },
   {
     phase: "研修",
-    when: "研修期間中",
+    when: "研修期間中", "受講の注意点",
     items: [
       { dir: "us", text: "eラーニングの進み具合をお知らせします。オンライン研修の実施記録はAI棒で残します" },
       { dir: "self", text: "出勤簿（タイムカード）を毎日つける" },
@@ -636,7 +636,7 @@ export default async function GrantManualPage({ params }: { params: Promise<{ to
               <span>書類一式<small>ZIP・18ファイル</small></span>
             </a>
             <a className="is-line" href={pdfHref} download="助成金活用マニュアル.pdf">
-              <span>マニュアル<small>PDF・スライド14枚</small></span>
+              <span>マニュアル<small>PDF・スライド15枚</small></span>
             </a>
             <p className="gm-side__help"><b>ご不明な点は</b>AI棒の担当営業までご連絡ください。</p>
           </div>
