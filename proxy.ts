@@ -168,6 +168,37 @@ export async function proxy(request: NextRequest) {
     return NextResponse.rewrite(new URL(newPath, request.url))
   }
 
+  // sq-g は sq-g.bytech.jp（決済サービス審査用の GEEK LP。料金は2ヶ月プランのみ）。
+  // public/sq-g/index.html は scripts/build-sq-g.mjs で GEEK のメインLPから作る。
+  // アセット・予約カレンダー・規約類は GEEK のものをそのまま使う。
+  if (hostname === 'sq-g.bytech.jp') {
+    const normalizedPath = pathname.replace(/\/+$/, '') || '/'
+    if (normalizedPath === '/') {
+      const res = NextResponse.rewrite(new URL('/sq-g/index.html', request.url))
+      res.headers.set('X-Robots-Tag', 'noindex, nofollow')
+      return res
+    }
+    if (pathname === '/favicon.ico') {
+      return NextResponse.rewrite(new URL('/geek-static/files/favicon.ico', request.url))
+    }
+    if (pathname === '/api/slots') {
+      return NextResponse.rewrite(new URL('/api/slots-geek', request.url))
+    }
+    const sqgLegal: Record<string, string> = {
+      '/privacy-policy': '/geek-privacy-policy-static/index.html',
+      '/membership-terms': '/geek-membership-terms-static/index.html',
+      '/specified_commercial': '/geek-specified_commercial-static/index.html',
+    }
+    if (sqgLegal[normalizedPath]) {
+      return NextResponse.rewrite(new URL(sqgLegal[normalizedPath], request.url))
+    }
+    const SQG_ASSET_PREFIXES = ['/sq-g/', '/geek-static/', '/geek-assets/', '/bytech/', '/files/', '/img/', '/_next/']
+    if (SQG_ASSET_PREFIXES.some((p) => pathname.startsWith(p))) {
+      return NextResponse.next()
+    }
+    return NextResponse.redirect(new URL('/', request.url), 301)
+  }
+
   // GEEK は geek.bytech.jp（サブドメイン）で独立配信。
   // geek.bytech.jp/ → 内部の /geek（geek-static/index.html）を返す。アセットは絶対パスなので素通し。
   if (hostname === 'geek.bytech.jp') {
