@@ -302,12 +302,12 @@ export default async function SeminarDetailPage({
             if(el.tagName==='INPUT'&&el.type==='text'&&(el.getAttribute('data-formrun-type')||'').indexOf('email')>-1)el.type='email';
           }
         }
-        window.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='SCRIPT'&&/sdk\\.form\\.run/.test(t.src||''))apply();},true);
+        window.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='SCRIPT'&&/form\\.biz-mu\\.com\\/js\\/form\\.js/.test(t.src||''))apply();},true);
         if(document.readyState==='complete')apply();else window.addEventListener('load',apply);
       })();` }} />
       {/* formrun SDK（フォームのバリデーション/送信）。ルートlayoutの全ページ配信をやめ、
           フォームのあるページだけ defer で読む（帯域をCSS/LCPに回すため）。 */}
-      <script src="https://sdk.form.run/js/v2/formrun.js" defer />
+      <script src="https://form.biz-mu.com/js/form.js" defer />
 
       <script dangerouslySetInnerHTML={{ __html: `(function(){
         function init(){

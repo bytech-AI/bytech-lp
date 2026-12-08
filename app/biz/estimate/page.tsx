@@ -9,7 +9,7 @@ import { COURSES } from "../_course/courses";
 // POST先はformrun（doc-aと同方式の直接POST）。class / action / method はformrun指定のため変更不可。
 // バリデーションは自前ウィザードで完結するため formrun.js SDK は読み込まない。
 // 送信後はformrun側の完了画面へ遷移する（管理画面のリダイレクト先を /estimate/thanks に設定すること）。
-const ESTIMATE_ACTION = "https://form.run/api/v1/r/x4332ymk27jj5z0fd8z7fu4t";
+const ESTIMATE_ACTION = "https://form.biz-mu.com/r/biz-estimate";
 
 // 研修形式と単価。eラーニングは1IDあたりの月額（導入費用 setup・最低ID数 minQty・最低契約月数 months を足して計算）、
 // AI効率化研修・AI自動化研修は受講者1名あたり、他形式は1回あたりの価格。
