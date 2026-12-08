@@ -411,7 +411,7 @@ export default function DocDownloadPage({ title, covers, desc, items, docName, c
           {/* formrun SDK 自前フォーム。class/action/method は formrun 指定のため変更不可。設問は @document-1 に準拠。
               React管理外(dangerouslySetInnerHTML)にして SDK とハイドレーションの競合(点滅)を回避（counselingと同方式）。 */}
           <div dangerouslySetInnerHTML={{ __html: `
-          <form class="formrun df-form" action="https://form.run/api/v1/r/pgetvek7sw64q7ycxwsraw6l" method="post">
+          <form class="formrun df-form" action="https://form.biz-mu.com/r/biz-doc" data-formrun-redirect="/thanks-2" method="post">
             <!-- どの資料のDLかをDiscord通知で識別するための隠しフィールド。ページごとに value を変える。
                  ※ formrun 管理画面で「資料名」フィールドを登録しておくこと（未登録だと通知に載らない）。 -->
             <input type="hidden" name="資料名" value="${docName}">
@@ -543,14 +543,14 @@ export default function DocDownloadPage({ title, covers, desc, items, docName, c
             if(el.tagName==='INPUT'&&el.type==='text'&&(el.getAttribute('data-formrun-type')||'').indexOf('email')>-1)el.type='email';
           }
         }
-        window.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='SCRIPT'&&/sdk\\.form\\.run/.test(t.src||''))apply();},true);
+        window.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='SCRIPT'&&/form\\.biz-mu\\.com\\/js\\/form\\.js/.test(t.src||''))apply();},true);
         if(document.readyState==='complete')apply();else window.addEventListener('load',apply);
       })();` }} />
-      {/* 送信成功のDiscord通知。formrun SDKのXHR/fetchが form.run へ2xxを返した時だけ
+      {/* 送信成功のDiscord通知。フォームの XHR/fetch が Bizmu (form.biz-mu.com) へ2xxを返した時だけ
           /api/doc-dl-notify へ sendBeacon（→サーバーがDiscordへ転送）。
           formrunの送信自体には一切干渉しない（通知が失敗しても送信は成立する）。 */}
       <script dangerouslySetInnerHTML={{ __html: `(function(){
-        var SUBMIT_RE=/form\\.run\\/api\\/v1\\/r\\//;
+        var SUBMIT_RE=/form\\.biz-mu\\.com\\/r\\//;
         function notify(){
           try{
             var form=document.querySelector('form.formrun');
@@ -578,7 +578,7 @@ export default function DocDownloadPage({ title, covers, desc, items, docName, c
       {/* formrun SDK（フォームのバリデーション/送信）。以前はルートlayoutで全ページに
           beforeInteractiveで読んでいたが、81KBのサードパーティを高優先度で全ページに
           撒くとCSSの帯域を奪いFCPが遅れるため、フォームのあるページだけ defer で読む。 */}
-      <script src="https://sdk.form.run/js/v2/formrun.js" defer />
+      <script src="https://form.biz-mu.com/js/form.js" defer />
       {/* jQuery→slick→初期化 を順番にロード（自前で依存順にチェーン）。カルーセルのあるページのみ。 */}
       {carousel && (
         <script dangerouslySetInnerHTML={{ __html: `(function(){
