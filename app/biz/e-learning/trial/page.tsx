@@ -12,7 +12,7 @@ import { Devices } from "../Devices";
 // React管理外(dangerouslySetInnerHTML)にして SDK とハイドレーションの競合を避ける。
 // formrun のトライアル用フォーム（2026-11-14 作成）。
 //   完了後のリダイレクト先は /e-learning/trial/thanks に設定する。
-const TRIAL_FORM_ACTION = "https://form.run/api/v1/r/lsnbni2ggg3bgt4lsk8krruz";
+const TRIAL_FORM_ACTION = "https://form.biz-mu.com/r/elearning-trial";
 // Google reCAPTCHA v2（チェックボックス）のサイトキー。シークレットキーは formrun の
 // フォーム設定＞スパム対策＞Google Recaptchaの設置 に入れる。空ならreCAPTCHAを出さない
 const RECAPTCHA_SITE_KEY = "6LdQ_yAuAAAAACxI6Jlz_pueKZYsbAj6ulS_FHIc";
@@ -148,7 +148,7 @@ const FREE_MAIL_SCRIPT = `(function(){
 
 // 申込みのDiscord通知: formrun 送信成功時のみ /api/trial-notify へ beacon（トップFVの資料DL通知と同じ仕組み）
 const TRIAL_NOTIFY_SCRIPT = `(function(){
-  var SUBMIT_RE=/form\\.run\\/api\\/v1\\/r\\//;
+  var SUBMIT_RE=/form\\.biz-mu\\.com\\/r\\//;
   function notify(){try{
     var form=document.querySelector('form.formrun'); if(!form) return;
     var fd=new FormData(form), payload={};
@@ -176,7 +176,7 @@ const REQUIRED_FALLBACK_SCRIPT = `(function(){
     for(var i=0;i<els.length;i++){var el=els[i]; el.required=true;
       if(el.tagName==='INPUT'&&el.type==='text'&&(el.getAttribute('data-formrun-type')||'').indexOf('email')>-1)el.type='email';}
   }
-  window.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='SCRIPT'&&/sdk\\.form\\.run/.test(t.src||''))apply();},true);
+  window.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='SCRIPT'&&/form\\.biz-mu\\.com\\/js\\/form\\.js/.test(t.src||''))apply();},true);
   if(document.readyState==='complete')apply();else window.addEventListener('load',apply);
 })();`;
 
@@ -248,7 +248,7 @@ export default function ELearningTrialPage() {
       <script dangerouslySetInnerHTML={{ __html: FREE_MAIL_SCRIPT }} />
       <script dangerouslySetInnerHTML={{ __html: REQUIRED_FALLBACK_SCRIPT }} />
       <script dangerouslySetInnerHTML={{ __html: TRIAL_NOTIFY_SCRIPT }} />
-      <script src="https://sdk.form.run/js/v2/formrun.js" defer />
+      <script src="https://form.biz-mu.com/js/form.js" defer />
       {RECAPTCHA_SITE_KEY && <script src="https://www.google.com/recaptcha/api.js?hl=ja" async defer />}
 
       <BizFooter />

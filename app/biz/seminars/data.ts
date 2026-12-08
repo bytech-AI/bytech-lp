@@ -72,7 +72,7 @@ export const SEMINARS: Seminar[] = [
       { title: "LPをネットに公開する手順", body: "ローカルで作ったLPを、実際にネット上へ公開するまでを体験します。" },
       { title: "公開先サービスの選び方", body: "無料で始めやすいサービスと、LP公開に向いているサービスの違いを整理します。" },
     ],
-    formAction: "https://form.run/api/v1/r/29rr531p3vq5hc13jvy0xlej",
+    formAction: "https://form.biz-mu.com/r/biz-seminar-6",
   },
   {
     slug: "seminar-5",
@@ -109,7 +109,7 @@ export const SEMINARS: Seminar[] = [
       { title: "自然な日本語スライドの作り方", body: "違和感の少ない文章と、伝わりやすい構成へ整えるポイントを紹介します。" },
       { title: "Canvaで細部を仕上げる", body: "生成した資料の見た目をCanvaで仕上げ、業務や発信に使える状態にします。" },
     ],
-    formAction: "https://form.run/api/v1/r/tvultfqt44qfbm0rsur2a4va",
+    formAction: "https://form.biz-mu.com/r/biz-seminar-5",
   },
   {
     slug: "seminar-4",
@@ -146,7 +146,7 @@ export const SEMINARS: Seminar[] = [
       { title: "サンプル画像からビジュアルを再現", body: "参考画像をもとに、自分が作りたいビジュアルへ近づける方法を学びます。" },
       { title: "スプレッドシートによる画像量産", body: "スプレッドシートとGemを活用し、スライド画像を量産するフローを構築します。" },
     ],
-    formAction: "https://form.run/api/v1/r/37hslq2ub6r8ipv7lso01ftd",
+    formAction: "https://form.biz-mu.com/r/biz-seminar-4",
   },
   {
     slug: "seminar-1",
@@ -184,7 +184,7 @@ export const SEMINARS: Seminar[] = [
       { title: "画像からAI動画風コンテンツを作る", body: "複数の画像をつなぎ、動画コンテンツとして仕上げる流れを学びます。" },
       { title: "Claude Code専用の指示テンプレート", body: "動画制作で繰り返し使える、専用の指示テンプレートの作り方を解説します。" },
     ],
-    formAction: "https://form.run/api/v1/r/6dmczxo1xen6x7z6q2emzl4c",
+    formAction: "https://form.biz-mu.com/r/biz-seminar-1",
   },
   {
     slug: "seminar-2",
@@ -221,7 +221,7 @@ export const SEMINARS: Seminar[] = [
       { title: "経費表とスライドの自動生成", body: "領収書写真からのExcel経費表作成と、PowerPointスライド生成を紹介します。" },
       { title: "Gmailの未返信メール対応", body: "未返信メールをAIが検出し、返信の下書きまで作る連携方法を解説します。" },
     ],
-    formAction: "https://form.run/api/v1/r/jnvybqixep2n7hd21rc2arpo",
+    formAction: "https://form.biz-mu.com/r/biz-seminar-2",
   },
   {
     slug: "seminar-3",
@@ -259,7 +259,7 @@ export const SEMINARS: Seminar[] = [
       { title: "コピー＆ペースト作業をなくす", body: "生成AIの回答を手作業で転記する工程をなくす方法を解説します。" },
       { title: "作業自動化の実践", body: "複数のツールをまたぐ作業を自動化するためのポイントを紹介します。" },
     ],
-    formAction: "https://form.run/api/v1/r/roka9v546izyr57okvgc3xmn",
+    formAction: "https://form.biz-mu.com/r/biz-seminar-3",
   },
 ];
 
