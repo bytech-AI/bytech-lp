@@ -72,6 +72,16 @@ const PROPOSALS: Proposal[] = [
       "受講者1名が2ヶ月で、eラーニングで基礎を学び、個別マンツーマンのハンズオンで実際の業務をAIで回る形にする研修のご提案書です。考え方、2ヶ月の流れ、eラーニングとハンズオンの中身、事務所と現場での活用イメージ、ご費用と助成金（人材開発支援助成金）の流れ、費用対効果、導入の流れをまとめています。",
     contact: "担当：塩田",
   },
+  {
+    // パスワード付き（proxy.ts の PROTECTED_PROPOSALS）。deck は --inline で画像を焼き込んで build する
+    slug: "uridoki-2612",
+    deck: "proposal-uridoki-2612",
+    title: "生成AIパスポート取得に向けたeラーニングプランのご提案",
+    client: "ウリドキ株式会社様",
+    description:
+      "約30名が1月から6ヶ月、全教材見放題のeラーニングで、AIの用語とガバナンスの理解をそろえるご提案書です。eラーニングの全体像、新シラバス対応の生成AIパスポート試験対策講座とレッスン一覧、受験までのスケジュール、ご費用、入社される方のID追加、導入の流れをまとめています。",
+    contact: "担当：安原",
+  },
 ];
 
 const getProposal = (slug: string) => PROPOSALS.find((p) => p.slug === slug);
