@@ -12,6 +12,7 @@ import { COURSES } from "../_course/courses";
 const ESTIMATE_ACTION = "https://form.run/api/v1/r/x4332ymk27jj5z0fd8z7fu4t";
 
 // 研修形式と単価。eラーニングは1IDあたりの月額（導入費用 setup・最低ID数 minQty・最低契約月数 months を足して計算）、
+// eラーニングのまとめ払い割引（6ヶ月一括＝導入費用3万円OFF、12ヶ月一括＝導入費用無料）は calc() で担当者向けの概算に併記する。
 // AI効率化研修・AI自動化研修は受講者1名あたり、他形式は1回あたりの価格。
 // AI効率化研修・AI自動化研修以外は助成金対象外。
 const PLANS = [
@@ -700,6 +701,10 @@ export default function EstimatePage() {
       var total=conf.setup+conf.unit*qty*conf.months;
       priceHtml=fmt(total)+'<small>円〜</small>';
       priceText=fmt(total)+'円〜';
+      /* eラーニングのまとめ払い割引（6ヶ月一括＝導入費用3万円OFF、12ヶ月一括＝導入費用無料）を担当者向けに併記 */
+      if(conf.setup){
+        priceText+='（月払い・6ヶ月）／6ヶ月一括払い '+fmt(conf.setup-30000+conf.unit*qty*6)+'円〜／12ヶ月一括払い '+fmt(conf.unit*qty*12)+'円〜';
+      }
       if(!conf.subsidyEligible){
         subsidyText='この研修形式は助成金の対象外です';
       }else if(state.subsidy!=='活用しない'){
