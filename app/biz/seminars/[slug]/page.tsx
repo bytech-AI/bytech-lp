@@ -246,6 +246,7 @@ export default async function SeminarDetailPage({
               </ul>
             </section>
 
+            {seminar.speaker && (
             <section className="sem-sec">
               <div className="sem-sec__head"><h2>登壇者</h2><span className="en">Speaker</span></div>
               <div className="sem-speaker">
@@ -259,6 +260,7 @@ export default async function SeminarDetailPage({
                 </div>
               </div>
             </section>
+            )}
 
             <section className="sem-sec">
               <div className="sem-sec__head"><h2>プログラム</h2><span className="en">Program</span></div>
