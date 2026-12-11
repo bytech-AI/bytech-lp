@@ -129,6 +129,25 @@ export async function proxy(request: NextRequest) {
     return NextResponse.rewrite(new URL(newPath, request.url))
   }
 
+  // ac は ac.bytech.jp（旧 WordPress の LP。2026-12 に移設）。lp と同じ LP を public/ac/* に持ち
+  // （GTM=KF62KMJQ・予約 source=GEN【AC】・AI HACK のクーポン帯/成果通知は外した）、全パスを /ac/* へリライト。
+  if (hostname === 'ac.bytech.jp') {
+    const normalizedPath = pathname.replace(/\/+$/, '') || '/'
+    if (normalizedPath === '/thanks' || normalizedPath === '/thnks') {
+      return NextResponse.rewrite(new URL('/ac/thanks/index.html', request.url))
+    }
+    if (pathname === '/ac' || pathname.startsWith('/ac/')) {
+      return NextResponse.next()
+    }
+    let newPath = `/ac${pathname}`
+    if (newPath.endsWith('/')) {
+      newPath += 'index.html'
+    } else if (!/\.[a-z0-9]+$/i.test(newPath)) {
+      newPath += '/index.html'
+    }
+    return NextResponse.rewrite(new URL(newPath, request.url))
+  }
+
   // lp2 は lp2.bytech.jp（ASP・もしも経由の広告LP）。lp と同一コンテンツを
   // public/lp2/* に持ち（GTM=NGDNZD36・予約source=GEN【ASP_もしも】CP無し・
   // もしも/レントラックスのクリック計測タグ入り）、全パスを /lp2/* へリライト。
