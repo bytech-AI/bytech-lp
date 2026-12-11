@@ -214,3 +214,7 @@ body,figure,h2,h3,html,iframe,p,textarea{border:0;font-size:100%;font-style:inhe
 @media(max-width:767px){.pre-campaign-plus{margin:18px auto!important}.pre-campaign-plus svg{width:44px;height:44px}}
 .pre-page-root{padding-top:61px!important}@media(max-width:640px){.pre-page-root{padding-top:52px!important}}
 @keyframes preReservationBlink{0%,52%{opacity:1}53%,78%{opacity:.08}79%,100%{opacity:1}}.pre-is-2{animation:preReservationBlink 2.4s steps(1,end) infinite!important}
+
+.cp-banner{display:block}
+.cp-banner__img{display:block;width:100%;height:auto}
+.cp-banner__period{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.2em .8em;margin:8px 0 0;padding:.62em 1em;background:#0b0b0b;color:#fff;font-weight:800;font-size:clamp(11px,3.1vw,18px);line-height:1.35;letter-spacing:.02em;text-align:center}
