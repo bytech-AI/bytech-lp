@@ -31,7 +31,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 function formatDate(value?: string) {
   if (!value) return "";
   const date = new Date(value);
-  return Number.isNaN(date.getTime()) ? value.slice(0, 10) : new Intl.DateTimeFormat("ja-JP", { year: "numeric", month: "numeric", day: "numeric" }).format(date);
+  // 日本時間で表示する（サーバーはUTCで動くため、深夜公開の記事が前日にずれる）
+  return Number.isNaN(date.getTime()) ? value.slice(0, 10) : new Intl.DateTimeFormat("ja-JP", { timeZone: "Asia/Tokyo", year: "numeric", month: "numeric", day: "numeric" }).format(date);
+}
+
+// LLMO/SEO: 公開後に直した記事は「更新日」も出す（構造化データの dateModified と揃える）。
+// AI・検索エンジンは情報の新しさを重視するため。公開日と同じ日なら出さない。
+function revisedDate(publishedAt?: string, revisedAt?: string) {
+  if (!revisedAt || !publishedAt) return null;
+  return formatDate(revisedAt) !== formatDate(publishedAt) ? revisedAt : null;
 }
 
 // 見出しには h2/h3 とも id を振る（h3へも直接アンカーで飛べるようにするため）が、
@@ -71,6 +79,7 @@ export default async function NewsDetailPage({ params }: Props) {
   const item = await getNewsById((await params).id);
   if (!item) notFound();
   const prepared = prepareBody(newsBody(item));
+  const revised = revisedDate(item.publishedAt, item.revisedAt);
 
   // 構造化データ。記事本体(NewsArticle)＋パンくず＋本文にQ&Aがある場合はFAQPage。
   // 運営者は biz/layout.tsx の Organization を @id 参照して重複定義を避ける。
@@ -136,7 +145,7 @@ export default async function NewsDetailPage({ params }: Props) {
               {prepared.toc.length > 0 ? <ol>{prepared.toc.map((heading) => <li key={heading.id}><a href={`#${heading.id}`}>{heading.label}</a></li>)}</ol> : <p className="news-toc__empty">本文の見出しはありません</p>}
             </aside>
             <article className="sem-main news-article">
-              <div className="sem-hero"><h1 className="sem-hero__title">{item.title}</h1>{newsThumbnail(item) ? <img className="news-article__thumbnail" src={newsThumbnail(item)} alt="" /> : null}<div className="sem-hero__bar"><div><span className="sem-hero__tag">{newsCategory(item)}</span><time className="sem-hero__date" dateTime={item.publishedAt || item.revisedAt}>{formatDate(item.publishedAt || item.revisedAt)}</time></div><div className="news-share"><span>SHARE</span><a href={`https://twitter.com/intent/tweet?url=${encodeURIComponent(`https://biz.bytech.jp/news/${item.id}`)}`} aria-label="Xでシェア">𝕏</a><a href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(`https://biz.bytech.jp/news/${item.id}`)}`} aria-label="Facebookでシェア">f</a><a href={`mailto:?subject=${encodeURIComponent(item.title)}&body=${encodeURIComponent(`https://biz.bytech.jp/news/${item.id}`)}`} aria-label="メールで共有">▣</a></div></div></div>
+              <div className="sem-hero"><h1 className="sem-hero__title">{item.title}</h1>{newsThumbnail(item) ? <img className="news-article__thumbnail" src={newsThumbnail(item)} alt="" /> : null}<div className="sem-hero__bar"><div><span className="sem-hero__tag">{newsCategory(item)}</span><time className="sem-hero__date" dateTime={item.publishedAt || item.revisedAt}>{formatDate(item.publishedAt || item.revisedAt)}</time>{revised ? <time className="sem-hero__date" dateTime={revised}>更新日 {formatDate(revised)}</time> : null}</div><div className="news-share"><span>SHARE</span><a href={`https://twitter.com/intent/tweet?url=${encodeURIComponent(`https://biz.bytech.jp/news/${item.id}`)}`} aria-label="Xでシェア">𝕏</a><a href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(`https://biz.bytech.jp/news/${item.id}`)}`} aria-label="Facebookでシェア">f</a><a href={`mailto:?subject=${encodeURIComponent(item.title)}&body=${encodeURIComponent(`https://biz.bytech.jp/news/${item.id}`)}`} aria-label="メールで共有">▣</a></div></div></div>
               {prepared.body ? <div className="news-article__body" dangerouslySetInnerHTML={{ __html: prepared.body }} /> : <p className="news-empty">本文は準備中です。</p>}
             </article>
           </div>
