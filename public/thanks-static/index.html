@@ -59,9 +59,52 @@
   .tx-merits span{font-size:12px;font-weight:700;line-height:1.5}
   .tx-form{padding:24px 36px 20px}
   .tx-form__note{font-size:13px;font-weight:700;color:var(--sub);text-align:center}
-  /* formrun 埋め込み: SDK が高さを自動設定するが、読み込み/調整前でも表示されるよう最低高さを確保 */
-  .formrun-embed{width:100%;margin-top:12px}
-  .formrun-embed iframe{width:100%;min-height:560px;border:0;display:block}
+  /* 事前シート: Bizmu の HTML 型フォーム（form.biz-mu.com/js/form.js が検証と送信を受け持つ）。色はページのメイン色に合わせる */
+.cs-form{--cs-main:#2563eb;--cs-tint:color-mix(in srgb,var(--cs-main) 8%,#fff);--cs-ink:#1f2937;--cs-sub:#6b7280;--cs-line:#d5d9e0;--cs-r:10px;--cs-err:#dc2626;margin-top:12px;color:var(--cs-ink);text-align:left}
+.cs-form *{box-sizing:border-box}
+.cs-field{padding:14px 0}
+.cs-field[hidden]{display:none}
+.cs-label{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 10px;font-size:15px;font-weight:800;line-height:1.6}
+.cs-req,.cs-opt{flex:none;padding:1px 8px;border-radius:4px;font-size:11px;font-weight:800;line-height:1.7}
+.cs-req{background:var(--cs-err);color:#fff}
+.cs-opt{background:#eef0f3;color:var(--cs-sub)}
+.cs-help{margin:-4px 0 10px;font-size:12px;color:var(--cs-sub)}
+.cs-input{display:block;width:100%;min-height:48px;padding:11px 14px;border:1px solid var(--cs-line);border-radius:var(--cs-r);background:#fff;color:var(--cs-ink);font:inherit;font-size:16px;line-height:1.5}
+.cs-input:focus{outline:2px solid color-mix(in srgb,var(--cs-main) 35%,transparent);outline-offset:1px;border-color:var(--cs-main)}
+select.cs-input{appearance:none;padding-right:40px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%236b7280' stroke-width='1.8'/%3E%3C/svg%3E") no-repeat right 16px center/12px 8px}
+textarea.cs-input{min-height:112px;resize:vertical}
+.cs-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cs-opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.cs-opts--many{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cs-opt-item{position:relative;display:flex;align-items:center;gap:10px;min-height:48px;padding:10px 14px;border:1px solid var(--cs-line);border-radius:var(--cs-r);background:#fff;font-size:14px;font-weight:700;line-height:1.5;cursor:pointer}
+.cs-opt-item input{flex:none;width:18px;height:18px;margin:0;accent-color:var(--cs-main)}
+.cs-opt-item:has(input:checked){border-color:var(--cs-main);background:var(--cs-tint)}
+.cs-other{margin-top:8px}
+.cs-err{margin-top:6px;font-size:13px;font-weight:700;color:var(--cs-err)}
+.cs-submit{display:block;width:100%;max-width:420px;min-height:56px;margin:24px auto 0;border:0;border-radius:999px;background:var(--cs-main);color:#fff;font:inherit;font-size:17px;font-weight:900;letter-spacing:.06em;cursor:pointer}
+.cs-submit:disabled{opacity:.6;cursor:default}
+.cs-gotcha{position:absolute;width:1px;height:1px;overflow:hidden;opacity:0}
+.cs-top{margin:0 0 16px}
+.cs-top[hidden],.cs-nav[hidden],.cs-step[hidden],.cs-final[hidden]{display:none}
+.cs-top-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:8px}
+.cs-step-label{font-size:16px;font-weight:900;color:var(--cs-main)}
+.cs-step-count{font-size:12px;font-weight:700;color:var(--cs-sub);white-space:nowrap}
+.cs-track{height:6px;border-radius:999px;background:#e5e7eb;overflow:hidden}
+.cs-bar{height:100%;width:0;background:var(--cs-main);transition:width .3s}
+.cs-nav{display:flex;gap:12px;max-width:560px;margin:24px auto 0}
+.cs-nav button{flex:1;min-height:52px;border-radius:999px;font:inherit;font-size:16px;font-weight:900;cursor:pointer}
+.cs-prev{border:1px solid var(--cs-line);background:#fff;color:var(--cs-ink)}
+.cs-next{border:0;background:var(--cs-main);color:#fff}
+.cs-nav button[hidden]{display:none}
+.cs-final{flex:1}
+.cs-final .cs-submit{max-width:none;min-height:52px;margin:0}
+.cs-sent{padding:28px 16px;border:1px solid var(--cs-main);border-radius:var(--cs-r);background:var(--cs-tint);font-size:15px;font-weight:700;line-height:1.8;text-align:center}
+@media (max-width:767px){
+ .cs-opts,.cs-opts--many{grid-template-columns:1fr}
+ .cs-opts--chips{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .cs-label{font-size:14px}
+}
+  .cs-form{--cs-main:var(--main)}
   /* このあとの流れ：色の帯（大きな番号＋アイコン）と矢印でつなぐカード。影はつけず、枠線と地の色で区切る */
   .tx-next{max-width:880px;margin:56px auto 0;text-align:center}
   .tx-next__title{font-size:20px;font-weight:900}
@@ -160,13 +203,35 @@
     </div>
     <div class="tx-form">
       <p class="tx-form__note">事前アンケートへのご回答をお願いいたします。</p>
-      <script src="https://form.biz-mu.com/js/embed.js"></script>
-      <div
-        class="formrun-embed"
-        data-formrun-form="@counseling-sheet"
-        data-formrun-redirect="true"
-      >
-      </div>
+<form class="formrun cs-form" action="https://form.biz-mu.com/r/counseling-sheet" method="post" novalidate data-formrun-hide-if-sent>
+<div class="cs-top" data-cs-top hidden><div class="cs-top-row"><span class="cs-step-label" data-cs-label></span><span class="cs-step-count" data-cs-count></span></div><div class="cs-track"><div class="cs-bar" data-cs-bar></div></div></div>
+<div class="cs-step" data-cs-step data-cs-title="あなたについて">
+<fieldset class="cs-field" style="margin:0;border:0;padding-left:0;padding-right:0;min-width:0"><legend class="cs-label">名前<span class="cs-req">必須</span></legend><div class="cs-row"><input class="cs-input" type="text" name="name__sei" placeholder="山田" autocomplete="family-name" aria-label="姓" data-formrun-required><input class="cs-input" type="text" name="name__mei" placeholder="太郎" autocomplete="given-name" aria-label="名" data-formrun-required></div><input type="hidden" name="name" data-cs-join="name__sei name__mei"><div class="cs-err" data-formrun-show-if-error="name__sei"></div><div class="cs-err" data-formrun-show-if-error="name__mei"></div></fieldset>
+<div class="cs-field"><label class="cs-label" for="cs-age">年齢<span class="cs-req">必須</span></label><select class="cs-input" name="age" id="cs-age" data-formrun-required><option value="" selected disabled>選択してください</option><option>20代前半</option><option>20代後半</option><option>30代前半</option><option>30代後半</option><option>40代前半</option><option>40代後半</option><option>50代前半</option><option>50代後半</option><option>60代前半</option><option>60代後半</option><option>70代前半</option><option>70代後半</option></select><div class="cs-err" data-formrun-show-if-error="age"></div></div>
+<div class="cs-field"><label class="cs-label" for="cs-q1">職業<span class="cs-req">必須</span></label><select class="cs-input" name="q1" id="cs-q1" data-formrun-required><option value="" selected disabled>選択してください</option><option>経営者・役員</option><option>会社員</option><option>契約社員・派遣社員</option><option>公務員</option><option>自営業・フリーランス</option><option>パート・アルバイト</option><option>学生</option><option>主婦・主夫</option></select><div class="cs-err" data-formrun-show-if-error="q1"></div></div>
+</div>
+<div class="cs-step" data-cs-step data-cs-title="目標について">
+<fieldset class="cs-field" style="margin:0;border:0;padding-left:0;padding-right:0;min-width:0"><legend class="cs-label">AIを活用して実現したいこと・達成したい目標<span class="cs-req">必須</span></legend><div class="cs-opts"><label class="cs-opt-item"><input type="radio" name="q2" value="AIを活用した副業・案件獲得" data-formrun-required><span>AIを活用した副業・案件獲得</span></label><label class="cs-opt-item"><input type="radio" name="q2" value="現在の既存業務の自動化・効率化" data-formrun-required><span>現在の既存業務の自動化・効率化</span></label><label class="cs-opt-item"><input type="radio" name="q2" value="その他" data-formrun-required><span>その他</span></label></div><div class="cs-err" data-formrun-show-if-error="q2"></div></fieldset>
+<div class="cs-field" data-cs-if="q2" data-cs-in='[&quot;AIを活用した副業・案件獲得&quot;]' hidden><label class="cs-label" for="cs-q3">【副業・案件獲得】を目標に持つようになった背景を教えてください。<span class="cs-req">必須</span></label><textarea class="cs-input" name="q3" id="cs-q3" rows="4" data-formrun-required></textarea><div class="cs-err" data-formrun-show-if-error="q3"></div></div>
+<fieldset class="cs-field" data-cs-if="q2" data-cs-in='[&quot;AIを活用した副業・案件獲得&quot;]' hidden style="margin:0;border:0;padding-left:0;padding-right:0;min-width:0"><legend class="cs-label">最も当てはまる「お悩み」は何ですか？<span class="cs-req">必須</span></legend><div class="cs-opts"><label class="cs-opt-item"><input type="radio" name="q4" value="AIをどうやって副業に活かすのか" data-formrun-required><span>AIをどうやって副業に活かすのか</span></label><label class="cs-opt-item"><input type="radio" name="q4" value="仕事の取り方・集客方法" data-formrun-required><span>仕事の取り方・集客方法</span></label><label class="cs-opt-item"><input type="radio" name="q4" value="未経験でも稼げるか" data-formrun-required><span>未経験でも稼げるか</span></label><label class="cs-opt-item"><input type="radio" name="q4" value="副業ができるくらいのスキルが身につくか" data-formrun-required><span>副業ができるくらいのスキルが身につくか</span></label></div><div class="cs-err" data-formrun-show-if-error="q4"></div></fieldset>
+<div class="cs-field" data-cs-if="q2" data-cs-in='[&quot;現在の既存業務の自動化・効率化&quot;]' hidden><label class="cs-label" for="cs-q5">【業務の自動化・効率化】を目標に持つようになった背景を教えてください。<span class="cs-req">必須</span></label><textarea class="cs-input" name="q5" id="cs-q5" rows="4" data-formrun-required></textarea><div class="cs-err" data-formrun-show-if-error="q5"></div></div>
+<fieldset class="cs-field" data-cs-if="q2" data-cs-in='[&quot;現在の既存業務の自動化・効率化&quot;]' hidden style="margin:0;border:0;padding-left:0;padding-right:0;min-width:0"><legend class="cs-label">最当てはまる「お悩み」は何ですか？<span class="cs-req">必須</span></legend><div class="cs-opts"><label class="cs-opt-item"><input type="radio" name="q6" value="生成AIで何ができるのか" data-formrun-required><span>生成AIで何ができるのか</span></label><label class="cs-opt-item"><input type="radio" name="q6" value="今の業務にどう応用するのか" data-formrun-required><span>今の業務にどう応用するのか</span></label><label class="cs-opt-item"><input type="radio" name="q6" value="今よりもベストな使い方" data-formrun-required><span>今よりもベストな使い方</span></label><label class="cs-opt-item"><input type="radio" name="q6" value="セキュリティやリスク面での不安" data-formrun-required><span>セキュリティやリスク面での不安</span></label></div><div class="cs-err" data-formrun-show-if-error="q6"></div></fieldset>
+<div class="cs-field" data-cs-if="q2" data-cs-in='[&quot;その他&quot;]' hidden><label class="cs-label" for="cs-q7">【その他】の回答<span class="cs-req">必須</span></label><textarea class="cs-input" name="q7" id="cs-q7" rows="4" data-formrun-required></textarea><div class="cs-err" data-formrun-show-if-error="q7"></div></div>
+<div class="cs-field" data-cs-if="q2" data-cs-in='[&quot;その他&quot;]' hidden><label class="cs-label" for="cs-q8">上記の目標に持つようになった背景を教えてください。<span class="cs-req">必須</span></label><textarea class="cs-input" name="q8" id="cs-q8" rows="4" data-formrun-required></textarea><div class="cs-err" data-formrun-show-if-error="q8"></div></div>
+</div>
+<div class="cs-step" data-cs-step data-cs-title="カウンセリングについて">
+<fieldset class="cs-field" style="margin:0;border:0;padding-left:0;padding-right:0;min-width:0"><legend class="cs-label">特にこの無料カウンセリングに期待すること<span class="cs-req">必須</span></legend><div class="cs-opts"><label class="cs-opt-item"><input type="radio" name="q9" value="まずは基本的なAIの理解をしたい" data-formrun-required><span>まずは基本的なAIの理解をしたい</span></label><label class="cs-opt-item"><input type="radio" name="q9" value="AI活用の具体的な実演が見たい" data-formrun-required><span>AI活用の具体的な実演が見たい</span></label><label class="cs-opt-item"><input type="radio" name="q9" value="自分の目標・課題に対してのロードマップが知りたい" data-formrun-required><span>自分の目標・課題に対してのロードマップが知りたい</span></label><label class="cs-opt-item"><input type="radio" name="q9" value="その他" data-af-other data-formrun-required><span>その他</span></label></div><input class="cs-input cs-other" type="text" name="q9__other" placeholder="「その他」を選んだ方は具体的に" aria-label="特にこの無料カウンセリングに期待すること（その他）" maxlength="500"><div class="cs-err" data-formrun-show-if-error="q9"></div></fieldset>
+<fieldset class="cs-field" style="margin:0;border:0;padding-left:0;padding-right:0;min-width:0"><legend class="cs-label">使ったことのあるツール<span class="cs-req">必須</span></legend><p class="cs-help">※複数選択可</p><div class="cs-opts cs-opts--many cs-opts--chips"><label class="cs-opt-item"><input type="checkbox" name="q10" value="ChatGPT" data-formrun-required><span>ChatGPT</span></label><label class="cs-opt-item"><input type="checkbox" name="q10" value="Gemini" data-formrun-required><span>Gemini</span></label><label class="cs-opt-item"><input type="checkbox" name="q10" value="Copilot" data-formrun-required><span>Copilot</span></label><label class="cs-opt-item"><input type="checkbox" name="q10" value="Claude" data-formrun-required><span>Claude</span></label><label class="cs-opt-item"><input type="checkbox" name="q10" value="Perplexity" data-formrun-required><span>Perplexity</span></label><label class="cs-opt-item"><input type="checkbox" name="q10" value="Midjourney" data-formrun-required><span>Midjourney</span></label><label class="cs-opt-item"><input type="checkbox" name="q10" value="Nano Banana" data-formrun-required><span>Nano Banana</span></label><label class="cs-opt-item"><input type="checkbox" name="q10" value="Runway" data-formrun-required><span>Runway</span></label><label class="cs-opt-item"><input type="checkbox" name="q10" value="Dify" data-formrun-required><span>Dify</span></label><label class="cs-opt-item"><input type="checkbox" name="q10" value="Make" data-formrun-required><span>Make</span></label><label class="cs-opt-item"><input type="checkbox" name="q10" value="Zapier" data-formrun-required><span>Zapier</span></label><label class="cs-opt-item"><input type="checkbox" name="q10" value="n8n" data-formrun-required><span>n8n</span></label><label class="cs-opt-item"><input type="checkbox" name="q10" value="Cursor" data-formrun-required><span>Cursor</span></label><label class="cs-opt-item"><input type="checkbox" name="q10" value="Claude Code" data-formrun-required><span>Claude Code</span></label><label class="cs-opt-item"><input type="checkbox" name="q10" value="その他" data-af-other data-formrun-required><span>その他</span></label></div><input class="cs-input cs-other" type="text" name="q10__other" placeholder="「その他」を選んだ方は具体的に" aria-label="使ったことのあるツール（その他）" maxlength="500"><div class="cs-err" data-formrun-show-if-error="q10"></div></fieldset>
+<fieldset class="cs-field" style="margin:0;border:0;padding-left:0;padding-right:0;min-width:0"><legend class="cs-label">すでに参加したセミナーや説明会はありますか？<span class="cs-req">必須</span></legend><p class="cs-help">※複数選択可</p><div class="cs-opts cs-opts--many cs-opts--chips"><label class="cs-opt-item"><input type="checkbox" name="q11" value="DMM 生成AI CAMP" data-formrun-required><span>DMM 生成AI CAMP</span></label><label class="cs-opt-item"><input type="checkbox" name="q11" value="SHIFT AI" data-formrun-required><span>SHIFT AI</span></label><label class="cs-opt-item"><input type="checkbox" name="q11" value="ホリエモンAIスクール" data-formrun-required><span>ホリエモンAIスクール</span></label><label class="cs-opt-item"><input type="checkbox" name="q11" value="飛翔" data-formrun-required><span>飛翔</span></label><label class="cs-opt-item"><input type="checkbox" name="q11" value="サムライエンジニア" data-formrun-required><span>サムライエンジニア</span></label><label class="cs-opt-item"><input type="checkbox" name="q11" value="キカガク" data-formrun-required><span>キカガク</span></label><label class="cs-opt-item"><input type="checkbox" name="q11" value="デジハク" data-formrun-required><span>デジハク</span></label><label class="cs-opt-item"><input type="checkbox" name="q11" value="なし(バイテックが一社目)" data-formrun-required><span>なし(バイテックが一社目)</span></label><label class="cs-opt-item"><input type="checkbox" name="q11" value="その他" data-af-other data-formrun-required><span>その他</span></label></div><input class="cs-input cs-other" type="text" name="q11__other" placeholder="「その他」を選んだ方は具体的に" aria-label="すでに参加したセミナーや説明会はありますか？（その他）" maxlength="500"><div class="cs-err" data-formrun-show-if-error="q11"></div></fieldset>
+</div>
+<div class="cs-step" data-cs-step data-cs-title="最後に">
+<fieldset class="cs-field" style="margin:0;border:0;padding-left:0;padding-right:0;min-width:0"><legend class="cs-label">バイテックをどこで知りましたか？<span class="cs-req">必須</span></legend><div class="cs-opts cs-opts--many cs-opts--chips"><label class="cs-opt-item"><input type="radio" name="q12" value="「バイテック」と検索した" data-formrun-required><span>「バイテック」と検索した</span></label><label class="cs-opt-item"><input type="radio" name="q12" value="口コミ記事" data-formrun-required><span>口コミ記事</span></label><label class="cs-opt-item"><input type="radio" name="q12" value="AIからのおすすめ" data-formrun-required><span>AIからのおすすめ</span></label><label class="cs-opt-item"><input type="radio" name="q12" value="AI HACK" data-formrun-required><span>AI HACK</span></label><label class="cs-opt-item"><input type="radio" name="q12" value="X(旧Twitter)" data-formrun-required><span>X(旧Twitter)</span></label><label class="cs-opt-item"><input type="radio" name="q12" value="Instagram" data-formrun-required><span>Instagram</span></label><label class="cs-opt-item"><input type="radio" name="q12" value="紹介（知人・社内）" data-formrun-required><span>紹介（知人・社内）</span></label><label class="cs-opt-item"><input type="radio" name="q12" value="覚えていない" data-formrun-required><span>覚えていない</span></label><label class="cs-opt-item"><input type="radio" name="q12" value="その他" data-af-other data-formrun-required><span>その他</span></label></div><input class="cs-input cs-other" type="text" name="q12__other" placeholder="「その他」を選んだ方は具体的に" aria-label="バイテックをどこで知りましたか？（その他）" maxlength="500"><div class="cs-err" data-formrun-show-if-error="q12"></div></fieldset>
+<div class="cs-field"><label class="cs-label" for="cs-q13">カウンセリングで詳しく知りたいこと<span class="cs-opt">任意</span></label><textarea class="cs-input" name="q13" id="cs-q13" rows="4"></textarea><div class="cs-err" data-formrun-show-if-error="q13"></div></div>
+</div>
+<div class="cs-gotcha" aria-hidden="true"><input type="text" name="_formrun_gotcha" tabindex="-1" autocomplete="off"></div>
+<div class="cs-nav" data-cs-nav><button class="cs-prev" type="button" data-cs-prev hidden>戻る</button><button class="cs-next" type="button" data-cs-next hidden>次へ</button><div class="cs-final" data-cs-final><button class="cs-submit" type="submit" data-formrun-submitting-text="送信中...">回答を送信する</button></div></div>
+</form>
+<div class="cs-form cs-sent" role="status" data-formrun-show-if-sent style="display:none">ご回答ありがとうございました。いただいた内容をもとに、当日のカウンセリングを準備いたします。</div>
     </div>
   </section>
 
@@ -191,5 +256,53 @@
    再読み込みで二重に数えないよう、送ったらタブ内に印を残す */
 (function(){try{var v=JSON.parse(sessionStorage.getItem('bt_ref_v1')||'null');if(!v||!/(^|&)utm_source=ai-hack(&|$)/.test(v.q||'')||sessionStorage.getItem('aihack_cv_sent'))return;sessionStorage.setItem('aihack_cv_sent','1');navigator.sendBeacon('https://ai-hack.jp/api/cta-cv',JSON.stringify({q:v.q}))}catch(e){}})();
 </script>
+<script>
+(function(){
+function run(form){
+ var A=function(s){return Array.prototype.slice.call(form.querySelectorAll(s))};
+ function vals(n){return A('[name="'+n+'"]').filter(function(e){return !e.disabled&&(e.type!=='radio'&&e.type!=='checkbox'||e.checked)}).map(function(e){return e.value})}
+ function sync(){
+  A('[data-cs-join]').forEach(function(h){h.value=h.getAttribute('data-cs-join').split(' ').map(function(n){var e=form.querySelector('[name="'+n+'"]');return e?e.value.trim():''}).filter(Boolean).join(' ')});
+  A('[data-cs-if]').forEach(function(b){var want=JSON.parse(b.getAttribute('data-cs-in'));var on=vals(b.getAttribute('data-cs-if')).some(function(v){return want.indexOf(v)>=0});
+   b.hidden=!on;Array.prototype.forEach.call(b.querySelectorAll('input,textarea,select'),function(x){x.disabled=!on})});
+ }
+ form.addEventListener('input',sync,true);form.addEventListener('change',sync,true);
+ // form.js の送信 (FormData) より先に、氏名の連結を確定させる
+ form.addEventListener('submit',sync,true);
+ sync();
+ // ステップ表示: 1ステップずつ見せ、次へ進む前にそのステップの必須を確かめる（JS が無いときは全部出たまま）
+ var steps=A('[data-cs-step]');if(steps.length<2)return;
+ var top=form.querySelector('[data-cs-top]'),nav=form.querySelector('[data-cs-nav]'),fin=form.querySelector('[data-cs-final]');
+ var prev=nav.querySelector('[data-cs-prev]'),next=nav.querySelector('[data-cs-next]'),bar=top.querySelector('[data-cs-bar]'),lab=top.querySelector('[data-cs-label]'),cnt=top.querySelector('[data-cs-count]');
+ var cur=0;top.hidden=false;
+ function box(n){return form.querySelector('[data-formrun-show-if-error="'+n+'"]')}
+ function say(n,m){var b=box(n);if(b){b.textContent=m;b.style.display=m?'':'none'}}
+ function msg(n){var els=A('[name="'+n+'"]').filter(function(e){return !e.disabled});if(!els.length)return '';
+  var req=els.some(function(e){return e.hasAttribute('data-formrun-required')}),t=els[0].type;
+  if(t==='radio'||t==='checkbox'){var on=els.filter(function(e){return e.checked});if(req&&!on.length)return '選択してください';
+   if(on.some(function(e){return e.hasAttribute('data-af-other')})){var o=form.querySelector('[name="'+n+'__other"]');if(o&&!o.disabled&&!o.value.trim())return '「その他」の内容を入力してください'}return ''}
+  return req&&!(els[0].value||'').trim()?(els[0].tagName==='SELECT'?'選択してください':'入力してください'):''}
+ function check(st){var ok=true,first=null,seen={};
+  Array.prototype.forEach.call(st.querySelectorAll('[name]'),function(el){var n=el.name;if(el.disabled||el.type==='hidden'||seen[n]||n.charAt(0)==='_'||/__other$/.test(n))return;seen[n]=1;
+   var m=msg(n);say(n,m);if(m){ok=false;if(!first)first=el}});
+  if(first){(first.closest('.cs-field')||first).scrollIntoView({behavior:'smooth',block:'center'});first.focus({preventScroll:true})}return ok}
+ function go(i,scroll){cur=Math.max(0,Math.min(i,steps.length-1));steps.forEach(function(s,j){s.hidden=j!==cur});
+  var last=cur===steps.length-1;prev.hidden=!cur;next.hidden=last;fin.hidden=!last;
+  bar.style.width=((cur+1)/steps.length*100)+'%';lab.textContent=steps[cur].getAttribute('data-cs-title')||'';cnt.textContent='ステップ '+(cur+1)+' / '+steps.length;
+  if(scroll){var r=top.getBoundingClientRect();if(r.top<0||r.top>window.innerHeight*0.5)window.scrollBy({top:r.top-80,behavior:'smooth'})}}
+ next.addEventListener('click',function(){if(check(steps[cur]))go(cur+1,true)});
+ prev.addEventListener('click',function(){go(cur-1,true)});
+ // 直した欄のエラーはその場で消す
+ function relive(e){var n=(e.target.name||'').replace(/__other$/,'');if(n&&box(n)&&box(n).textContent)say(n,msg(n))}
+ form.addEventListener('input',relive);form.addEventListener('change',relive);
+ // 途中のステップで Enter を押したときは送らずに次へ
+ form.addEventListener('submit',function(e){if(cur<steps.length-1){e.preventDefault();e.stopImmediatePropagation();if(check(steps[cur]))go(cur+1,true)}},true);
+ go(0,false);
+}
+function start(){Array.prototype.forEach.call(document.querySelectorAll('form.cs-form'),run)}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();
+</script>
+<script src="https://form.biz-mu.com/js/form.js" defer></script>
 </body>
 </html>
