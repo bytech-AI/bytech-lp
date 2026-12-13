@@ -77,7 +77,7 @@ export async function GET() {
     "",
     "## 運営者情報",
     "",
-    "- 運営会社: 株式会社AI棒（東京都渋谷区恵比寿西2丁目4番8号ウィンド恵比寿ビル8F）",
+    "- 運営会社: 株式会社AI棒（東京都港区三田1丁目3-40-406）",
     "- お問い合わせ: support@bytech.jp",
     `- [特定商取引法に基づく表記](${SITE}/specified_commercial)`,
     `- [プライバシーポリシー](${SITE}/privacy-policy)`,
