@@ -8,7 +8,7 @@ import "../trial/trial.css";
 // eラーニングプランのWeb申込ページ（導入を決めた企業向け。トライアルと同じ formrun SDK の自前フォーム）。
 // ※ formrun 管理画面で申込用フォームを作り、APPLY_FORM_ACTION を差し替えること。
 //   完了後のリダイレクト先は /e-learning/apply/thanks に設定する。
-const APPLY_FORM_ACTION = "https://form.run/api/v1/r/REPLACE_WITH_APPLY_FORM_ID";
+const APPLY_FORM_ACTION = "https://form.biz-mu.com/r/elearning-apply";
 
 export const metadata = {
   ...buildCourseMetadata({
@@ -128,7 +128,7 @@ const REQUIRED_FALLBACK_SCRIPT = `(function(){
     for(var i=0;i<els.length;i++){var el=els[i]; el.required=true;
       if(el.tagName==='INPUT'&&el.type==='text'&&(el.getAttribute('data-formrun-type')||'').indexOf('email')>-1)el.type='email';}
   }
-  window.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='SCRIPT'&&/sdk\\.form\\.run/.test(t.src||''))apply();},true);
+  window.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='SCRIPT'&&/form\\.biz-mu\\.com\\/js\\/form\\.js/.test(t.src||''))apply();},true);
   if(document.readyState==='complete')apply();else window.addEventListener('load',apply);
 })();`;
 
@@ -199,7 +199,7 @@ export default function ELearningApplyPage() {
 
       <script dangerouslySetInnerHTML={{ __html: FREE_MAIL_SCRIPT }} />
       <script dangerouslySetInnerHTML={{ __html: REQUIRED_FALLBACK_SCRIPT }} />
-      <script src="https://sdk.form.run/js/v2/formrun.js" defer />
+      <script src="https://form.biz-mu.com/js/form.js" defer />
 
       <BizFooter />
     </>
