@@ -63,7 +63,7 @@ export const metadata: Metadata = {
 // ロゴ画像自体は「Bytech Biz」のままなので、Googleがサイト名を書き換えないか要観測。
 // title / og:site_name / WebSite.name の3つが食い違うとGoogleがサイト名を確定できず、
 // 親ドメイン bytech.jp の「バイテックAIスクール」が検索結果に出てしまうため、必ず3つを揃えること。
-// 会社情報は特商法ページ準拠（株式会社AI棒／恵比寿）。
+// 会社情報は特商法ページ準拠（株式会社AI棒／港区三田）。親会社は3サイト共通の @id で参照する。
 const bizJsonLd = {
   "@context": "https://schema.org",
   "@graph": [
@@ -77,13 +77,18 @@ const bizJsonLd = {
       image: "https://biz.bytech.jp/biz/assets/img/common/ogp-v3.jpg",
       description:
         "業務の自動化を当たり前にする、実務伴走型の法人向けAI研修サービス。",
-      parentOrganization: { "@type": "Organization", name: "株式会社AI棒" },
+      parentOrganization: {
+        "@type": "Organization",
+        "@id": "https://ai-bou.co.jp/#organization",
+        name: "株式会社AI棒",
+        url: "https://ai-bou.co.jp",
+      },
       address: {
         "@type": "PostalAddress",
-        postalCode: "150-0021",
+        postalCode: "108-0073",
         addressRegion: "東京都",
-        addressLocality: "渋谷区",
-        streetAddress: "恵比寿西2丁目4番8号ウィンド恵比寿ビル8F",
+        addressLocality: "港区",
+        streetAddress: "三田1丁目3-40-406",
         addressCountry: "JP",
       },
       email: "support@bytech.jp",

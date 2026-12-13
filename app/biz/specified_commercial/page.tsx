@@ -51,8 +51,8 @@ export default function SpecifiedCommercialPage() {
           <tbody>
             <tr><th>事業者の名称</th><td>株式会社AI棒</td></tr>
             <tr><th>代表責任者</th><td>塩田 稜</td></tr>
-            <tr><th>所在地</th><td>〒150-0021 東京都渋谷区恵比寿西2丁目4番8号ウィンド恵比寿ビル8F</td></tr>
-            <tr><th>電話番号</th><td>03-4400-6693</td></tr>
+            <tr><th>所在地</th><td>〒108-0073 東京都港区三田1丁目3-40-406</td></tr>
+            <tr><th>電話番号</th><td>03-6821-9089</td></tr>
             <tr><th>メールアドレス</th><td>support@bytech.jp</td></tr>
             <tr><th>受付時間</th><td>午前9時〜午後5時（土日祝日を除く）</td></tr>
             <tr><th>販売価格</th><td>研修費用は配布資料に表示</td></tr>
