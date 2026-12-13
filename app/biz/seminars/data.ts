@@ -25,7 +25,8 @@ export type Seminar = {
   overview: string[]; // 「このセミナーについて」段落
   cardPoints: [string, string]; // 一覧カードで内容・成果を端的に伝える2つのポイント
   recommendedFor: string[]; // 「こんな方におすすめ」
-  speaker: {
+  // 登壇者カード。未設定なら「登壇者」セクションごと出さない
+  speaker?: {
     name: string;
     role: string;
     bio: string;
@@ -61,12 +62,6 @@ export const SEMINARS: Seminar[] = [
       "作ったページをネット上に公開する方法を知りたい方",
       "どの公開サービスを選べばよいか迷っている方",
     ],
-    speaker: {
-      name: "田中 講師",
-      role: "AIエンジニア｜AI開発・ClaudeCode・Codex",
-      bio: "Codexを活用した制作フローを、コーディング未経験者にもわかりやすく解説します。",
-      photo: "/biz/assets/img/seminars/speakers/tanaka.webp",
-    },
     program: [
       { title: "CodexでLPを制作する流れ", body: "Codexへの指示からLPを形にするまでの基本的な制作フローを学びます。" },
       { title: "LPをネットに公開する手順", body: "ローカルで作ったLPを、実際にネット上へ公開するまでを体験します。" },
@@ -173,12 +168,6 @@ export const SEMINARS: Seminar[] = [
       "画像素材からAI動画風コンテンツを作りたい方",
       "繰り返し使える動画制作の指示テンプレートが欲しい方",
     ],
-    speaker: {
-      name: "田中 講師",
-      role: "AIエンジニア｜AI開発・ClaudeCode・Codex",
-      bio: "AI業務効率化のプロとして、Claude CodeとRemotionを活用した動画制作を実演・解説します。",
-      photo: "/biz/assets/img/seminars/speakers/tanaka.webp",
-    },
     program: [
       { title: "字幕を自動で割り当てる", body: "撮影した動画に字幕を自動で割り当てる方法を紹介します。" },
       { title: "画像からAI動画風コンテンツを作る", body: "複数の画像をつなぎ、動画コンテンツとして仕上げる流れを学びます。" },

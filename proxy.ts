@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server'
 import type { NextRequest } from 'next/server'
+import { INDEXNOW_KEY } from './lib/indexnow'
 
 const STATIC_ASSET_RE = /\.(png|jpg|jpeg|gif|svg|webp|avif|ico|woff|woff2|ttf|otf|css|js)$/i
 
@@ -10,6 +11,10 @@ const PROTECTED_PROPOSALS = [
   {
     re: /^\/(?:biz\/)?(?:proposals\/renoveru-2611|ebooks\/proposal-renoveru-2611)(?:\/|$)/,
     sha256: '31f47d8b8d4e109debb87d0014692b5b85bf101879953a6871e1de6d4add4c65',
+  },
+  {
+    re: /^\/(?:biz\/)?(?:proposals\/uridoki-2612|ebooks\/proposal-uridoki-2612)(?:\/|$)/,
+    sha256: 'ca5832356cf55ecc98fefb8297a5b561fc5019e87969441257ec250935a91168',
   },
 ]
 
@@ -45,6 +50,12 @@ export async function proxy(request: NextRequest) {
 
   const guard = await guardProposal(request, pathname)
   if (guard && guard !== 'ok') return guard
+
+  // IndexNow のキーファイル（public/{KEY}.txt）。検索エンジンは送信したURLと同じホストの
+  // ルートに置いたキーを読みに来るため、biz / geek でもリライト・リダイレクトせず素通しする。
+  if (pathname === `/${INDEXNOW_KEY}.txt`) {
+    return NextResponse.next()
+  }
 
   // [LOCAL-ONLY 一時対応・コミットしないこと] localhost を biz.bytech.jp として扱いプレビュー
   if (hostname.startsWith('localhost') || hostname.startsWith('127.0.0.1')) {
@@ -117,6 +128,25 @@ export async function proxy(request: NextRequest) {
       return NextResponse.next()
     }
     let newPath = `/lp${pathname}`
+    if (newPath.endsWith('/')) {
+      newPath += 'index.html'
+    } else if (!/\.[a-z0-9]+$/i.test(newPath)) {
+      newPath += '/index.html'
+    }
+    return NextResponse.rewrite(new URL(newPath, request.url))
+  }
+
+  // ac は ac.bytech.jp（旧 WordPress の LP。2026-12 に移設）。lp と同じ LP を public/ac/* に持ち
+  // （GTM=KF62KMJQ・予約 source=GEN【AC】・AI HACK のクーポン帯/成果通知は外した）、全パスを /ac/* へリライト。
+  if (hostname === 'ac.bytech.jp') {
+    const normalizedPath = pathname.replace(/\/+$/, '') || '/'
+    if (normalizedPath === '/thanks' || normalizedPath === '/thnks') {
+      return NextResponse.rewrite(new URL('/ac/thanks/index.html', request.url))
+    }
+    if (pathname === '/ac' || pathname.startsWith('/ac/')) {
+      return NextResponse.next()
+    }
+    let newPath = `/ac${pathname}`
     if (newPath.endsWith('/')) {
       newPath += 'index.html'
     } else if (!/\.[a-z0-9]+$/i.test(newPath)) {
@@ -219,6 +249,10 @@ export async function proxy(request: NextRequest) {
     }
     if (pathname === '/llms.txt') {
       return NextResponse.rewrite(new URL('/geek-static/llms.txt', request.url))
+    }
+    // お知らせ記事のサイトマップ（microCMS から毎回組み立てる。固定ページは /sitemap.xml 側）
+    if (pathname === '/news/sitemap.xml') {
+      return NextResponse.rewrite(new URL('/geek-news/sitemap.xml', request.url))
     }
     if (normalizedPath === '/thanks') {
       return NextResponse.rewrite(new URL('/geek-static/thanks.html', request.url))

@@ -243,3 +243,17 @@ window.addEventListener('beforeunload',trackAbandon);document.addEventListener('
 document.addEventListener('DOMContentLoaded',function(){const cta=document.querySelector('.fixed-footer-cta');if(!cta)return;const showAfter=800;const hideBottom=80;const footer=document.querySelector('.site-footer')||document.querySelector('footer');const isNearBottom=()=>{const scrollBottom=window.scrollY+window.innerHeight;const docHeight=Math.max(document.body.scrollHeight,document.documentElement.scrollHeight);return(docHeight-scrollBottom)<=hideBottom;};const updateByScroll=()=>{if(cta.dataset.footerHidden==="1"){cta.classList.remove('is-visible');return;}
 if(isNearBottom()){cta.classList.remove('is-visible');return;}
 if(window.scrollY>showAfter)cta.classList.add('is-visible');else cta.classList.remove('is-visible');};updateByScroll();window.addEventListener('scroll',updateByScroll,{passive:true});window.addEventListener('resize',updateByScroll);if(footer&&'IntersectionObserver'in window){const observer=new IntersectionObserver((entries)=>{entries.forEach(entry=>{if(entry.isIntersecting){cta.classList.remove('is-visible');cta.dataset.footerHidden="1";}else{cta.dataset.footerHidden="0";updateByScroll();}});},{root:null,threshold:0.01});observer.observe(footer);}});
+
+/* キャンペーンバナーの配布期間を「当月1日〜当月末日」で描画する（bytech-ad と同じ）。
+   月初のデプロイを不要にするため、閲覧時のブラウザ時刻から組み立てる。 */
+(function () {
+  var els = document.querySelectorAll('[data-cp-period]');
+  if (!els.length) return;
+  var WD = ['日','月','火','水','木','金','土'];
+  var now = new Date();
+  var first = new Date(now.getFullYear(), now.getMonth(), 1);
+  var last  = new Date(now.getFullYear(), now.getMonth() + 1, 0);   // 翌月0日 = 当月末日
+  function f(d) { return (d.getMonth() + 1) + '.' + d.getDate() + '(' + WD[d.getDay()] + ')'; }
+  var text = f(first) + ' → ' + f(last);
+  for (var i = 0; i < els.length; i++) els[i].textContent = text;
+})();

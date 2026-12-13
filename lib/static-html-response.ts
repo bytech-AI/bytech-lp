@@ -1,5 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
+import { AI_REFERRAL_SCRIPT } from "./ai-referral";
 
 const isDev = process.env.NODE_ENV !== "production";
 
@@ -17,8 +18,12 @@ const FOOTER_PLACEHOLDER = "<!--SHARED_FOOTER-->";
 const CHROME_CSS_LINK = '<link rel="stylesheet" href="/_shared/site-chrome.css?v=20261121">';
 
 // 全ページ共通: 見出しウェイト統一 (h2=900 / h3=800)。<head> 末尾に一度だけ注入。
+// 旧WP(Elementor/lpb)ページはFVの見出しを h2→h1 に昇格（LLMO/SEO: h1不在の解消）したため、
+// 昇格した h1 にも元の h2 と同じ見た目（ウェイト・行間・clear）を当てて表示差分ゼロにする。
 const HEADING_WEIGHT_STYLE =
-  '<style id="bt-heading-weight">h2{font-weight:900!important}h3{font-weight:800!important}</style>';
+  '<style id="bt-heading-weight">h2,h1.elementor-heading-title,h1.lpb-heading-title{font-weight:900!important}h3{font-weight:800!important}' +
+  'h1.elementor-heading-title,h1.lpb-heading-title{clear:both}' +
+  '.elementor-widget-heading h1.elementor-heading-title,.lpb-widget-heading h1.lpb-heading-title{line-height:1.3em}</style>';
 
 function injectHeadingWeight(html: string) {
   if (html.includes("bt-heading-weight")) {
@@ -484,6 +489,21 @@ async function inlineBlockingCss(html: string, relativePath: string): Promise<st
   return html;
 }
 
+// AI（ChatGPT・Perplexity 等）経由の訪問の判定（lib/ai-referral.ts）。<head> 直後＝GTM より前に置き、
+// GTM が読み込まれた時点で ai_source が dataLayer に入っているようにする。全静的ページ共通。
+function injectAiReferral(html: string) {
+  if (html.includes('id="bt-ai-ref"')) {
+    return html;
+  }
+  const tag = `<script id="bt-ai-ref">${AI_REFERRAL_SCRIPT}</script>`;
+  const headTag = html.match(/<head[^>]*>/i);
+  if (!headTag) {
+    return `${tag}${html}`;
+  }
+  const idx = html.indexOf(headTag[0]) + headTag[0].length;
+  return html.slice(0, idx) + tag + html.slice(idx);
+}
+
 export async function staticHtmlResponse(relativePath: string) {
   const [html, chrome] = await Promise.all([readStaticHtml(relativePath), loadChrome()]);
   const out = await inlineBlockingCss(
@@ -507,5 +527,5 @@ export async function staticHtmlResponse(relativePath: string) {
     ),
     relativePath,
   );
-  return new Response(out, { headers });
+  return new Response(injectAiReferral(out), { headers });
 }

@@ -82,8 +82,8 @@ export default function PrivacyPolicyPage() {
 
         <h2>お問い合わせ窓口</h2>
         <div className="contact-info">
-          〒150-0021<br />
-          東京都渋谷区恵比寿西2丁目4番8号ウィンド恵比寿ビル8F<br />
+          〒108-0073<br />
+          東京都港区三田1丁目3-40-406<br />
           株式会社AI棒<br />
           担当部署：バイテック法人AI研修事業部<br />
           電子メール：support@bytech.jp

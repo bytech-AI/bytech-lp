@@ -527,6 +527,16 @@
 }
 .el-price__init p { margin: 0; font-family: "Futura", "Futura Medium", var(--font-jost), sans-serif; font-size: 28px; font-weight: 900; white-space: nowrap; }
 .el-price__init small { margin-left: 3px; font-family: inherit; font-size: 14px; }
+/* まとめ払い割引 */
+.el-price__prepay { margin-top: 10px; padding: 14px 20px 16px; border: 1px dashed rgba(255, 255, 255, .35); border-radius: 4px; }
+.el-price__prepay-h { margin: 0 0 8px; font-size: 13px; font-weight: 900; color: #ffd65c; }
+.el-price__prepay ul { margin: 0; padding: 0; list-style: none; }
+.el-price__prepay li { display: flex; align-items: center; gap: 10px; padding: 6px 0; font-size: 13px; font-weight: 700; }
+.el-price__prepay li + li { border-top: 1px solid rgba(255, 255, 255, .14); }
+.el-price__prepay li span { flex: 1; white-space: nowrap; }
+.el-price__prepay li b { font-family: "Futura", "Futura Medium", var(--font-jost), sans-serif; font-size: 20px; font-weight: 900; white-space: nowrap; }
+.el-price__prepay li b small { margin-left: 2px; font-size: 12px; }
+.el-price__prepay li em { flex: 0 0 auto; min-width: 7.5em; padding: 3px 8px; border-radius: 3px; background: #ffd65c; color: #0d2357; font-style: normal; font-size: 11px; font-weight: 900; text-align: center; white-space: nowrap; }
 .el-price__chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; padding: 0; list-style: none; }
 .el-price__chips li {
   position: relative; padding: 6px 12px 6px 28px; border-radius: 4px;
@@ -585,6 +595,10 @@
   .el-price__sim { font-size: 14px; padding-left: 20px; }
   .el-price__init { padding: 14px 16px; }
   .el-price__init p { font-size: 22px; white-space: nowrap; }
+  .el-price__prepay { padding: 12px 14px 14px; }
+  .el-price__prepay li { font-size: 12px; gap: 8px; }
+  .el-price__prepay li b { font-size: 17px; }
+  .el-price__prepay li em { min-width: 0; }
 }
 
 /* ステップアップ比較 */
