@@ -18,8 +18,12 @@ const FOOTER_PLACEHOLDER = "<!--SHARED_FOOTER-->";
 const CHROME_CSS_LINK = '<link rel="stylesheet" href="/_shared/site-chrome.css?v=20261121">';
 
 // 全ページ共通: 見出しウェイト統一 (h2=900 / h3=800)。<head> 末尾に一度だけ注入。
+// 旧WP(Elementor/lpb)ページはFVの見出しを h2→h1 に昇格（LLMO/SEO: h1不在の解消）したため、
+// 昇格した h1 にも元の h2 と同じ見た目（ウェイト・行間・clear）を当てて表示差分ゼロにする。
 const HEADING_WEIGHT_STYLE =
-  '<style id="bt-heading-weight">h2{font-weight:900!important}h3{font-weight:800!important}</style>';
+  '<style id="bt-heading-weight">h2,h1.elementor-heading-title,h1.lpb-heading-title{font-weight:900!important}h3{font-weight:800!important}' +
+  'h1.elementor-heading-title,h1.lpb-heading-title{clear:both}' +
+  '.elementor-widget-heading h1.elementor-heading-title,.lpb-widget-heading h1.lpb-heading-title{line-height:1.3em}</style>';
 
 function injectHeadingWeight(html: string) {
   if (html.includes("bt-heading-weight")) {
