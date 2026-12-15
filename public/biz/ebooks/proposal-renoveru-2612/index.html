@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<title>リノベる様 4ヶ月のAI業務自動化研修のご提案</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+@page{size:1280px 720px;margin:0}
+:root{
+  --navy:#1d3f7a;--navy-2:#2c5aa8;--navy-3:#e8eef8;--navy-4:#f4f7fc;
+  --ink:#1b2333;--sub:#566178;--mute:#8a93a6;--line:#dfe4ec;
+  --gold:#b07a12;--gold-bg:#fff6e0;--green:#13875a;--red:#c8323a;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:#cfd5de}
+body{font-family:"Noto Sans JP","Hiragino Sans",sans-serif;color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.slide{width:1280px;height:720px;background:#fff;position:relative;overflow:hidden;margin:20px auto;padding:44px 56px 56px;page-break-after:always;break-after:page}
+@media print{.slide{margin:0}html,body{background:#fff}}
+.eyebrow{font-size:14px;font-weight:700;color:var(--navy-2);display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.eyebrow::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--navy-2)}
+.eyebrow span{color:var(--mute);font-weight:500}
+h1{font-size:30px;font-weight:900;margin:0 0 22px;letter-spacing:.01em;line-height:1.35}
+h1 em{font-style:normal;color:var(--navy-2)}
+.foot{position:absolute;left:56px;bottom:20px;right:140px;font-size:11px;color:var(--mute)}
+.pno{position:absolute;right:0;bottom:0;width:96px;height:96px;border-radius:96px 0 0 0;background:var(--navy);color:#fff;font-weight:700;font-size:16px;display:flex;align-items:flex-end;justify-content:flex-end;padding:0 22px 20px 0}
+.card{border:1px solid var(--line);border-radius:8px;padding:18px 20px;background:#fff}
+.card.soft{background:var(--navy-4);border-color:#d6e0ef}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;color:#fff;background:var(--navy);padding:2px 9px;border-radius:3px;margin-right:8px;vertical-align:2px}
+.tag.g{background:#2f8a73}.tag.s{background:#6b7486}
+.lbl{font-size:12px;font-weight:700;color:var(--navy-2);margin-bottom:6px}
+.big{font-size:44px;font-weight:900;color:var(--navy);line-height:1}
+.big small{font-size:18px;margin-left:4px}
+.note{font-size:12px;color:var(--sub);line-height:1.7}
+.tbd{display:inline-block;background:var(--gold-bg);border:1.5px dashed var(--gold);color:var(--gold);font-weight:700;border-radius:5px;padding:2px 10px}
+.tbd::before{content:"確認中";font-size:10.5px;border:1px solid var(--gold);border-radius:99px;padding:0 6px;margin-right:6px;font-weight:500}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+p{margin:0}
+ul.dot{margin:0;padding:0;list-style:none}
+ul.dot li{position:relative;padding-left:14px;font-size:13.5px;line-height:1.7;margin-bottom:3px}
+ul.dot li::before{content:"";position:absolute;left:2px;top:.72em;width:5px;height:5px;border-radius:50%;background:var(--navy-2)}
+.month{border-top:4px solid var(--navy);background:var(--navy-4);border-radius:0 0 8px 8px;padding:14px 16px}
+.month .m{font-size:12px;font-weight:700;color:var(--navy-2)}
+.month h3{font-size:18px;margin:4px 0 6px}
+.month p{font-size:13px;line-height:1.7;color:var(--sub)}
+.month .out{margin-top:10px;padding-top:8px;border-top:1px dashed #c6d2e6;font-size:12px;color:var(--gold);font-weight:700}
+.month .out b{display:block;color:var(--ink);font-size:13.5px}
+table{border-collapse:collapse;width:100%}
+/* cover */
+.cover{background:linear-gradient(135deg,#17325f 0%,#1d3f7a 55%,#2c5aa8 100%);color:#fff;padding:60px 72px}
+.cover .kicker{font-size:16px;font-weight:700;opacity:.85}
+.cover .to{font-size:22px;font-weight:700;margin-top:28px}
+.cover .ttl{font-size:46px;font-weight:900;line-height:1.35;margin:14px 0 8px;letter-spacing:.01em}
+.cover .sub{font-size:20px;font-weight:500;opacity:.9}
+.cover .badge{display:inline-block;margin-top:18px;background:#fff;color:var(--navy);font-weight:700;font-size:15px;border-radius:99px;padding:6px 18px}
+.cover .goals{position:absolute;left:72px;right:72px;bottom:110px;display:grid;grid-template-columns:1fr 1fr 1.1fr;gap:16px}
+.cover .goals div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:8px;padding:14px 18px;font-size:15px;line-height:1.6}
+.cover .goals b{display:block;font-size:12px;opacity:.75;margin-bottom:4px;letter-spacing:.08em}
+/* 本文（見出し下〜フッター上）を上下中央に置き、下だけ余白が空かないようにする */
+.slide:not(.cover){display:flex;flex-direction:column}
+.slide:not(.cover)>.eyebrow,.slide:not(.cover)>h1,.slide:not(.cover)>.lead{flex:none}
+.sbody{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;justify-content:center}
+.sbody>*{flex:none}
+.cover .date{position:absolute;left:72px;bottom:44px;font-size:14px;opacity:.85}
+/* qa */
+.qa{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.qa .card{padding:14px 18px}
+.qa .q{font-size:13px;color:var(--sub);margin-bottom:6px}
+.qa .q b{color:var(--navy);margin-right:6px}
+.qa .a{font-size:17px;font-weight:900;line-height:1.5;margin-bottom:8px}
+.qa ul.dot li{font-size:12.5px;line-height:1.65}
+/* bars */
+.bar{display:grid;grid-template-columns:86px 1fr 44px;gap:10px;align-items:center;font-size:13px;margin-bottom:8px}
+.bar .t{height:14px;background:#edf1f7;border-radius:0 4px 4px 0}
+.bar .t i{display:block;height:100%;background:var(--navy-2);border-radius:0 4px 4px 0}
+.bar b{text-align:right}
+/* lv */
+.lv{display:flex;align-items:flex-end;gap:14px;height:170px;border-bottom:1px solid #c8d0dc;padding:0 10px}
+.lv div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:13px}
+.lv div i{display:block;width:46px;background:#b8c3d4;border-radius:4px 4px 0 0;margin-top:4px}
+.lv div.hi i{background:var(--navy-2)}
+.lvx{display:flex;gap:14px;padding:6px 10px 0;font-size:12px;color:var(--sub)}
+.lvx span{flex:1;text-align:center}
+.quote{border-left:3px solid var(--navy-2);padding:4px 0 4px 12px;font-size:13.5px;line-height:1.6;margin-bottom:10px}
+.quote small{display:block;color:var(--mute);font-size:11.5px}
+/* dept */
+.dept h2{font-size:20px;margin:0 0 2px}
+.dept .r{font-size:12.5px;color:var(--sub);margin-bottom:10px}
+.stack{display:flex;height:22px;border-radius:4px;overflow:hidden;margin:6px 0 4px}
+.stack i{display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-style:normal;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:12px;border:1px solid #c6d2e6;background:var(--navy-4);border-radius:99px;padding:2px 10px}
+.issue{margin-top:10px;background:var(--navy-3);border-radius:6px;padding:10px 12px;font-size:13px;line-height:1.6;font-weight:700}
+/* curriculum table */
+table.cur th,table.cur td{border-bottom:1px solid var(--line);padding:7px 10px;font-size:12.5px;line-height:1.55;text-align:left;vertical-align:middle}
+table.cur thead th{background:var(--navy);color:#fff;font-size:12px}
+table.cur td.no{font-weight:900;color:var(--navy-2);font-size:15px;width:44px;text-align:center;white-space:nowrap}
+table.cur td.ch{font-weight:700;width:330px}
+table.cur td.ch small{color:var(--mute);font-weight:500;margin-left:6px;white-space:nowrap;display:inline-block}
+table.cur td.mo{white-space:nowrap;text-align:center;width:80px}
+.hot{display:inline-block;font-size:10.5px;color:#fff;background:#d0663a;border-radius:3px;padding:0 6px;margin-left:6px}
+/* roadmap */
+.flow{display:grid;grid-template-columns:120px repeat(5,1fr);gap:4px;margin-bottom:8px}
+.flow .h{font-size:12px;font-weight:700;color:var(--sub);display:flex;align-items:center}
+.flow .f{background:var(--navy);color:#fff;padding:7px 18px 7px 12px;font-size:13px;font-weight:700;clip-path:polygon(0 0,92% 0,100% 50%,92% 100%,0 100%,6% 50%);line-height:1.35}
+.flow .f small{display:block;font-weight:400;font-size:10.5px;opacity:.85}
+table.rm{table-layout:fixed}
+table.rm th,table.rm td{border:1px solid var(--line);padding:7px 10px;font-size:12px;line-height:1.55;vertical-align:top;text-align:left}
+table.rm th.rh{width:120px;background:var(--navy-4);font-size:12.5px;vertical-align:middle}
+table.rm thead th{background:var(--navy);color:#fff;font-size:14px;padding:8px 10px}
+table.rm thead th small{display:block;font-size:11px;font-weight:500;opacity:.85}
+table.rm td.out{background:var(--navy-4);font-weight:700;color:var(--navy);font-size:12.5px}
+table.rm ul.dot li{font-size:12px;line-height:1.55;margin-bottom:2px}
+/* schedule */
+table.sc{table-layout:fixed}
+table.sc th,table.sc td{border:1px solid var(--line);padding:5px 6px;font-size:11.5px;line-height:1.45;text-align:center;vertical-align:middle}
+table.sc th.rh{width:118px;text-align:left;background:var(--navy-4);font-size:12px}
+table.sc th.rh small{display:block;font-weight:400;color:var(--mute);font-size:10.5px}
+table.sc thead th{background:var(--navy);color:#fff}
+table.sc .w{background:#eef2f8;color:var(--sub);font-size:11px}
+table.sc td.v{background:#e7eefb;color:var(--navy);font-weight:700}
+table.sc td.mt b{display:inline-block;width:20px;height:20px;line-height:20px;border-radius:50%;background:var(--navy);color:#fff;font-size:11px;margin-bottom:2px}
+table.sc td.o{background:var(--gold-bg);color:var(--gold);font-weight:700}
+.after{margin-top:10px;display:grid;grid-template-columns:90px 1fr;gap:12px;align-items:center;background:var(--navy);color:#fff;border-radius:8px;padding:10px 16px;font-size:14px;font-weight:700}
+.after span{font-size:12px;opacity:.8}
+/* compare */
+table.cmp th,table.cmp td{border-bottom:1px solid var(--line);padding:11px 14px;font-size:13.5px;line-height:1.6;text-align:left;vertical-align:middle}
+table.cmp th.rh{width:120px;background:var(--navy-4)}
+table.cmp thead th{font-size:14px}
+table.cmp thead th.us{background:var(--navy);color:#fff}
+table.cmp td.us{background:var(--navy-3);font-weight:700}
+.x{color:var(--red);font-weight:900;margin-right:6px}.ok{color:var(--green);font-weight:900;margin-right:6px}
+/* timeline */
+.tl{display:grid;grid-template-columns:repeat(6,1fr);position:relative;margin:8px 0 18px}
+.tl::before{content:"";position:absolute;left:8%;right:8%;top:17px;height:6px;background:var(--navy-2);border-radius:3px}
+.tl div{text-align:center;position:relative}
+.tl i{display:block;width:40px;height:40px;margin:0 auto 8px;border-radius:50%;background:#fff;border:6px solid var(--navy-2)}
+.tl div.key i{border-color:var(--red)}
+.tl b{display:block;font-size:17px}
+.tl span{font-size:12.5px;color:var(--sub);line-height:1.5;display:block}
+.tl div.key b{color:var(--red)}
+.rule{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start;margin-bottom:10px}
+.rule .n{width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:14px}
+.rule b{font-size:14px}
+.rule p{font-size:12.5px;color:var(--sub);line-height:1.6}
+/* price */
+table.pr th,table.pr td{border:1px solid var(--line);padding:12px 16px;font-size:14.5px;text-align:center}
+table.pr thead th{background:var(--navy);color:#fff}
+table.pr thead th.alt{background:#6b7486}
+table.pr th.rh{background:var(--navy-4);text-align:left;width:220px}
+table.pr td.em{font-weight:900;color:var(--navy);font-size:17px}
+.incl li{font-size:13.5px;line-height:1.6;margin-bottom:8px;list-style:none;padding-left:22px;position:relative}
+.incl li::before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:900}
+.incl li small{display:block;color:var(--sub);font-size:12px}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.steps div{border-top:4px solid var(--navy);background:var(--navy-4);padding:12px 14px;border-radius:0 0 8px 8px}
+.steps .s{font-size:12px;font-weight:700;color:var(--navy-2)}
+.steps b{display:block;font-size:16px;margin:4px 0 6px}
+.steps p{font-size:12.5px;line-height:1.65;color:var(--sub)}
+.steps .when{display:inline-block;margin-top:8px;font-size:12px;font-weight:700;color:var(--red)}
+/* additions */
+table.cur td.ch{width:300px}
+.mhead td{background:var(--navy-3);font-weight:700;color:var(--navy);font-size:12px;padding:5px 10px}
+table.use th,table.use td{border-bottom:1px solid var(--line);padding:11px 12px;font-size:13.5px;line-height:1.55;text-align:left;vertical-align:middle}
+table.use thead th{background:var(--navy);color:#fff;font-size:12.5px}
+table.use td.biz{font-weight:700;width:300px}
+table.use td.biz small{display:block;font-weight:400;color:var(--mute);font-size:11.5px}
+table.use td.dp{width:70px;text-align:center}
+.dp span{font-size:11px;font-weight:700;color:#fff;border-radius:3px;padding:1px 7px}
+.dp .e{background:var(--navy-2)}.dp .d{background:#2f8a73}
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.why .card h3{font-size:18px;margin:6px 0 8px}
+.why .card p{font-size:13.5px;line-height:1.7;color:var(--sub)}
+.tool{display:inline-block;font-weight:900;font-size:15px;border-radius:4px;padding:2px 10px;color:#fff}
+.tool.gm{background:#2c5aa8}.tool.cg{background:#13875a}
+</style>
+
+<style id="ebook-embed-overrides">
+  body { padding: 0 !important; background: #e9edf3 !important; }
+  .note { display: none !important; }
+  .deck { gap: 16px !important; }
+  .slide-shell { width: 1280px !important; }
+  .slide-shell figcaption { display: none !important; }
+  .slide-shell .clip { height: 720px !important; border-radius: 0 !important; box-shadow: none !important; }
+  .slide { transform: none !important; border: none !important; border-radius: 0 !important; }
+</style>
+</head>
+<body>
+
+<!-- 1 表紙 -->
+<section class="slide cover" style="display:flex;flex-direction:column;justify-content:center;padding:60px 96px 90px">
+  <div class="to" style="margin-top:0;font-size:22px">リノベる株式会社 御中</div>
+  <div class="ttl" style="font-size:54px;margin:18px 0 30px">4ヶ月のAI業務自動化研修のご提案</div>
+  <div style="border-left:4px solid rgba(255,255,255,.6);padding:4px 0 4px 22px">
+    <div class="sub" style="font-size:22px;line-height:1.8;font-weight:700">営業向け：Geminiコース／ChatGPTコース<br>設計向け：Geminiコース／ChatGPTコース</div>
+    <div style="font-size:16px;opacity:.8;margin-top:6px">（いずれかのコースを、受講者に合わせてご選択）</div>
+  </div>
+  <div><span class="badge" style="margin-top:34px">2027年4月開始・人材開発支援助成金（事業展開等リスキリング支援コース）に対応</span></div>
+  <div class="date" style="left:96px">2026年12月　｜　バイテック法人AI研修（株式会社AI棒）</div>
+</section>
+
+<!-- 2 要点 -->
+<section class="slide">
+  <div class="eyebrow">ご提案の要点<span>｜この1枚でご判断いただけるように</span></div>
+  <h1>貴社でお使いの<em>Gemini・ChatGPT</em>で、業務の自動化までを4ヶ月で身につけます。</h1>
+  <div class="sbody">
+  <div class="grid3" style="grid-template-columns:1.2fr 1fr .9fr">
+    <div class="card">
+      <div class="lbl">ご提案内容</div>
+      <p style="font-size:14.5px;line-height:1.55;margin-bottom:8px"><span class="tag">プラン</span><b>AI業務自動化研修</b><br><span class="note" style="margin-left:62px">4ヶ月・動画＋個人面談（月2回・全8回）</span></p>
+      <p style="font-size:14.5px;line-height:1.55;margin-bottom:8px"><span class="tag g">コース</span><b>4つのコースから選択</b><br><span class="note" style="margin-left:62px">営業・設計 × Gemini・ChatGPT（受講者ごと・P4）</span></p>
+      <p style="font-size:14.5px;line-height:1.55"><span class="tag s">受講者</span><b>営業部門・設計部門の部課長</b><br><span class="note" style="margin-left:62px">面談では担当業務を題材に演習と添削を行います</span></p>
+    </div>
+    <div class="card">
+      <div class="lbl">開始時期と助成金</div>
+      <ul class="dot">
+        <li><b>2027年4月開始</b>（部門ごとに開始時期を分けることもできます）</li>
+        <li>人材開発支援助成金（事業展開等リスキリング支援コース）の対象として組んでいます</li>
+        <li>計画届・支給申請は貴社の労務部門でご対応。研修機関側の書類は弊社がご用意します</li>
+      </ul>
+    </div>
+    <div class="card soft">
+      <div class="lbl">ご費用</div>
+      <p style="margin:4px 0 2px"><span class="big">30<small>万円</small></span><span class="note">／1名（税抜）<br>税込33万円</span></p>
+      <p class="note" style="margin-top:8px">7名の場合：お支払い 231万円（税込）<br>助成金の受給（上限）：105万円<br><b style="color:var(--navy)">実質のご負担：126万円</b></p>
+      <p class="note" style="font-size:11px;margin-top:6px">受給額は中小企業の場合の上限。詳細はP8</p>
+    </div>
+  </div>
+  <div class="grid4" style="margin-top:16px">
+    <div class="month"><div class="m">1ヶ月目</div><h3>使い始める</h3><p>基本の使い方を学び、担当業務のうちAIに任せられる作業を洗い出す</p><div class="out">課題<b>担当業務の棚卸しシート</b></div></div>
+    <div class="month"><div class="m">2ヶ月目</div><h3>型をつくる</h3><p>調査・資料づくりを効率化し、担当業務用のアシスタントを作る</p><div class="out">課題<b>業務アシスタントの試作</b></div></div>
+    <div class="month"><div class="m">3ヶ月目</div><h3>つなげる</h3><p>社内資料の読み込みやツール連携で、繰り返し作業を自動化する</p><div class="out">課題<b>自動化の手順書（演習）</b></div></div>
+    <div class="month"><div class="m">4ヶ月目</div><h3>部門に広げる</h3><p>部門で使う際の注意点を押さえ、活用の進め方をまとめる</p><div class="out">課題<b>部門での活用の進め方</b></div></div>
+  </div>
+  </div>
+  <div class="foot">© 株式会社AI棒　｜　各月の「課題」は研修の演習として作成するものです。</div>
+  <div class="pno">2</div>
+</section>
+
+<!-- 3 なぜGemini・ChatGPTか -->
+<section class="slide">
+  <div class="eyebrow">ツールの選び方</div>
+  <h1>新しいツールは入れず、<em>貴社で使っているGemini・ChatGPT</em>で学びます。</h1>
+  <div class="sbody">
+  <div class="why">
+    <div class="card">
+      <span class="tool gm">Gemini</span>
+      <h3>会社で契約済み・社内データと同じ環境</h3>
+      <p>Google Workspaceの法人契約で、すでに社内で使える環境があります。Gmail・ドライブ・スプレッドシート・Meetの中でそのまま使えるため、普段の業務環境を変えずに自動化まで進められます。</p>
+    </div>
+    <div class="card">
+      <span class="tool cg">ChatGPT</span>
+      <h3>すでに多くの社員が使っている</h3>
+      <p>稟議を通して有料版を使われている方が多いツールです。日々の使い方を土台に、自分専用のアシスタント（GPTs）や、他のツールとの連携による自動化まで広げます。</p>
+    </div>
+    <div class="card soft">
+      <span class="tool" style="background:var(--navy)">選び方</span>
+      <h3>受講者ごとに、使い慣れた方を</h3>
+      <p>研修で学んだことを研修後もそのまま使えるよう、受講者ご本人が普段の業務で使うツールに合わせてお選びください。<br>部門と合わせて、<b style="color:var(--ink)">①〜④の4つのコース</b>から1つを選んでいただきます（P4）。</p>
+    </div>
+  </div>
+  <div class="card" style="margin-top:18px;display:grid;grid-template-columns:160px 1fr;gap:16px;align-items:center">
+    <b style="color:var(--navy)">どちらを選んでも</b>
+    <p style="font-size:14px;line-height:1.7">プラン・期間・面談の回数・料金は同じです。新たなツールの契約は不要で、研修後もそのまま同じ環境で使い続けられます。</p>
+  </div>
+  </div>
+  <div class="foot">© 株式会社AI棒　｜　ツールの契約状況は8月のお打ち合わせで伺った内容にもとづきます。</div>
+  <div class="pno">3</div>
+</section>
+
+<!-- 4 プランとコース -->
+<section class="slide">
+  <div class="eyebrow">ご提案内容<span>｜AI業務自動化研修（4ヶ月）</span></div>
+  <h1 style="margin-bottom:14px"><em>4つのコース</em>から、受講者ごとに1つをお選びいただきます。</h1>
+  <div class="sbody">
+  <div style="display:grid;grid-template-columns:110px 1fr 1fr;gap:12px;align-items:stretch">
+    <div></div>
+    <div style="text-align:center"><span class="tool gm">Gemini研修</span><div class="note">全13章・67レッスン</div></div>
+    <div style="text-align:center"><span class="tool cg">ChatGPT研修</span><div class="note">全8章・45レッスン</div></div>
+    <div style="display:flex;align-items:center;justify-content:center;background:var(--navy);color:#fff;border-radius:8px;font-weight:900;font-size:18px">営業向け</div>
+      <div class="card" style="padding:14px 18px">
+        <p style="margin-bottom:6px"><span style="font-size:22px;font-weight:900;color:var(--navy);margin-right:8px">①</span><b style="font-size:18px">営業 × Gemini</b></p>
+        <p style="margin-bottom:6px"><span class="tool gm" style="font-size:12px;padding:1px 8px">Gemini</span><span class="note" style="margin-left:8px">視聴 約5時間＋面談8時間</span></p>
+        <p style="font-size:13px;line-height:1.65;color:var(--sub)">Gmail・スプレッドシート・NotebookLMで、追客メール、商談データの集計、物件資料の確認を効率化・自動化</p>
+      </div>
+      <div class="card" style="padding:14px 18px">
+        <p style="margin-bottom:6px"><span style="font-size:22px;font-weight:900;color:var(--navy);margin-right:8px">②</span><b style="font-size:18px">営業 × ChatGPT</b></p>
+        <p style="margin-bottom:6px"><span class="tool cg" style="font-size:12px;padding:1px 8px">ChatGPT</span><span class="note" style="margin-left:8px">視聴 約6時間＋面談8時間</span></p>
+        <p style="font-size:13px;line-height:1.65;color:var(--sub)">GPTs・Zapier連携で、物件精査の確認、商談データの集計、追客の流れを効率化・自動化</p>
+      </div>
+    <div style="display:flex;align-items:center;justify-content:center;background:#2f8a73;color:#fff;border-radius:8px;font-weight:900;font-size:18px">設計向け</div>
+      <div class="card" style="padding:14px 18px">
+        <p style="margin-bottom:6px"><span style="font-size:22px;font-weight:900;color:var(--navy);margin-right:8px">③</span><b style="font-size:18px">設計 × Gemini</b></p>
+        <p style="margin-bottom:6px"><span class="tool gm" style="font-size:12px;padding:1px 8px">Gemini</span><span class="note" style="margin-left:8px">視聴 約5時間＋面談8時間</span></p>
+        <p style="font-size:13px;line-height:1.65;color:var(--sub)">NotebookLM・Meet・スプレッドシートで、図面・仕様書の確認、議事録、見積チェックを効率化・自動化</p>
+      </div>
+      <div class="card" style="padding:14px 18px">
+        <p style="margin-bottom:6px"><span style="font-size:22px;font-weight:900;color:var(--navy);margin-right:8px">④</span><b style="font-size:18px">設計 × ChatGPT</b></p>
+        <p style="margin-bottom:6px"><span class="tool cg" style="font-size:12px;padding:1px 8px">ChatGPT</span><span class="note" style="margin-left:8px">視聴 約6時間＋面談8時間</span></p>
+        <p style="font-size:13px;line-height:1.65;color:var(--sub)">GPTs・データ分析・ツール連携で、見積の差異チェックや質疑の回答案づくりを効率化・自動化</p>
+      </div>
+  </div>
+  <div class="card soft" style="margin-top:14px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:12px 18px">
+    <div><div class="note">期間</div><b>4ヶ月</b></div>
+    <div><div class="note">実施方法</div><b>動画＋個人面談（月2回・全8回）</b></div>
+    <div><div class="note">訓練時間</div><b>10時間以上</b></div>
+    <div><div class="note">4コース共通</div><b>期間・面談回数・料金は同じ</b></div>
+  </div>
+  <p class="note" style="margin-top:8px">動画は勤務時間内に視聴、面談は会議室など通常の業務場所を離れて受講。面談では教材に沿った演習と課題の添削・質疑を行い、題材は受講者の担当業務から選びます。<br>研修の目的：営業部門・設計部門のDX化を進めるため、生成AIを使った業務の効率化と自動化の技能を身につけること。</p>
+  </div>
+  <div class="foot">© 株式会社AI棒　｜　訓練時間＝動画の標準学習時間＋面談の実施時間。コースの構成は2026年12月時点のものです。</div>
+  <div class="pno">4</div>
+</section>
+
+<!-- 5 カリキュラム Gemini -->
+<section class="slide">
+  <div class="eyebrow">カリキュラム｜Gemini研修<span>（全13章・67レッスン／視聴 約5時間）</span></div>
+  <h1 style="margin-bottom:4px;font-size:34px">Gemini研修</h1>
+  <p class="lead" style="font-size:16px;font-weight:700;color:var(--sub);margin-bottom:12px">Google Workspaceの業務から、社内資料の活用・自動化まで。</p>
+  <div class="sbody">
+  <table class="cur">
+    <thead><tr><th>No.</th><th>チャプター</th><th>主な内容</th><th>実施月</th></tr></thead>
+    <tbody>
+      <tr><td class="no" style="font-size:12px">01-02</td><td class="ch">イントロダクション／Geminiの基本と導入準備<small>5レッスン</small></td><td>ChatGPTとの違い／基本操作／Workspace版の比較／業務特化AI「Gems」のカスタマイズ</td><td class="mo">1ヶ月目</td></tr>
+      <tr><td class="no">03</td><td class="ch">Gemini for Google Workspace 実践活用<span class="hot">重点</span><small>14レッスン</small></td><td>Gmailの要約・返信／<b>日程調整とタスク管理の自動化</b>／ドライブ横断検索／スプレッドシートのデータ分析とAI関数／<b>Meet議事録の自動作成</b></td><td class="mo">1ヶ月目</td></tr>
+      <tr><td class="no">04</td><td class="ch">Deep ResearchとCanvas活用<small>7レッスン</small></td><td>Deep Researchによる調査・分析／Canvasで調査から資料作成へ／インフォグラフィック・画像・動画の生成</td><td class="mo">2ヶ月目</td></tr>
+      <tr><td class="no">05</td><td class="ch">Canvas応用とプロンプト活用<span class="hot">重点</span><small>7レッスン</small></td><td>スライド作成と磨き上げ／Google Sites連携／<b>Gem・Webアプリによるスライド自動生成</b>／自社デザインへの最適化</td><td class="mo">2ヶ月目</td></tr>
+      <tr><td class="no">06</td><td class="ch">AIリテラシーと倫理・リスク対策<small>3レッスン</small></td><td>情報漏洩・ハルシネーション・著作権への対策／AI時代のガバナンス</td><td class="mo">2ヶ月目</td></tr>
+      <tr><td class="no">07</td><td class="ch">NotebookLMで社内資料を対話活用<small>3レッスン</small></td><td>NotebookLMと汎用AIの違い／完成形デモ／最初のノートブック作成</td><td class="mo">3ヶ月目</td></tr>
+      <tr><td class="no">08</td><td class="ch">ソース登録とAIとの対話術<small>5レッスン</small></td><td>対応ファイルと上限／実践アップロード／Webからのソース収集／引用付きの質問</td><td class="mo">3ヶ月目</td></tr>
+      <tr><td class="no">09</td><td class="ch">自動生成ビューで資料を多角分析<small>10レッスン</small></td><td>音声・動画解説／マインドマップ／概要説明資料・学習ガイドの自動生成</td><td class="mo">3ヶ月目</td></tr>
+      <tr><td class="no">10</td><td class="ch">応用テクニックでAIを賢く使う<small>5レッスン</small></td><td>回答精度を高める対話／壁打ち／競合分析レポート／引用を使ったファクトチェック</td><td class="mo">4ヶ月目</td></tr>
+      <tr><td class="no">11</td><td class="ch">組織での共有と現場での実践活用<span class="hot">重点</span><small>6レッスン</small></td><td>ノートブックの共有／組織で使う際の注意点／議事録・レポート分析／<b>取扱説明書・社内規定から専用サポートAIを構築</b></td><td class="mo">4ヶ月目</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="foot">© 株式会社AI棒　｜　主な章を抜粋して掲載しています。各章の実施月は、事前ヒアリングをもとに研修開始前に確定します。視聴時間は目安です。</div>
+  <div class="pno">5</div>
+</section>
+
+<!-- 6 カリキュラム ChatGPT -->
+<section class="slide">
+  <div class="eyebrow">カリキュラム｜ChatGPT研修<span>（全8章・45レッスン／視聴 約6時間）</span></div>
+  <h1 style="margin-bottom:4px;font-size:34px">ChatGPT研修</h1>
+  <p class="lead" style="font-size:16px;font-weight:700;color:var(--sub);margin-bottom:12px">日々の使い方から、専用アシスタント・ツール連携による自動化まで。</p>
+  <div class="sbody">
+  <table class="cur">
+    <thead><tr><th>No.</th><th>チャプター</th><th>主な内容</th><th>実施月</th></tr></thead>
+    <tbody>
+      <tr><td class="no">01</td><td class="ch">生成AIの基礎とChatGPTの進化<small>1レッスン</small></td><td>コース全体像とユニット概要</td><td class="mo">1ヶ月目</td></tr>
+      <tr><td class="no">02</td><td class="ch">無料版で使いこなす最新機能の活用<small>2レッスン</small></td><td>登録と基本操作／最新アップデートとChatGPTの全体像</td><td class="mo">1ヶ月目</td></tr>
+      <tr><td class="no">03</td><td class="ch">設定・アプリ・音声を活かした業務活用<small>4レッスン</small></td><td>初期設定／推論機能による思考支援／ディープリサーチによる情報収集／画像生成の実務活用</td><td class="mo">1ヶ月目</td></tr>
+      <tr><td class="no">04</td><td class="ch">有料版で広げるChatGPT活用の幅<small>2レッスン</small></td><td>データ学習とチャット履歴の管理／音声入力の活用</td><td class="mo">1ヶ月目</td></tr>
+      <tr><td class="no">05</td><td class="ch">実践応用術①：高度機能とGPTs構築<span class="hot">重点</span><small>4レッスン</small></td><td>モデル選択と高度な推論／<b>GPTsによる自社専用アシスタント構築</b>／AIエージェント・連携機能の活用</td><td class="mo">2ヶ月目</td></tr>
+      <tr><td class="no">06</td><td class="ch">実践応用術②：プロンプトとツール連携<span class="hot">重点</span><small>2レッスン</small></td><td>プロンプトエンジニアリングの要点／<b>他のAIツールとの連携による業務自動化</b></td><td class="mo">2ヶ月目</td></tr>
+      <tr><td class="no">07</td><td class="ch">成果を高めるプロンプト活用術<small>10レッスン</small></td><td>回答精度を高める指示／論点を網羅する指示法／出力の自己評価／仮説と反証で精度を高める思考法</td><td class="mo">3ヶ月目</td></tr>
+      <tr><td class="no">08</td><td class="ch">業務別ChatGPT実践活用事例<span class="hot">重点</span><small>20レッスン</small></td><td>PDF読解と資料化／ビジネスデータ分析／<b>GPTsによる業務標準化</b>／<b>Zapier連携による業務フロー構築</b>／<b>外部ツール連携（MCP）の設定と活用</b></td><td class="mo">3〜4ヶ月目</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="foot">© 株式会社AI棒　｜　各章の実施月は、事前ヒアリングをもとに研修開始前に確定します。視聴時間は目安です。</div>
+  <div class="pno">6</div>
+</section>
+
+<!-- 7 面談の題材 -->
+<section class="slide">
+  <div class="eyebrow">個人面談の進め方<span>｜全8回・月2回</span></div>
+  <h1 style="margin-bottom:12px">面談にて、営業・設計の<em>担当業務を題材に</em>演習と添削を行います。</h1>
+  <div class="sbody">
+  <table class="use">
+    <thead><tr><th>回</th><th>テーマ</th><th><span class="dp"><span class="e">営業</span></span>　営業向け（①②）の題材（例）</th><th><span class="dp"><span class="d">設計</span></span>　設計向け（③④）の題材（例）</th></tr></thead>
+    <tbody>
+      <tr><td style="width:96px;white-space:nowrap"><b style="font-size:14px;color:var(--navy)">第1回</b> <span style="font-size:11px;color:var(--mute)">1ヶ月目</span></td><td class="biz" style="width:210px">担当業務の棚卸し</td><td>反響対応から請負契約までの業務を洗い出し、AIに任せられる作業を特定する</td><td>設計から施工・品質管理までの業務を洗い出し、AIに任せられる作業を特定する</td></tr>
+      <tr><td style="width:96px;white-space:nowrap"><b style="font-size:14px;color:var(--navy)">第2回</b> <span style="font-size:11px;color:var(--mute)">1ヶ月目</span></td><td class="biz" style="width:210px">日常業務での基本の使い方</td><td>追客メール・問い合わせへの返信、予約調整の連絡文の下書き</td><td>お客様・工事パートナーとの打ち合わせ内容の議事録化と確認事項の整理</td></tr>
+      <tr><td style="width:96px;white-space:nowrap"><b style="font-size:14px;color:var(--navy)">第3回</b> <span style="font-size:11px;color:var(--mute)">2ヶ月目</span></td><td class="biz" style="width:210px">調査と資料づくり</td><td>エリア・物件相場の調査と、お客様向け提案資料の骨子づくり</td><td>仕様・工法・建材の調査と、お客様向け説明資料の骨子づくり</td></tr>
+      <tr><td style="width:96px;white-space:nowrap"><b style="font-size:14px;color:var(--navy)">第4回</b> <span style="font-size:11px;color:var(--mute)">2ヶ月目</span></td><td class="biz" style="width:210px">担当業務用アシスタントの作成</td><td>物件精査で確認すべき点を返すアシスタントを作る</td><td>社内基準・仕様にもとづいて質疑の回答案を返すアシスタントを作る</td></tr>
+      <tr><td style="width:96px;white-space:nowrap"><b style="font-size:14px;color:var(--navy)">第5回</b> <span style="font-size:11px;color:var(--mute)">3ヶ月目</span></td><td class="biz" style="width:210px">社内資料の読み込みと活用</td><td>管理規約・竣工図などを読み込ませ、確認点を引用付きで抜き出す</td><td>図面・仕様書・見積を読み込ませ、確認事項を洗い出す</td></tr>
+      <tr><td style="width:96px;white-space:nowrap"><b style="font-size:14px;color:var(--navy)">第6回</b> <span style="font-size:11px;color:var(--mute)">3ヶ月目</span></td><td class="biz" style="width:210px">データ処理とツール連携による自動化</td><td>商談データの集計を週次で自動化する手順を組む</td><td>提出見積と標準金額の差異チェックを自動化する手順を組む</td></tr>
+      <tr><td style="width:96px;white-space:nowrap"><b style="font-size:14px;color:var(--navy)">第7回</b> <span style="font-size:11px;color:var(--mute)">4ヶ月目</span></td><td class="biz" style="width:210px">情報の扱いとAIの出力の確認</td><td>顧客情報・物件情報の扱い方と、提案前に人が確認する点</td><td>図面・見積データの扱い方と、提出前に人が確認する点</td></tr>
+      <tr><td style="width:96px;white-space:nowrap"><b style="font-size:14px;color:var(--navy)">第8回</b> <span style="font-size:11px;color:var(--mute)">4ヶ月目</span></td><td class="biz" style="width:210px">部門での活用の進め方</td><td>課で使う手順と注意点を、活用の進め方としてまとめる</td><td>課・工事パートナーとのやり取りで使う手順と注意点をまとめる</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="foot">© 株式会社AI棒　｜　題材は例です。事前ヒアリングで受講者ご本人の担当業務を確認し、研修開始前に確定します。演習は研修の課題として行い、実際の業務の成果物は作成しません。</div>
+  <div class="pno">7</div>
+</section>
+
+<!-- 8 費用と次のステップ -->
+<section class="slide">
+  <div class="eyebrow">ご費用と次のステップ</div>
+  <h1>ご予算250万円（税込）で、<em>7名</em>まで受講いただけます。</h1>
+  <div class="sbody">
+  <div class="grid2" style="grid-template-columns:1.25fr 1fr;gap:22px">
+    <div>
+      <table class="pr">
+        <thead><tr><th class="rh" style="background:#fff;border:0"></th><th>5名の場合</th><th>7名の場合</th></tr></thead>
+        <tbody>
+          <tr><th class="rh">1名あたり</th><td colspan="2">30万円（税抜）／33万円（税込）</td></tr>
+          <tr><th class="rh">お支払い総額（税込）</th><td>165万円</td><td class="em">231万円</td></tr>
+          <tr><th class="rh">受給額（1名あたり上限）</th><td colspan="2" class="em" style="background:var(--gold-bg);color:var(--gold)">15万円／1名<span class="note" style="font-weight:500;margin-left:8px">（中小企業の場合）</span></td></tr>
+          <tr><th class="rh">受給額（合計・上限）</th><td>75万円<span class="note">（15万円×5名）</span></td><td>105万円<span class="note">（15万円×7名）</span></td></tr>
+          <tr><th class="rh">実質のご負担</th><td>90万円</td><td class="em">126万円</td></tr>
+        </tbody>
+      </table>
+      <p class="note" style="margin-top:10px">受給額は1名あたり上限15万円（中小企業で、動画と面談を組み合わせた研修の場合）。中小企業に当たるかは、資本金または常時雇用する労働者数で判断されます。<br>助成金の受給の有無にかかわらず、研修の内容と料金は同じです。不支給となった場合も、料金の変更・返金はございません。</p>
+    </div>
+    <div class="card">
+      <div class="lbl">料金に含まれるもの</div>
+      <ul class="incl" style="padding:0;margin:8px 0 0">
+        <li>動画教材（Gemini研修またはChatGPT研修）<small>期間中はいつでも見直せます</small></li>
+        <li>個人面談 月2回（全8回）<small>講師と1対1で、演習と課題の添削・質疑</small></li>
+        <li>事前ヒアリングとカリキュラムの確定<small>担当業務と演習の題材を確認します</small></li>
+        <li>助成金の申請に必要な研修機関側の書類<small>カリキュラム・受講記録など</small></li>
+      </ul>
+    </div>
+  </div>
+  <div class="card soft" style="margin-top:16px">
+    <div class="lbl">次のステップ｜ご検討にあたって、お知らせいただきたいこと</div>
+    <div class="grid3" style="gap:14px;margin-top:6px">
+      <div class="rule" style="margin:0"><span class="n">1</span><div><b>受講される方の人数と、部署・役職</b></div></div>
+      <div class="rule" style="margin:0"><span class="n">2</span><div><b>受講者ごとのコース</b><p>①〜④のどれにするか（P4）</p></div></div>
+      <div class="rule" style="margin:0"><span class="n">3</span><div><b>営業・設計の開始時期</b><p>同時に始めるか、部門ごとに分けるか</p></div></div>
+    </div>
+  </div>
+  </div>
+  <div class="foot">© 株式会社AI棒　｜　実質のご負担＝お支払い総額（税込）−助成金の受給額。お申し込み（〜1月）→ 事前ヒアリング・カリキュラム確定（〜2月中旬）→ 計画届の提出（〜3月初め）→ 研修開始（4月〜）</div>
+  <div class="pno">8</div>
+</section>
+
+<!-- 9 助成金 -->
+<section class="slide">
+  <div class="eyebrow">助成金の活用について<span>｜人材開発支援助成金（事業展開等リスキリング支援コース）</span></div>
+  <h1>4月に始めるなら、<em>計画届は3月初めまで</em>に提出します。</h1>
+  <div class="sbody">
+  <div class="tl">
+    <div><i></i><b>12月</b><span>ご提案・<br>受講者のご検討</span></div>
+    <div><i></i><b>2月中旬</b><span>事前ヒアリング・<br>カリキュラム確定</span></div>
+    <div class="key"><i></i><b>3月初め</b><span>計画届の提出<br>（期限 3月31日）</span></div>
+    <div><i></i><b>4月</b><span>研修開始</span></div>
+    <div><i></i><b>7月末</b><span>研修修了</span></div>
+    <div><i></i><b>9月末</b><span>支給申請<br>（修了から2ヶ月以内）</span></div>
+  </div>
+  <div class="grid2" style="gap:20px">
+    <div class="card">
+      <div class="lbl">お手続き</div>
+      <ul class="dot">
+        <li><b>申請の区分：</b>DX化（生成AIで営業部門・設計部門の業務を変えるための研修として申請します）</li>
+        <li><b>計画届の単位：</b>①〜④のうち、選ばれたコースごとに1本作成します（最大4本）。例：「営業部門の業務自動化訓練（Gemini）」</li>
+        <li><b>計画届・支給申請：</b>貴社の労務部門でご対応いただきます。研修機関として必要な書類（カリキュラム・受講記録など）は弊社がご用意します</li>
+        <li><b>期限：</b>2027年3月31日までの提出で、4月以降に始まる研修も対象です。計画届は研修開始の6ヶ月前〜1ヶ月前に提出するため、開始は遅くとも2027年9月末までです</li>
+      </ul>
+    </div>
+    <div class="card soft">
+      <div class="lbl">受講にあたってのお願い</div>
+      <ul class="dot">
+        <li><b>勤務時間内に受講：</b>動画の視聴・面談とも、業務として勤務時間内に受けていただきます</li>
+        <li><b>面談は業務場所を離れて：</b>会議室など、通常の業務を行う場所とは別の場所で受けていただきます</li>
+        <li><b>出席：</b>面談8回のうち7回以上（8割以上）のご出席が必要です</li>
+        <li><b>日時の変更：</b>面談は予約制のため、計画届の提出時に届け出ておくことで、日時の変更は支給申請時にまとめて届け出られます</li>
+      </ul>
+    </div>
+  </div>
+  </div>
+  <div class="foot">© 株式会社AI棒　｜　出典：厚生労働省「人材開発支援助成金（事業展開等リスキリング支援コース）のご案内（詳細版）」「支給要領」令和8年8月3日版。受給の可否・金額は労働局の審査によります。</div>
+  <div class="pno">9</div>
+</section>
+
+</body>
+</html>
