@@ -13,6 +13,10 @@ const PROTECTED_PROPOSALS = [
     sha256: '31f47d8b8d4e109debb87d0014692b5b85bf101879953a6871e1de6d4add4c65',
   },
   {
+    re: /^\/(?:biz\/)?(?:proposals\/renoveru-2612|ebooks\/proposal-renoveru-2612)(?:\/|$)/,
+    sha256: '8d6d004ace78bd29d91621b4330b600b35da4f0ef130036f9af88269cf74fe61',
+  },
+  {
     re: /^\/(?:biz\/)?(?:proposals\/uridoki-2612|ebooks\/proposal-uridoki-2612)(?:\/|$)/,
     sha256: 'ca5832356cf55ecc98fefb8297a5b561fc5019e87969441257ec250935a91168',
   },

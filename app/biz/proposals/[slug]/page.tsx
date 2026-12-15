@@ -64,6 +64,17 @@ const PROPOSALS: Proposal[] = [
     protectedPdf: true,
   },
   {
+    // パスワード付き（proxy.ts の PROTECTED_PROPOSALS）。deck は --inline で build する
+    slug: "renoveru-2612",
+    deck: "proposal-renoveru-2612",
+    title: "4ヶ月のAI業務自動化研修のご提案",
+    client: "リノベる株式会社様",
+    description:
+      "営業部門・設計部門の部課長が、貴社でお使いのGemini・ChatGPTで業務の自動化までを4ヶ月で身につける研修のご提案書です。ご提案の要点、ツールの選び方、4つのコース（営業・設計 × Gemini・ChatGPT）、カリキュラム、個人面談の進め方、ご費用と次のステップ、人材開発支援助成金（事業展開等リスキリング支援コース）の活用をまとめています。",
+    contact: "担当者",
+    protectedPdf: true,
+  },
+  {
     slug: "tokai-green-works-2612",
     deck: "proposal-tokai-green-works-2612",
     title: "AI業務効率化研修（eラーニング＋個別マンツーマン）のご提案",

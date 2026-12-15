@@ -90,6 +90,10 @@ const nextConfig: NextConfig = {
         headers: [{ key: "Cache-Control", value: "private, no-store" }],
       },
       {
+        source: "/biz/ebooks/proposal-renoveru-2612/:path*",
+        headers: [{ key: "Cache-Control", value: "private, no-store" }],
+      },
+      {
         source: "/biz/ebooks/proposal-uridoki-2612/:path*",
         headers: [{ key: "Cache-Control", value: "private, no-store" }],
       },
