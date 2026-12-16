@@ -14,7 +14,7 @@ const PROTECTED_PROPOSALS = [
   },
   {
     re: /^\/(?:biz\/)?(?:proposals\/renoveru-2612|ebooks\/proposal-renoveru-2612)(?:\/|$)/,
-    sha256: '8d6d004ace78bd29d91621b4330b600b35da4f0ef130036f9af88269cf74fe61',
+    sha256: '986ac950f8985822cb87ef9fc074c1ee8be1ab64e859f910aedb235070fff9d0',
   },
   {
     re: /^\/(?:biz\/)?(?:proposals\/uridoki-2612|ebooks\/proposal-uridoki-2612)(?:\/|$)/,
