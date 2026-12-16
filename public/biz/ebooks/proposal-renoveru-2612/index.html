@@ -60,11 +60,6 @@ table{border-collapse:collapse;width:100%}
 .cover .goals{position:absolute;left:72px;right:72px;bottom:110px;display:grid;grid-template-columns:1fr 1fr 1.1fr;gap:16px}
 .cover .goals div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:8px;padding:14px 18px;font-size:15px;line-height:1.6}
 .cover .goals b{display:block;font-size:12px;opacity:.75;margin-bottom:4px;letter-spacing:.08em}
-/* 本文（見出し下〜フッター上）を上下中央に置き、下だけ余白が空かないようにする */
-.slide:not(.cover){display:flex;flex-direction:column}
-.slide:not(.cover)>.eyebrow,.slide:not(.cover)>h1,.slide:not(.cover)>.lead{flex:none}
-.sbody{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;justify-content:center}
-.sbody>*{flex:none}
 .cover .date{position:absolute;left:72px;bottom:44px;font-size:14px;opacity:.85}
 /* qa */
 .qa{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
@@ -178,6 +173,25 @@ table.use td.dp{width:70px;text-align:center}
 .why .card p{font-size:13.5px;line-height:1.7;color:var(--sub)}
 .tool{display:inline-block;font-weight:900;font-size:15px;border-radius:4px;padding:2px 10px;color:#fff}
 .tool.gm{background:#2c5aa8}.tool.cg{background:#13875a}
+table.dual{table-layout:fixed}
+table.dual th,table.dual td{border-bottom:1px solid var(--line);padding:9px 12px;font-size:13px;line-height:1.5;text-align:left;vertical-align:middle}
+table.dual thead th{color:#fff;font-size:14px;padding:10px 12px}
+table.dual thead th.c{background:#4a5468}
+table.dual thead th.s{background:var(--navy)}
+table.dual thead th.d{background:#2f8a73}
+table.dual td.n{width:96px;white-space:nowrap}
+table.dual td.n b{font-size:14px;color:var(--ink)}
+table.dual td.n span{font-size:11px;color:var(--mute);margin-left:4px}
+table.dual td.th{width:200px;font-weight:700;background:#f6f7f9}
+table.dual td.s{background:#f4f7fc}
+table.dual td.d{background:#f1f8f5}
+table.dual td b.t{display:block;font-size:13.5px}
+table.dual td .sub2{font-size:12px;color:var(--sub)}
+/* 本文（見出し下〜フッター上）を上下中央に置き、下だけ余白が空かないようにする */
+.slide:not(.cover){display:flex;flex-direction:column}
+.slide:not(.cover)>.eyebrow,.slide:not(.cover)>h1,.slide:not(.cover)>.lead{flex:none}
+.sbody{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;justify-content:center}
+.sbody>*{flex:none}
 </style>
 
 <style id="ebook-embed-overrides">
@@ -197,8 +211,7 @@ table.use td.dp{width:70px;text-align:center}
   <div class="to" style="margin-top:0;font-size:22px">リノベる株式会社 御中</div>
   <div class="ttl" style="font-size:54px;margin:18px 0 30px">4ヶ月のAI業務自動化研修のご提案</div>
   <div style="border-left:4px solid rgba(255,255,255,.6);padding:4px 0 4px 22px">
-    <div class="sub" style="font-size:22px;line-height:1.8;font-weight:700">営業向け：Geminiコース／ChatGPTコース<br>設計向け：Geminiコース／ChatGPTコース</div>
-    <div style="font-size:16px;opacity:.8;margin-top:6px">（いずれかのコースを、受講者に合わせてご選択）</div>
+    <div class="sub" style="font-size:22px;line-height:1.8;font-weight:700">営業向け：Geminiコース<br>設計向け：Geminiコース</div>
   </div>
   <div><span class="badge" style="margin-top:34px">2027年4月開始・人材開発支援助成金（事業展開等リスキリング支援コース）に対応</span></div>
   <div class="date" style="left:96px">2026年12月　｜　バイテック法人AI研修（株式会社AI棒）</div>
@@ -207,13 +220,13 @@ table.use td.dp{width:70px;text-align:center}
 <!-- 2 要点 -->
 <section class="slide">
   <div class="eyebrow">ご提案の要点<span>｜この1枚でご判断いただけるように</span></div>
-  <h1>貴社でお使いの<em>Gemini・ChatGPT</em>で、業務の自動化までを4ヶ月で身につけます。</h1>
+  <h1>貴社でお使いの<em>Gemini</em>で、業務の自動化までを4ヶ月で身につけます。</h1>
   <div class="sbody">
   <div class="grid3" style="grid-template-columns:1.2fr 1fr .9fr">
     <div class="card">
       <div class="lbl">ご提案内容</div>
       <p style="font-size:14.5px;line-height:1.55;margin-bottom:8px"><span class="tag">プラン</span><b>AI業務自動化研修</b><br><span class="note" style="margin-left:62px">4ヶ月・動画＋個人面談（月2回・全8回）</span></p>
-      <p style="font-size:14.5px;line-height:1.55;margin-bottom:8px"><span class="tag g">コース</span><b>4つのコースから選択</b><br><span class="note" style="margin-left:62px">営業・設計 × Gemini・ChatGPT（受講者ごと・P4）</span></p>
+      <p style="font-size:14.5px;line-height:1.55;margin-bottom:8px"><span class="tag g">コース</span><b>営業向け／設計向けGeminiコース</b><br><span class="note" style="margin-left:62px">共通パート＋職種別パート（P3）</span></p>
       <p style="font-size:14.5px;line-height:1.55"><span class="tag s">受講者</span><b>営業部門・設計部門の部課長</b><br><span class="note" style="margin-left:62px">面談では担当業務を題材に演習と添削を行います</span></p>
     </div>
     <div class="card">
@@ -228,7 +241,7 @@ table.use td.dp{width:70px;text-align:center}
       <div class="lbl">ご費用</div>
       <p style="margin:4px 0 2px"><span class="big">30<small>万円</small></span><span class="note">／1名（税抜）<br>税込33万円</span></p>
       <p class="note" style="margin-top:8px">7名の場合：お支払い 231万円（税込）<br>助成金の受給（上限）：105万円<br><b style="color:var(--navy)">実質のご負担：126万円</b></p>
-      <p class="note" style="font-size:11px;margin-top:6px">受給額は中小企業の場合の上限。詳細はP8</p>
+      <p class="note" style="font-size:11px;margin-top:6px">受給額は中小企業の場合の上限。詳細はP7</p>
     </div>
   </div>
   <div class="grid4" style="margin-top:16px">
@@ -242,85 +255,43 @@ table.use td.dp{width:70px;text-align:center}
   <div class="pno">2</div>
 </section>
 
-<!-- 3 なぜGemini・ChatGPTか -->
-<section class="slide">
-  <div class="eyebrow">ツールの選び方</div>
-  <h1>新しいツールは入れず、<em>貴社で使っているGemini・ChatGPT</em>で学びます。</h1>
-  <div class="sbody">
-  <div class="why">
-    <div class="card">
-      <span class="tool gm">Gemini</span>
-      <h3>会社で契約済み・社内データと同じ環境</h3>
-      <p>Google Workspaceの法人契約で、すでに社内で使える環境があります。Gmail・ドライブ・スプレッドシート・Meetの中でそのまま使えるため、普段の業務環境を変えずに自動化まで進められます。</p>
-    </div>
-    <div class="card">
-      <span class="tool cg">ChatGPT</span>
-      <h3>すでに多くの社員が使っている</h3>
-      <p>稟議を通して有料版を使われている方が多いツールです。日々の使い方を土台に、自分専用のアシスタント（GPTs）や、他のツールとの連携による自動化まで広げます。</p>
-    </div>
-    <div class="card soft">
-      <span class="tool" style="background:var(--navy)">選び方</span>
-      <h3>受講者ごとに、使い慣れた方を</h3>
-      <p>研修で学んだことを研修後もそのまま使えるよう、受講者ご本人が普段の業務で使うツールに合わせてお選びください。<br>部門と合わせて、<b style="color:var(--ink)">①〜④の4つのコース</b>から1つを選んでいただきます（P4）。</p>
-    </div>
-  </div>
-  <div class="card" style="margin-top:18px;display:grid;grid-template-columns:160px 1fr;gap:16px;align-items:center">
-    <b style="color:var(--navy)">どちらを選んでも</b>
-    <p style="font-size:14px;line-height:1.7">プラン・期間・面談の回数・料金は同じです。新たなツールの契約は不要で、研修後もそのまま同じ環境で使い続けられます。</p>
-  </div>
-  </div>
-  <div class="foot">© 株式会社AI棒　｜　ツールの契約状況は8月のお打ち合わせで伺った内容にもとづきます。</div>
-  <div class="pno">3</div>
-</section>
-
-<!-- 4 プランとコース -->
+<!-- 3 プランとコース -->
 <section class="slide">
   <div class="eyebrow">ご提案内容<span>｜AI業務自動化研修（4ヶ月）</span></div>
-  <h1 style="margin-bottom:14px"><em>4つのコース</em>から、受講者ごとに1つをお選びいただきます。</h1>
+  <h1 style="margin-bottom:14px">営業向け・設計向けの<em>2つのGeminiコース</em>で進めます。</h1>
   <div class="sbody">
-  <div style="display:grid;grid-template-columns:110px 1fr 1fr;gap:12px;align-items:stretch">
-    <div></div>
-    <div style="text-align:center"><span class="tool gm">Gemini研修</span><div class="note">全13章・67レッスン</div></div>
-    <div style="text-align:center"><span class="tool cg">ChatGPT研修</span><div class="note">全8章・45レッスン</div></div>
-    <div style="display:flex;align-items:center;justify-content:center;background:var(--navy);color:#fff;border-radius:8px;font-weight:900;font-size:18px">営業向け</div>
-      <div class="card" style="padding:14px 18px">
-        <p style="margin-bottom:6px"><span style="font-size:22px;font-weight:900;color:var(--navy);margin-right:8px">①</span><b style="font-size:18px">営業 × Gemini</b></p>
-        <p style="margin-bottom:6px"><span class="tool gm" style="font-size:12px;padding:1px 8px">Gemini</span><span class="note" style="margin-left:8px">視聴 約5時間＋面談8時間</span></p>
-        <p style="font-size:13px;line-height:1.65;color:var(--sub)">Gmail・スプレッドシート・NotebookLMで、追客メール、商談データの集計、物件資料の確認を効率化・自動化</p>
-      </div>
-      <div class="card" style="padding:14px 18px">
-        <p style="margin-bottom:6px"><span style="font-size:22px;font-weight:900;color:var(--navy);margin-right:8px">②</span><b style="font-size:18px">営業 × ChatGPT</b></p>
-        <p style="margin-bottom:6px"><span class="tool cg" style="font-size:12px;padding:1px 8px">ChatGPT</span><span class="note" style="margin-left:8px">視聴 約6時間＋面談8時間</span></p>
-        <p style="font-size:13px;line-height:1.65;color:var(--sub)">GPTs・Zapier連携で、物件精査の確認、商談データの集計、追客の流れを効率化・自動化</p>
-      </div>
-    <div style="display:flex;align-items:center;justify-content:center;background:#2f8a73;color:#fff;border-radius:8px;font-weight:900;font-size:18px">設計向け</div>
-      <div class="card" style="padding:14px 18px">
-        <p style="margin-bottom:6px"><span style="font-size:22px;font-weight:900;color:var(--navy);margin-right:8px">③</span><b style="font-size:18px">設計 × Gemini</b></p>
-        <p style="margin-bottom:6px"><span class="tool gm" style="font-size:12px;padding:1px 8px">Gemini</span><span class="note" style="margin-left:8px">視聴 約5時間＋面談8時間</span></p>
-        <p style="font-size:13px;line-height:1.65;color:var(--sub)">NotebookLM・Meet・スプレッドシートで、図面・仕様書の確認、議事録、見積チェックを効率化・自動化</p>
-      </div>
-      <div class="card" style="padding:14px 18px">
-        <p style="margin-bottom:6px"><span style="font-size:22px;font-weight:900;color:var(--navy);margin-right:8px">④</span><b style="font-size:18px">設計 × ChatGPT</b></p>
-        <p style="margin-bottom:6px"><span class="tool cg" style="font-size:12px;padding:1px 8px">ChatGPT</span><span class="note" style="margin-left:8px">視聴 約6時間＋面談8時間</span></p>
-        <p style="font-size:13px;line-height:1.65;color:var(--sub)">GPTs・データ分析・ツール連携で、見積の差異チェックや質疑の回答案づくりを効率化・自動化</p>
-      </div>
+  <div class="grid2" style="gap:20px">
+    <div class="card" style="border-top:5px solid var(--navy);padding:18px 22px">
+      <p style="font-size:22px;font-weight:900;margin-bottom:12px">営業向けGeminiコース</p>
+      <div class="rule"><span class="n">1</span><div><b>共通パート（Gemini研修）</b><p>全13章・67レッスン／視聴 約5時間。Google WorkspaceでのGeminiの使い方、NotebookLM、Gems</p></div></div>
+      <div class="rule"><span class="n">2</span><div><b>職種別パート（新規）</b><p>7本／視聴 約1.5時間。物件精査、追客、商談データの集計など、営業業務での使い方</p></div></div>
+      <div class="rule"><span class="n">3</span><div><b>個人面談 月2回（全8回）</b><p>約8時間。担当業務を題材に、演習と課題の添削・質疑</p></div></div>
+      <p style="margin-top:6px;font-weight:900;color:var(--navy)">訓練時間 約14.5時間（視聴 約6.5時間＋面談 約8時間）</p>
+    </div>
+    <div class="card" style="border-top:5px solid #2f8a73;padding:18px 22px">
+      <p style="font-size:22px;font-weight:900;margin-bottom:12px">設計向けGeminiコース</p>
+      <div class="rule"><span class="n">1</span><div><b>共通パート（Gemini研修）</b><p>全13章・67レッスン／視聴 約5時間。Google WorkspaceでのGeminiの使い方、NotebookLM、Gems</p></div></div>
+      <div class="rule"><span class="n">2</span><div><b>職種別パート（新規）</b><p>7本／視聴 約1.5時間。図面・仕様書の確認、議事録、見積チェックなど、設計業務での使い方</p></div></div>
+      <div class="rule"><span class="n">3</span><div><b>個人面談 月2回（全8回）</b><p>約8時間。担当業務を題材に、演習と課題の添削・質疑</p></div></div>
+      <p style="margin-top:6px;font-weight:900;color:var(--navy)">訓練時間 約14.5時間（視聴 約6.5時間＋面談 約8時間）</p>
+    </div>
   </div>
   <div class="card soft" style="margin-top:14px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:12px 18px">
     <div><div class="note">期間</div><b>4ヶ月</b></div>
     <div><div class="note">実施方法</div><b>動画＋個人面談（月2回・全8回）</b></div>
-    <div><div class="note">訓練時間</div><b>10時間以上</b></div>
-    <div><div class="note">4コース共通</div><b>期間・面談回数・料金は同じ</b></div>
+    <div><div class="note">受講場所</div><b>勤務時間内・会議室など</b></div>
+    <div><div class="note">2コース共通</div><b>期間・面談回数・料金は同じ</b></div>
   </div>
-  <p class="note" style="margin-top:8px">動画は勤務時間内に視聴、面談は会議室など通常の業務場所を離れて受講。面談では教材に沿った演習と課題の添削・質疑を行い、題材は受講者の担当業務から選びます。<br>研修の目的：営業部門・設計部門のDX化を進めるため、生成AIを使った業務の効率化と自動化の技能を身につけること。</p>
+  <p class="note" style="margin-top:8px">研修の目的：営業部門・設計部門のDX化を進めるため、生成AIを使った業務の効率化と自動化の技能を身につけること。　訓練時間＝動画の標準学習時間＋面談の実施時間。</p>
   </div>
-  <div class="foot">© 株式会社AI棒　｜　訓練時間＝動画の標準学習時間＋面談の実施時間。コースの構成は2026年12月時点のものです。</div>
-  <div class="pno">4</div>
+  <div class="foot">© 株式会社AI棒　｜　職種別パートの構成・視聴時間は現時点の案です。事前ヒアリングをもとに研修開始前に確定します。</div>
+  <div class="pno">3</div>
 </section>
 
-<!-- 5 カリキュラム Gemini -->
+<!-- 4 カリキュラム Gemini -->
 <section class="slide">
-  <div class="eyebrow">カリキュラム｜Gemini研修<span>（全13章・67レッスン／視聴 約5時間）</span></div>
-  <h1 style="margin-bottom:4px;font-size:34px">Gemini研修</h1>
+  <div class="eyebrow">カリキュラム①｜共通パート<span>（全13章・67レッスン／視聴 約5時間）</span></div>
+  <h1 style="margin-bottom:4px;font-size:34px">共通パート：Gemini研修</h1>
   <p class="lead" style="font-size:16px;font-weight:700;color:var(--sub);margin-bottom:12px">Google Workspaceの業務から、社内資料の活用・自動化まで。</p>
   <div class="sbody">
   <table class="cur">
@@ -340,57 +311,56 @@ table.use td.dp{width:70px;text-align:center}
   </table>
   </div>
   <div class="foot">© 株式会社AI棒　｜　主な章を抜粋して掲載しています。各章の実施月は、事前ヒアリングをもとに研修開始前に確定します。視聴時間は目安です。</div>
-  <div class="pno">5</div>
+  <div class="pno">4</div>
 </section>
 
-<!-- 6 カリキュラム ChatGPT -->
+<!-- 5 職種別パート -->
 <section class="slide">
-  <div class="eyebrow">カリキュラム｜ChatGPT研修<span>（全8章・45レッスン／視聴 約6時間）</span></div>
-  <h1 style="margin-bottom:4px;font-size:34px">ChatGPT研修</h1>
-  <p class="lead" style="font-size:16px;font-weight:700;color:var(--sub);margin-bottom:12px">日々の使い方から、専用アシスタント・ツール連携による自動化まで。</p>
+  <div class="eyebrow">カリキュラム②｜職種別パート<span>（新規動画・各7本／約1.5時間）</span></div>
+  <h1 style="margin-bottom:4px;font-size:34px">職種別パート：営業向け／設計向け</h1>
+  <p class="lead" style="font-size:16px;font-weight:700;color:var(--sub);margin-bottom:12px">共通パートで学んだ機能を、営業・設計の業務にあてはめて使う動画です。</p>
   <div class="sbody">
-  <table class="cur">
-    <thead><tr><th>No.</th><th>チャプター</th><th>主な内容</th><th>実施月</th></tr></thead>
+  <table class="dual">
+    <thead><tr><th class="c" style="width:96px">No.</th><th class="c" style="width:200px">テーマ</th><th class="s">営業向けGeminiコース</th><th class="d">設計向けGeminiコース</th></tr></thead>
     <tbody>
-      <tr><td class="no">01</td><td class="ch">生成AIの基礎とChatGPTの進化<small>1レッスン</small></td><td>コース全体像とユニット概要</td><td class="mo">1ヶ月目</td></tr>
-      <tr><td class="no">02</td><td class="ch">無料版で使いこなす最新機能の活用<small>2レッスン</small></td><td>登録と基本操作／最新アップデートとChatGPTの全体像</td><td class="mo">1ヶ月目</td></tr>
-      <tr><td class="no">03</td><td class="ch">設定・アプリ・音声を活かした業務活用<small>4レッスン</small></td><td>初期設定／推論機能による思考支援／ディープリサーチによる情報収集／画像生成の実務活用</td><td class="mo">1ヶ月目</td></tr>
-      <tr><td class="no">04</td><td class="ch">有料版で広げるChatGPT活用の幅<small>2レッスン</small></td><td>データ学習とチャット履歴の管理／音声入力の活用</td><td class="mo">1ヶ月目</td></tr>
-      <tr><td class="no">05</td><td class="ch">実践応用術①：高度機能とGPTs構築<span class="hot">重点</span><small>4レッスン</small></td><td>モデル選択と高度な推論／<b>GPTsによる自社専用アシスタント構築</b>／AIエージェント・連携機能の活用</td><td class="mo">2ヶ月目</td></tr>
-      <tr><td class="no">06</td><td class="ch">実践応用術②：プロンプトとツール連携<span class="hot">重点</span><small>2レッスン</small></td><td>プロンプトエンジニアリングの要点／<b>他のAIツールとの連携による業務自動化</b></td><td class="mo">2ヶ月目</td></tr>
-      <tr><td class="no">07</td><td class="ch">成果を高めるプロンプト活用術<small>10レッスン</small></td><td>回答精度を高める指示／論点を網羅する指示法／出力の自己評価／仮説と反証で精度を高める思考法</td><td class="mo">3ヶ月目</td></tr>
-      <tr><td class="no">08</td><td class="ch">業務別ChatGPT実践活用事例<span class="hot">重点</span><small>20レッスン</small></td><td>PDF読解と資料化／ビジネスデータ分析／<b>GPTsによる業務標準化</b>／<b>Zapier連携による業務フロー構築</b>／<b>外部ツール連携（MCP）の設定と活用</b></td><td class="mo">3〜4ヶ月目</td></tr>
+      <tr><td class="n"><b>01</b></td><td class="th">業務の棚卸し</td><td class="s"><b class="t">営業業務の棚卸しとGeminiの使いどころ</b><span class="sub2">反響対応から請負契約までの流れで、AIに任せる作業を見つける</span></td><td class="d"><b class="t">設計・施工業務の棚卸しとGeminiの使いどころ</b><span class="sub2">設計から施工・品質管理までの流れで、AIに任せる作業を見つける</span></td></tr>
+      <tr><td class="n"><b>02</b></td><td class="th">メール・議事録</td><td class="s"><b class="t">追客メール・問い合わせ返信の効率化</b><span class="sub2">Gmail×Geminiで、返信・予約調整の連絡文を下書きする</span></td><td class="d"><b class="t">打ち合わせ議事録の自動作成</b><span class="sub2">Meet×Geminiで議事録をつくり、確認事項を整理する</span></td></tr>
+      <tr><td class="n"><b>03</b></td><td class="th">社内資料の読み込み</td><td class="s"><b class="t">管理規約・竣工図の読み込み</b><span class="sub2">NotebookLMで精査の確認点を引用付きで抜き出す</span></td><td class="d"><b class="t">図面・仕様書の読み込み</b><span class="sub2">NotebookLMで確認事項を洗い出す</span></td></tr>
+      <tr><td class="n"><b>04</b></td><td class="th">調査と資料づくり</td><td class="s"><b class="t">エリア・物件相場の調査と提案資料</b><span class="sub2">Deep Researchで調べ、Canvasで骨子をつくる</span></td><td class="d"><b class="t">仕様・工法・建材の調査と説明資料</b><span class="sub2">Deep Researchで調べ、Canvasで骨子をつくる</span></td></tr>
+      <tr><td class="n"><b>05</b></td><td class="th">データ処理の自動化</td><td class="s"><b class="t">商談データの集計と週次報告の自動化</b><span class="sub2">スプレッドシート×Geminiで課別・担当別に集計する</span></td><td class="d"><b class="t">見積の差異チェックの自動化</b><span class="sub2">スプレッドシート×Geminiで提出見積と標準金額を突き合わせる</span></td></tr>
+      <tr><td class="n"><b>06</b></td><td class="th">アシスタントの作成</td><td class="s"><b class="t">物件精査アシスタント（Gem）</b><span class="sub2">確認すべき点を返す、自分専用のアシスタント</span></td><td class="d"><b class="t">質疑回答アシスタント（Gem）</b><span class="sub2">社内基準・仕様にもとづいて回答案を返す</span></td></tr>
+      <tr><td class="n"><b>07</b></td><td class="th">情報の扱いと確認</td><td class="s"><b class="t">お客様情報の扱いと、提案前の確認</b><span class="sub2">顧客情報・物件情報の扱い方と、人が確認する点</span></td><td class="d"><b class="t">図面・見積データの扱いと、提出前の確認</b><span class="sub2">社内データの扱い方と、人が確認する点</span></td></tr>
     </tbody>
   </table>
   </div>
-  <div class="foot">© 株式会社AI棒　｜　各章の実施月は、事前ヒアリングをもとに研修開始前に確定します。視聴時間は目安です。</div>
-  <div class="pno">6</div>
+  <div class="foot">© 株式会社AI棒　｜　職種別パートの本数・内容・視聴時間は現時点の案です。計画届の提出前に正式な構成を確定します。</div>
+  <div class="pno">5</div>
 </section>
 
-<!-- 7 面談の題材 -->
+<!-- 6 面談の題材 -->
 <section class="slide">
   <div class="eyebrow">個人面談の進め方<span>｜全8回・月2回</span></div>
   <h1 style="margin-bottom:12px">面談にて、営業・設計の<em>担当業務を題材に</em>演習と添削を行います。</h1>
   <div class="sbody">
-  <table class="use">
-    <thead><tr><th>回</th><th>テーマ</th><th><span class="dp"><span class="e">営業</span></span>　営業向け（①②）の題材（例）</th><th><span class="dp"><span class="d">設計</span></span>　設計向け（③④）の題材（例）</th></tr></thead>
+  <table class="dual">
+    <thead><tr><th class="c" style="width:96px">回</th><th class="c" style="width:200px">テーマ</th><th class="s">営業向けGeminiコースの題材（例）</th><th class="d">設計向けGeminiコースの題材（例）</th></tr></thead>
     <tbody>
-      <tr><td style="width:96px;white-space:nowrap"><b style="font-size:14px;color:var(--navy)">第1回</b> <span style="font-size:11px;color:var(--mute)">1ヶ月目</span></td><td class="biz" style="width:210px">担当業務の棚卸し</td><td>反響対応から請負契約までの業務を洗い出し、AIに任せられる作業を特定する</td><td>設計から施工・品質管理までの業務を洗い出し、AIに任せられる作業を特定する</td></tr>
-      <tr><td style="width:96px;white-space:nowrap"><b style="font-size:14px;color:var(--navy)">第2回</b> <span style="font-size:11px;color:var(--mute)">1ヶ月目</span></td><td class="biz" style="width:210px">日常業務での基本の使い方</td><td>追客メール・問い合わせへの返信、予約調整の連絡文の下書き</td><td>お客様・工事パートナーとの打ち合わせ内容の議事録化と確認事項の整理</td></tr>
-      <tr><td style="width:96px;white-space:nowrap"><b style="font-size:14px;color:var(--navy)">第3回</b> <span style="font-size:11px;color:var(--mute)">2ヶ月目</span></td><td class="biz" style="width:210px">調査と資料づくり</td><td>エリア・物件相場の調査と、お客様向け提案資料の骨子づくり</td><td>仕様・工法・建材の調査と、お客様向け説明資料の骨子づくり</td></tr>
-      <tr><td style="width:96px;white-space:nowrap"><b style="font-size:14px;color:var(--navy)">第4回</b> <span style="font-size:11px;color:var(--mute)">2ヶ月目</span></td><td class="biz" style="width:210px">担当業務用アシスタントの作成</td><td>物件精査で確認すべき点を返すアシスタントを作る</td><td>社内基準・仕様にもとづいて質疑の回答案を返すアシスタントを作る</td></tr>
-      <tr><td style="width:96px;white-space:nowrap"><b style="font-size:14px;color:var(--navy)">第5回</b> <span style="font-size:11px;color:var(--mute)">3ヶ月目</span></td><td class="biz" style="width:210px">社内資料の読み込みと活用</td><td>管理規約・竣工図などを読み込ませ、確認点を引用付きで抜き出す</td><td>図面・仕様書・見積を読み込ませ、確認事項を洗い出す</td></tr>
-      <tr><td style="width:96px;white-space:nowrap"><b style="font-size:14px;color:var(--navy)">第6回</b> <span style="font-size:11px;color:var(--mute)">3ヶ月目</span></td><td class="biz" style="width:210px">データ処理とツール連携による自動化</td><td>商談データの集計を週次で自動化する手順を組む</td><td>提出見積と標準金額の差異チェックを自動化する手順を組む</td></tr>
-      <tr><td style="width:96px;white-space:nowrap"><b style="font-size:14px;color:var(--navy)">第7回</b> <span style="font-size:11px;color:var(--mute)">4ヶ月目</span></td><td class="biz" style="width:210px">情報の扱いとAIの出力の確認</td><td>顧客情報・物件情報の扱い方と、提案前に人が確認する点</td><td>図面・見積データの扱い方と、提出前に人が確認する点</td></tr>
-      <tr><td style="width:96px;white-space:nowrap"><b style="font-size:14px;color:var(--navy)">第8回</b> <span style="font-size:11px;color:var(--mute)">4ヶ月目</span></td><td class="biz" style="width:210px">部門での活用の進め方</td><td>課で使う手順と注意点を、活用の進め方としてまとめる</td><td>課・工事パートナーとのやり取りで使う手順と注意点をまとめる</td></tr>
+      <tr><td class="n"><b>第1回</b><span>1ヶ月目</span></td><td class="th">担当業務の棚卸し</td><td class="s">反響対応から請負契約までの業務を洗い出し、AIに任せられる作業を特定する</td><td class="d">設計から施工・品質管理までの業務を洗い出し、AIに任せられる作業を特定する</td></tr>
+      <tr><td class="n"><b>第2回</b><span>1ヶ月目</span></td><td class="th">日常業務での基本の使い方</td><td class="s">追客メール・問い合わせへの返信、予約調整の連絡文の下書き</td><td class="d">お客様・工事パートナーとの打ち合わせ内容の議事録化と確認事項の整理</td></tr>
+      <tr><td class="n"><b>第3回</b><span>2ヶ月目</span></td><td class="th">調査と資料づくり</td><td class="s">エリア・物件相場の調査と、お客様向け提案資料の骨子づくり</td><td class="d">仕様・工法・建材の調査と、お客様向け説明資料の骨子づくり</td></tr>
+      <tr><td class="n"><b>第4回</b><span>2ヶ月目</span></td><td class="th">担当業務用アシスタントの作成</td><td class="s">物件精査で確認すべき点を返すアシスタントを作る</td><td class="d">社内基準・仕様にもとづいて質疑の回答案を返すアシスタントを作る</td></tr>
+      <tr><td class="n"><b>第5回</b><span>3ヶ月目</span></td><td class="th">社内資料の読み込みと活用</td><td class="s">管理規約・竣工図などを読み込ませ、確認点を引用付きで抜き出す</td><td class="d">図面・仕様書・見積を読み込ませ、確認事項を洗い出す</td></tr>
+      <tr><td class="n"><b>第6回</b><span>3ヶ月目</span></td><td class="th">データ処理とツール連携による自動化</td><td class="s">商談データの集計を週次で自動化する手順を組む</td><td class="d">提出見積と標準金額の差異チェックを自動化する手順を組む</td></tr>
+      <tr><td class="n"><b>第7回</b><span>4ヶ月目</span></td><td class="th">情報の扱いとAIの出力の確認</td><td class="s">顧客情報・物件情報の扱い方と、提案前に人が確認する点</td><td class="d">図面・見積データの扱い方と、提出前に人が確認する点</td></tr>
+      <tr><td class="n"><b>第8回</b><span>4ヶ月目</span></td><td class="th">部門での活用の進め方</td><td class="s">課で使う手順と注意点を、活用の進め方としてまとめる</td><td class="d">課・工事パートナーとのやり取りで使う手順と注意点をまとめる</td></tr>
     </tbody>
   </table>
   </div>
   <div class="foot">© 株式会社AI棒　｜　題材は例です。事前ヒアリングで受講者ご本人の担当業務を確認し、研修開始前に確定します。演習は研修の課題として行い、実際の業務の成果物は作成しません。</div>
-  <div class="pno">7</div>
+  <div class="pno">6</div>
 </section>
 
-<!-- 8 費用と次のステップ -->
+<!-- 7 費用と次のステップ -->
 <section class="slide">
   <div class="eyebrow">ご費用と次のステップ</div>
   <h1>ご予算250万円（税込）で、<em>7名</em>まで受講いただけます。</h1>
@@ -412,7 +382,7 @@ table.use td.dp{width:70px;text-align:center}
     <div class="card">
       <div class="lbl">料金に含まれるもの</div>
       <ul class="incl" style="padding:0;margin:8px 0 0">
-        <li>動画教材（Gemini研修またはChatGPT研修）<small>期間中はいつでも見直せます</small></li>
+        <li>動画教材（共通パート＋職種別パート）<small>期間中はいつでも見直せます</small></li>
         <li>個人面談 月2回（全8回）<small>講師と1対1で、演習と課題の添削・質疑</small></li>
         <li>事前ヒアリングとカリキュラムの確定<small>担当業務と演習の題材を確認します</small></li>
         <li>助成金の申請に必要な研修機関側の書類<small>カリキュラム・受講記録など</small></li>
@@ -423,16 +393,16 @@ table.use td.dp{width:70px;text-align:center}
     <div class="lbl">次のステップ｜ご検討にあたって、お知らせいただきたいこと</div>
     <div class="grid3" style="gap:14px;margin-top:6px">
       <div class="rule" style="margin:0"><span class="n">1</span><div><b>受講される方の人数と、部署・役職</b></div></div>
-      <div class="rule" style="margin:0"><span class="n">2</span><div><b>受講者ごとのコース</b><p>①〜④のどれにするか（P4）</p></div></div>
+      <div class="rule" style="margin:0"><span class="n">2</span><div><b>職種別パートで扱いたい業務</b><p>営業・設計それぞれの題材のご希望</p></div></div>
       <div class="rule" style="margin:0"><span class="n">3</span><div><b>営業・設計の開始時期</b><p>同時に始めるか、部門ごとに分けるか</p></div></div>
     </div>
   </div>
   </div>
   <div class="foot">© 株式会社AI棒　｜　実質のご負担＝お支払い総額（税込）−助成金の受給額。お申し込み（〜1月）→ 事前ヒアリング・カリキュラム確定（〜2月中旬）→ 計画届の提出（〜3月初め）→ 研修開始（4月〜）</div>
-  <div class="pno">8</div>
+  <div class="pno">7</div>
 </section>
 
-<!-- 9 助成金 -->
+<!-- 8 助成金 -->
 <section class="slide">
   <div class="eyebrow">助成金の活用について<span>｜人材開発支援助成金（事業展開等リスキリング支援コース）</span></div>
   <h1>4月に始めるなら、<em>計画届は3月初めまで</em>に提出します。</h1>
@@ -450,7 +420,7 @@ table.use td.dp{width:70px;text-align:center}
       <div class="lbl">お手続き</div>
       <ul class="dot">
         <li><b>申請の区分：</b>DX化（生成AIで営業部門・設計部門の業務を変えるための研修として申請します）</li>
-        <li><b>計画届の単位：</b>①〜④のうち、選ばれたコースごとに1本作成します（最大4本）。例：「営業部門の業務自動化訓練（Gemini）」</li>
+        <li><b>計画届の単位：</b>営業向け・設計向けの2コースで、計画届は2本です（例：「営業部門の業務自動化訓練」「設計部門の業務自動化訓練」）</li>
         <li><b>計画届・支給申請：</b>貴社の労務部門でご対応いただきます。研修機関として必要な書類（カリキュラム・受講記録など）は弊社がご用意します</li>
         <li><b>期限：</b>2027年3月31日までの提出で、4月以降に始まる研修も対象です。計画届は研修開始の6ヶ月前〜1ヶ月前に提出するため、開始は遅くとも2027年9月末までです</li>
       </ul>
@@ -467,7 +437,7 @@ table.use td.dp{width:70px;text-align:center}
   </div>
   </div>
   <div class="foot">© 株式会社AI棒　｜　出典：厚生労働省「人材開発支援助成金（事業展開等リスキリング支援コース）のご案内（詳細版）」「支給要領」令和8年8月3日版。受給の可否・金額は労働局の審査によります。</div>
-  <div class="pno">9</div>
+  <div class="pno">8</div>
 </section>
 
 </body>
