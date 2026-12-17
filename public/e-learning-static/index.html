@@ -17,6 +17,13 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico">
 <link rel="preload" href="/bytech/fonts/NotoSansJP_VF-s.p.09a7lksm~5qfk.woff2" as="font" type="font/woff2" crossorigin>
+<script id="el-camp">(function(){
+  // 三が日限定 初期費用0円キャンペーン：2027/1/1 0:00〜1/3 23:59（日本時間）
+  var START=Date.UTC(2026,11,31,15,0,0), END=Date.UTC(2027,0,3,15,0,0), now=Date.now(), q='';
+  try{q=new URLSearchParams(location.search).get('camp')||''}catch(e){}
+  var phase=/^(pre|on|off)$/.test(q)?q:(now<START?'pre':(now<END?'on':'off'));
+  document.documentElement.setAttribute('data-camp',phase);
+})();</script>
 <style id="el-lp">
 @font-face{font-family:"Noto Sans JP";src:url("/bytech/fonts/NotoSansJP_VF-s.p.09a7lksm~5qfk.woff2") format("woff2");font-weight:100 900;font-display:swap}
 :root{--p:#533afc;--p-dark:#3b25d4;--p-mid:#735fff;--p-light:#f0eeff;--dark:#191722;--accent:#ffd464;--text:#26221a;--muted:#5b5866;--line:#e6e3f2;--r:16px}
@@ -38,6 +45,19 @@ a{color:inherit}
 .el-btn:hover{transform:translateY(2px);box-shadow:0 4px 0 #e0b43a}
 .el-btn--ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.6);box-shadow:none}
 .el-btn--ghost:hover{background:rgba(255,255,255,.08);box-shadow:none}
+
+/* 三が日キャンペーン（表示は <html data-camp> で切り替え） */
+html:not([data-camp="pre"]):not([data-camp="on"]) [data-camp-show],
+html[data-camp="pre"] [data-camp-show]:not([data-camp-show~="pre"]),
+html[data-camp="on"] [data-camp-show]:not([data-camp-show~="on"]),
+html[data-camp="on"] [data-camp-hide~="on"]{display:none!important}
+.el-plan__price strong span{display:inline;font:inherit;color:inherit}
+.el-camp{display:inline-block;margin:0 0 16px;padding:8px 16px;border-radius:10px;background:#fff4c9;color:#5a3d00;font-weight:900;font-size:14px;line-height:1.5}
+.el-camp--on{background:#ff4d4d;color:#fff}
+.el-was{color:var(--muted);font-size:.5em;font-weight:700;margin-right:4px}
+.el-camp-box{border:2px dashed #e0a92a;background:#fffbea;border-radius:14px;padding:14px 18px;margin:0 0 24px;font-size:14px}
+.el-camp-box b{color:#b45309}
+.el-cta .el-camp{background:var(--accent);color:var(--dark)}
 
 /* FV */
 .el-fv{position:relative;overflow:hidden;padding:150px 0 96px;background:radial-gradient(1000px 500px at 85% 10%,rgba(115,95,255,.55),transparent 60%),radial-gradient(700px 400px at 0% 100%,rgba(83,58,252,.45),transparent 60%),var(--dark);color:#fff}
@@ -194,6 +214,7 @@ a{color:inherit}
     <div class="el-wrap el-fv__grid">
       <div>
         <span class="el-fv__tag">バイテックAIスクールのeラーニング</span>
+        <p class="el-camp" data-camp-show="pre">1/1〜1/3の3日間限定｜初期費用0円キャンペーン実施</p><p class="el-camp el-camp--on" data-camp-show="on">三が日限定｜1月3日23:59までのお申し込みで初期費用0円</p>
         <h1>全コース学び放題の<br><em>AI独学プラン</em></h1>
         <p class="el-fv__sub">ChatGPT・Gemini・Claude・画像生成・動画生成まで。<br>バイテックAIスクールの全コースを、自分のペースで好きなだけ学べます。</p>
         <div class="el-fv__cta">
@@ -204,7 +225,7 @@ a{color:inherit}
       <div class="el-price-card">
         <p class="el-price-card__name">AI独学プラン</p>
         <dl>
-          <div class="el-price-row"><dt>初期費用</dt><dd>49,800<small>円（税込）</small></dd></div>
+          <div class="el-price-row"><dt>初期費用</dt><dd><span data-camp-hide="on">49,800<small>円（税込）</small></span><span data-camp-show="on"><s class="el-was">49,800円</s>0<small>円（税込）</small></span></dd></div>
           <div class="el-price-row"><dt>月額</dt><dd>7,980<small>円（税込）</small></dd></div>
         </dl>
         <p class="el-price-card__note">全コース学び放題・セミナー＆限定イベント参加し放題</p>
@@ -357,17 +378,18 @@ a{color:inherit}
         <div class="el-plan__head"><h3>AI独学プラン</h3></div>
         <div class="el-plan__body">
           <div class="el-plan__prices">
-            <div class="el-plan__price"><span>初期費用</span><strong>49,800<small>円</small></strong><small>（税込・初回のみ）</small></div>
+            <div class="el-plan__price"><span>初期費用</span><strong><span data-camp-hide="on">49,800<small>円</small></span><span data-camp-show="on"><s class="el-was">49,800円</s>0<small>円</small></span></strong><small>（税込・初回のみ）</small></div>
             <div class="el-plan__price"><span>月額</span><strong>7,980<small>円</small></strong><small>（税込）</small></div>
           </div>
+          <div class="el-camp-box" data-camp-show="pre on"><b>【三が日限定キャンペーン】</b>2027年1月1日（金）0:00〜1月3日（日）23:59（日本時間）のお申し込みは、月払い・6ヶ月分一括の初期費用が<b>0円</b>になります（12ヶ月・18ヶ月分一括はもともと初期費用0円です）。</div>
           <div class="el-prepay">
             <p class="el-prepay__ttl">まとめ払いでさらにおトク</p>
             <div class="el-prepay__scroll">
             <table>
               <thead><tr><th>お支払い方法</th><th>特典</th><th>お支払い総額（税込）</th><th>実質月額</th></tr></thead>
               <tbody>
-                <tr><th>月払い</th><td>―</td><td>初期費用 49,800円<br>＋ 月額 7,980円</td><td>―</td></tr>
-                <tr><th>6ヶ月分一括</th><td><b>初期費用 半額</b></td><td><s>97,680円</s><br><strong>72,780円</strong></td><td>12,130円</td></tr>
+                <tr><th>月払い</th><td>―</td><td><span data-camp-hide="on">初期費用 49,800円</span><span data-camp-show="on">初期費用 <s>49,800円</s> 0円</span><br>＋ 月額 7,980円</td><td>―</td></tr>
+                <tr><th>6ヶ月分一括</th><td><b><span data-camp-hide="on">初期費用 半額</span><span data-camp-show="on">初期費用 0円</span></b></td><td><s>97,680円</s><br><strong><span data-camp-hide="on">72,780円</span><span data-camp-show="on">47,880円</span></strong></td><td><span data-camp-hide="on">12,130円</span><span data-camp-show="on">7,980円</span></td></tr>
                 <tr class="is-reco"><th>12ヶ月分一括<span class="el-prepay__badge">人気</span></th><td><b>初期費用 0円</b><br>＋月額2ヶ月分OFF</td><td><s>145,560円</s><br><strong>79,800円</strong></td><td>6,650円</td></tr>
                 <tr><th>18ヶ月分一括<span class="el-prepay__badge el-prepay__badge--best">最安</span></th><td><b>初期費用 0円</b><br>＋月額4ヶ月分OFF</td><td><s>193,440円</s><br><strong>111,720円</strong></td><td>6,206円</td></tr>
               </tbody>
@@ -437,6 +459,7 @@ a{color:inherit}
   <section class="el-cta">
     <div class="el-wrap">
       <h2 class="el-h2">今日から、AIを自分のペースで。</h2>
+      <p class="el-camp" data-camp-show="on">三が日限定｜1月3日23:59まで初期費用0円</p>
       <p>初期費用49,800円（税込）・月額7,980円（税込）で全コース学び放題。</p>
       <a class="el-btn" href="#price">料金・お申し込みへ</a>
       <ul class="el-legal">
