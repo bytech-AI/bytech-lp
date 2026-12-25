@@ -17,27 +17,28 @@ type MicroCmsResponse = {
   totalCount?: number;
 };
 
-const serviceDomain = process.env.MICROCMS_SERVICE_DOMAIN;
-const apiKey = process.env.MICROCMS_API_KEY;
 const endpoint = process.env.MICROCMS_NEWS_ENDPOINT || "news";
 
 // お知らせの取得先。biz は bytech-biz サービス、geek.bytech.jp は GEEK 専用のサービス
 // （bytech-biz はプランのAPI数上限で geek 用APIを足せないため、サービスごと分けている）
-export type NewsSource = { domain?: string; key?: string; endpoint: string };
-const BIZ_NEWS: NewsSource = { domain: serviceDomain, key: apiKey, endpoint };
+//
+// BIZMU_CMS_KEY（GEEK は BIZMU_CMS_GEEK_KEY）があれば、microCMS のかわりに自社の CMS（Bizmu｜CMS）から読む。
+// 返る形は同じ。どのプロジェクトを読むかはキーで決まる。キーを消すと microCMS に戻る
+export type NewsSource = { base?: string; key?: string; endpoint: string };
+const bizmuBase = (process.env.BIZMU_CMS_URL || "https://app.biz-mu.com/api/cms/v1").replace(/\/$/, "");
+function cmsSource(bizmuKey: string | undefined, domain: string | undefined, microKey: string | undefined) {
+  if (bizmuKey) return { base: bizmuBase, key: bizmuKey };
+  return { base: domain && `https://${domain}.microcms.io/api/v1`, key: microKey };
+}
+const BIZ_CMS = cmsSource(process.env.BIZMU_CMS_KEY, process.env.MICROCMS_SERVICE_DOMAIN, process.env.MICROCMS_API_KEY);
+const BIZ_NEWS: NewsSource = { ...BIZ_CMS, endpoint };
 export const GEEK_NEWS: NewsSource = {
-  domain: process.env.MICROCMS_GEEK_SERVICE_DOMAIN,
-  key: process.env.MICROCMS_GEEK_API_KEY,
+  ...cmsSource(process.env.BIZMU_CMS_GEEK_KEY, process.env.MICROCMS_GEEK_SERVICE_DOMAIN, process.env.MICROCMS_GEEK_API_KEY),
   endpoint: process.env.MICROCMS_GEEK_NEWS_ENDPOINT || "news",
 };
 const documentsEndpoint = process.env.MICROCMS_DOCUMENTS_ENDPOINT || "documents";
 
 const demoNews: MicroCmsNews[] = [];
-
-function apiUrl(path = "", ep = endpoint) {
-  if (!serviceDomain) return null;
-  return `https://${serviceDomain}.microcms.io/api/v1/${ep}${path}`;
-}
 
 export function newsCategory(news: MicroCmsNews) {
   const category = news.category;
@@ -60,7 +61,7 @@ export function newsPath(news: MicroCmsNews) {
 }
 
 function newsUrl(src: NewsSource, path: string) {
-  return src.domain ? `https://${src.domain}.microcms.io/api/v1/${src.endpoint}${path}` : null;
+  return src.base ? `${src.base}/${src.endpoint}${path}` : null;
 }
 
 export async function getNews(limit = 100, src: NewsSource = BIZ_NEWS): Promise<MicroCmsNews[]> {
@@ -155,12 +156,12 @@ export function docThumbnail(doc: MicroCmsDocument): string | null {
 }
 
 export async function getDocuments(limit = 100): Promise<MicroCmsDocument[]> {
-  const url = apiUrl(`?limit=${limit}&orders=order`, documentsEndpoint);
-  if (!url || !apiKey) return [];
+  const url = newsUrl({ ...BIZ_CMS, endpoint: documentsEndpoint }, `?limit=${limit}&orders=order`);
+  if (!url || !BIZ_CMS.key) return [];
 
   try {
     const response = await fetch(url, {
-      headers: { "X-MICROCMS-API-KEY": apiKey },
+      headers: { "X-MICROCMS-API-KEY": BIZ_CMS.key },
       next: { revalidate: 300 },
     });
     if (!response.ok) return [];
