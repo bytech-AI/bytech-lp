@@ -36,6 +36,8 @@ export const GEEK_NEWS: NewsSource = {
   ...cmsSource(process.env.BIZMU_CMS_GEEK_KEY, process.env.MICROCMS_GEEK_SERVICE_DOMAIN, process.env.MICROCMS_GEEK_API_KEY),
   endpoint: process.env.MICROCMS_GEEK_NEWS_ENDPOINT || "news",
 };
+// bytech.jp（バイテックAIスクール）は Bizmu｜CMS の「バイテックBLOG」の news を読む（microCMS には記事がない）
+export const SCHOOL_NEWS: NewsSource = { ...cmsSource(process.env.BIZMU_CMS_SCHOOL_KEY, undefined, undefined), endpoint: "news" };
 const documentsEndpoint = process.env.MICROCMS_DOCUMENTS_ENDPOINT || "documents";
 
 const demoNews: MicroCmsNews[] = [];
