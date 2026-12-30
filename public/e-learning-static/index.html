@@ -113,12 +113,6 @@ html[data-camp="post"] [data-camp-hide~="post"]{display:none!important}
 .el-courses a::after{content:"›";color:var(--p-mid);font-size:22px;line-height:1}
 .el-note{font-size:13px;color:var(--muted);margin:16px 0 0}
 
-/* Bron */
-.el-bron{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:center}
-.el-coin{aspect-ratio:1;max-width:300px;margin:0 auto;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#fff4c9,#ffd464 45%,#e0a92a);box-shadow:0 20px 50px rgba(224,169,42,.45),inset 0 -10px 30px rgba(150,100,0,.25);color:#5a3d00;font-weight:900;font-size:clamp(40px,6vw,64px);letter-spacing:.04em}
-.el-steps{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:12px}
-.el-steps li{display:flex;gap:14px;align-items:flex-start;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:16px 18px}
-.el-steps b{flex:none;width:28px;height:28px;border-radius:50%;background:var(--accent);color:var(--dark);display:grid;place-items:center;font-size:14px}
 
 /* アップグレード */
 .el-upgrade{display:grid;grid-template-columns:1fr 1fr;gap:0;border-radius:24px;overflow:hidden;border:1px solid var(--line);background:#fff}
@@ -190,7 +184,7 @@ html[data-camp="post"] [data-camp-hide~="post"]{display:none!important}
 
 @media (max-width:900px){
   .el-fv{padding:120px 0 72px}
-  .el-fv__grid,.el-bron,.el-upgrade{grid-template-columns:1fr}
+  .el-fv__grid,.el-upgrade{grid-template-columns:1fr}
   .el-worry,.el-benefits{grid-template-columns:1fr}
   .el-benefit--wide{grid-column:auto;display:block}
   .el-benefit--wide .el-benefit__icon{margin:12px 0 16px}
@@ -294,12 +288,6 @@ html[data-camp="post"] [data-camp-hide~="post"]{display:none!important}
           <h3>マンツーマンプランへ15%OFFでアップグレード可能</h3>
           <p>独学で進めるなかで「講師に直接教わりたい」と思ったら、マンツーマンプランへ15%OFFでアップグレードできます。</p>
         </li>
-        <li class="el-benefit el-benefit--wide">
-          <div class="el-benefit__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9h3.5a2 2 0 0 1 0 4H9.5V7.5M9.5 13h4a2 2 0 0 1 0 4h-4z"/></svg></div>
-          <span class="el-benefit__no">BENEFIT 05</span>
-          <h3>独自通貨「Bron」を貯めて景品と交換</h3>
-          <p>学習を進めるとバイテック独自の通貨「Bron」が貯まります。貯めたBronはさまざまな景品と交換できます。</p>
-        </li>
       </ul>
     </div>
   </section>
@@ -326,23 +314,6 @@ html[data-camp="post"] [data-camp-hide~="post"]{display:none!important}
         <li><a href="/generative-ai-passport">生成AIパスポートコース</a></li>
       </ul>
       <p class="el-note">※ AI独学プランで受講できるのは各コースの学習教材です。講師によるマンツーマンサポートは含まれません。</p>
-    </div>
-  </section>
-
-  <!-- Bron -->
-  <section class="el-sec el-sec--dark">
-    <div class="el-wrap el-bron">
-      <div class="el-coin" aria-hidden="true">Bron</div>
-      <div>
-        <span class="el-eyebrow">BRON</span>
-        <h2 class="el-h2">学ぶほど貯まる、独自通貨「Bron」</h2>
-        <p class="el-lead" style="margin-bottom:0">続けるほど報われる仕組みで、独学でも学習が続きます。</p>
-        <ol class="el-steps">
-          <li><b>1</b><span>講座の受講やイベント参加など、学習を進めるとBronが貯まる</span></li>
-          <li><b>2</b><span>マイページで貯まったBronを確認</span></li>
-          <li><b>3</b><span>貯めたBronをさまざまな景品と交換</span></li>
-        </ol>
-      </div>
     </div>
   </section>
 
@@ -415,7 +386,6 @@ html[data-camp="post"] [data-camp-hide~="post"]{display:none!important}
             <li>有料級のオンラインセミナー参加し放題</li>
             <li>各限定イベント参加し放題</li>
             <li>マンツーマンプランへ15%OFFでアップグレード可能</li>
-            <li>独自通貨「Bron」を貯めて景品と交換</li>
           </ul>
           <div class="el-center">
             <!-- TODO: Stripe の決済リンク（Payment Link / Checkout）に差し替える -->
